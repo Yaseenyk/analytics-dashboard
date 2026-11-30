@@ -47,7 +47,7 @@ export default function FormSubmissions() {
         {!data ? (
           err ? <Empty msg="Could not reach the form inbox. Reload to try again." /> : <div className="space-y-2.5"><Sk w="100%" h={110} /><Sk w="100%" h={110} /></div>
         ) : rows.length ? (
-          <ul className="m-0 list-none space-y-2.5 p-0">
+          <ul className="scrollbox scrollbox-tall m-0 list-none space-y-2.5 p-0">
             {rows.map((r) => (
               <SubmissionCard key={r.id} title={site(r.site)} sub={r.form || "form"} status={r.status} at={r.ts}
                 contact={[r.name, maskEmail(r.email), maskPhone(r.phone)].filter(Boolean).join(" · ") || "No contact details"}

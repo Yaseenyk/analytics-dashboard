@@ -33,7 +33,7 @@ export default function Feedback() {
       )}
       <Section title="Feedback forms on the sites" note="Form inbox · newest first" id="fb-forms">
         {forms.length ? (
-          <ul className="m-0 list-none space-y-2.5 p-0">
+          <ul className="scrollbox scrollbox-tall m-0 list-none space-y-2.5 p-0">
             {forms.map((r) => <SubmissionCard key={r.id} title={site(r.site)} sub={r.form} status={r.status} at={r.ts} message={r.message || "(no message)"} foot={r.path ? `Sent from ${r.path}` : undefined} />)}
           </ul>
         ) : (

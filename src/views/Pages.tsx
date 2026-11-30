@@ -67,7 +67,7 @@ function Story({ titles }: { titles: Map<string, string> }) {
       </div>
       {v.perSite.length > 1 && (
         <Card title="The top page on each site" note="Most viewed page per site in this range, most visited site first.">
-          <ul className="m-0 mt-2 list-none p-0">
+          <ul className="scrollbox m-0 mt-2 list-none p-0">
             {v.perSite.map((r) => (
               <li key={r.k[0]} className="border-t border-fg/[.06] py-2.5 first:border-t-0">
                 <div className="flex items-baseline justify-between gap-3">

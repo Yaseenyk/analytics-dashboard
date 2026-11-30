@@ -8,7 +8,8 @@ import { useFilters } from "@/lib/filters";
 import { splitIndex } from "@/lib/indexing";
 import { indexBreakdown, notCounted, reconciles } from "@/lib/numbers";
 import { Section, Why } from "./homekit";
-import { plainState } from "@/lib/issues";
+import { inspectLink, plainState } from "@/lib/issues";
+import { copyText, markSent } from "@/lib/reviewStore";
 import { REASON_HELP, REASON_LABEL, type Reason } from "@/lib/home";
 import { PopBox } from "@/components/Pop";
 import { Icon, Sk } from "@/components/ui";
@@ -100,6 +101,14 @@ export function SitePages({ host }: { host: string }) {
   const s = h?.index?.[host];
   const [tab, setTab] = useState<"in" | "out">("in");
   const [q, setQ] = useState("");
+  const [flash, setFlash] = useState("");
+  // Google gives no link straight to one page's inspection, so the page address is copied and Search Console opens on its site
+  const send = async (u: string) => {
+    const ok = await copyText(u);
+    markSent(u, host);
+    setFlash(ok ? `Link copied: ${path(u)}. Search Console is opening. Paste it into the box at the very top, press Enter, then Request indexing.` : "Search Console is opening. Copy the page address by hand and paste it into the box at the very top.");
+    window.open(inspectLink(u), "_blank", "noopener");
+  };
   if (!s) return <p className="m-0 text-[15px] text-mute">This site has not been checked yet. The next nightly check adds it.</p>;
   const sp = splitIndex(s);
   const inList = s.indexedUrls ?? [];
@@ -115,21 +124,23 @@ export function SitePages({ host }: { host: string }) {
         <button type="button" aria-pressed={tab === "in"} onClick={() => setTab("in")} className={chip(tab === "in")}>In Google {fmt(inList.length)}</button>
         <button type="button" aria-pressed={tab === "out"} onClick={() => setTab("out")} className={chip(tab === "out")}>Not in Google {fmt(outList.length)}</button>
       </div>
+      {flash && <p role="status" className="m-0 mt-3 rounded-xl bg-brand/10 px-3 py-2.5 text-[13px] leading-snug text-ink">{flash}</p>}
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search these pages" aria-label="Search these pages" className="field mt-3 min-h-11 w-full !rounded-xl" inputMode="search" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
       {tab === "in" ? (
         inList.length ? (
-          <ul className="m-0 mt-3 list-none p-0">
+          <ul className="scrollbox scrollbox-tall m-0 mt-3 list-none p-0">
             {shownIn.map((u) => (
               <li key={u} className="border-t border-fg/[.06] py-2.5 first:border-t-0"><a href={u} target="_blank" rel="noreferrer" className="block break-all font-mono text-[12.5px] text-ink">{path(u)}</a></li>
             ))}
           </ul>
         ) : <p className="m-0 mt-3 text-[13.5px] text-dim">The list of indexed pages was not saved by the last check. The counts above are still exact.</p>
       ) : (
-        <ul className="m-0 mt-3 list-none p-0">
+        <ul className="scrollbox scrollbox-tall m-0 mt-3 list-none p-0">
           {shownOut.map(([u, state, crawled]) => (
             <li key={u} className="border-t border-fg/[.06] py-2.5 first:border-t-0">
               <a href={u} target="_blank" rel="noreferrer" className="block break-all font-mono text-[12.5px] text-ink">{path(u)}</a>
               <span className="mt-0.5 block text-[12px] text-dim">{plainState(state)}{crawled ? ` · crawled ${crawled}` : ""}</span>
+              <button type="button" onClick={() => send(u)} className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-brand/15 px-3 text-[13px] font-semibold text-brand active:scale-[.98]">Open in Search Console <Icon name="open" className="h-3.5 w-3.5" /></button>
             </li>
           ))}
         </ul>

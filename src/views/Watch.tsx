@@ -78,7 +78,7 @@ export function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: stri
                 <div className="text-[12.5px] text-dim">came from {KIND_LABEL[h.ref_kind] ?? h.ref_kind}{h.ref_host ? ` (${h.ref_host})` : ""} · stayed {secs(h.active)} · scrolled {h.scroll}%</div>
               </div>
               {cl.length > 0 ? (
-                <ul className="m-0 mt-2 list-none space-y-1.5 p-0">
+                <ul className="scrollbox m-0 mt-2 list-none space-y-1.5 p-0">
                   {cl.map((c) => {
                     const t = say(c);
                     return (

@@ -26,8 +26,9 @@ function cameFrom(kind: string, host: string): string {
   return host || "another website";
 }
 
-const FIRST = 10;
-const STEP = 20;
+// 30 at first inside a scrolling box; scrolling near its end loads 30 more, up to the tracker's 200
+const FIRST = 30;
+const STEP = 30;
 
 /**
  * Every visit, inside Watch (owner, 30 Nov 2026: Watch is the one place for all tracker data). Newest first, real people only unless
@@ -90,7 +91,7 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
       {rows && rows.length === 0 && <p className="m-0 px-1 text-[14px] text-mute">No visits like this in the last {days} days.</p>}
 
       {rows && rows.length > 0 && (
-        <ul className="m-0 list-none space-y-2 p-0">
+        <ul className="m-0 max-h-[70vh] list-none space-y-2 overflow-y-auto overscroll-contain rounded-2xl p-0 pr-1 sm:max-h-[640px]" onScroll={(e) => { const el = e.currentTarget; if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 240) setShown((x) => (x < (inRange?.length ?? 0) || (data?.length ?? 0) >= limit ? x + STEP : x)); }}>
           {rows.map((r) => {
             const isOpen = open === r.id;
             return (
@@ -118,7 +119,8 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
           })}
         </ul>
       )}
-      {more && <button type="button" onClick={() => setShown((s) => s + STEP)} className="min-h-11 w-full rounded-xl border border-line bg-card text-[13.5px] font-semibold text-brand">Show more</button>}
+      {rows && rows.length > 0 && <p className="m-0 px-1 text-[12.5px] text-dim">Showing the newest {n(rows.length)}{more ? ". Scroll the list for more." : "."}</p>}
+      {more && <button type="button" onClick={() => setShown((s) => s + STEP)} className="min-h-11 w-full rounded-xl border border-line bg-card text-[13.5px] font-semibold text-brand">Show {STEP} more</button>}
       {inRange && !more && data!.length >= 200 && <p className="m-0 px-1 text-[12.5px] text-dim">The tracker sends at most the newest 200 visits at once.</p>}
     </section>
   );

@@ -800,6 +800,17 @@
       ],
       "detail": "Owner-approved redesign after mockups. Arcade style: Chakra Petch font, indigo night-sky header (dark in both modes) with the date and time in India, a greeting, the page title, buttons for light/dark, alerts and all pages, and a live line with a heartbeat that beats once per real person online. Round section buttons on the header curve (Home: Right now, Google, Waiting, Sources, Indexed; Visitors and Google jump to their parts; Inbox switches Forms, Feedback, Leads). Floating bottom bar on phones (Home, Visitors, Google, Inbox) with Refresh as the raised middle button; links and Refresh in the header on computers. Light and dark mode (saved choice, else the phone setting). Home trimmed to: people today with the last 7 days and a one-line summary, AI-chat visits, online now, streamerOS downloads, visits; Google clicks with trend and top searches or pages; waiting forms, feedback, sign-ups, WhatsApp taps; sources as one bar; pages in Google per site. Countries, Live, Rankings, Clarity and Ads left the menu and forward to Visitors or Google.",
       "expect": "The owner reads the dashboard comfortably on a phone in either mode and finds what needs him on Home."
+    },
+    {
+      "id": "dashboard-scroll-dock-jobs",
+      "date": "2026-11-30",
+      "title": "Dashboard: scrolling lists, new bottom bar, Search Console buttons, Jobs button",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Every long list scrolls inside its own box (Home Google list now top 50 with bars; Every visit starts at 30, newest first by start time, loads 30 more as you scroll; tables show up to 100 rows with sticky headings; forms, feedback, links, pages, What worked). Bottom bar wears the indigo night sky in both modes with capital labels and a green pill on the current page. Each page not in Google in a site sheet has Open in Search Console (copies the link, opens the site in Search Console). Jobs has its own header button and a top-menu link on computers.",
+      "expect": "The owner can read long lists without endless page scroll and reach Jobs and Search Console in one tap."
     }
   ]
 }

@@ -78,7 +78,7 @@ export default function Changes() {
           />
 
           <Card title="The story behind each one" note="What we did, what we hoped for, and what the numbers say.">
-            <ul className="m-0 mt-3 list-none space-y-3 p-0">
+            <ul className="scrollbox scrollbox-tall m-0 mt-3 list-none space-y-3 p-0">
               {readings.slice().reverse().map((r) => (
                 <li key={r.change.id} className="rounded-xl bg-fg/[.03] px-3 py-3">
                   <div className="flex items-baseline justify-between gap-3">

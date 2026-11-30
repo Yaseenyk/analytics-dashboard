@@ -153,8 +153,8 @@ export function Rank({ title, items, max = 7, empty = "Nothing here yet.", note 
   return (
     <Card title={title} note={note}>
       {items.length ? (
-        <div className="mt-3 space-y-2.5">
-          {items.slice(0, max).map((i, ix) => (
+        <div className="scrollbox mt-3 space-y-2.5">
+          {items.slice(0, Math.max(max, 50)).map((i, ix) => (
             <div key={i[0]} style={{ "--r": ix } as React.CSSProperties} className="row-in grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
               <span className="[overflow-wrap:anywhere] text-[13px]" title={i[0]}>{i[0]}</span>
               <span className="font-mono text-[12px] text-mute">{i[2] ?? n(i[1])}</span>

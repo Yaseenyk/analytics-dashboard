@@ -196,7 +196,7 @@ function Sky() {
         <div className="flex items-center gap-3">
           <Link href="/" className="logo-wrap flex min-w-0 items-center gap-2.5 text-white" aria-label="Analytics home">
             <Logo className="h-[30px] w-[30px]" />
-            <span className="truncate text-[16px] font-bold tracking-tight">Analytics</span>
+            <span className="truncate text-[16px] font-bold tracking-tight max-[379px]:hidden">Analytics</span>
           </Link>
           <nav aria-label="Main" className="ml-6 hidden items-center gap-1 lg:flex">
             {GROUPS.map((g) => {
@@ -205,6 +205,7 @@ function Sky() {
                 <Link key={g.id} href={g.home} aria-current={on ? "page" : undefined} className={`rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${on ? "bg-white text-[#0c0a24]" : "text-[#c9c7ec] hover:bg-white/[.08] hover:text-white"}`}>{g.label}</Link>
               );
             })}
+            <Link href="/jobs/" aria-current={tab.id === "jobs" ? "page" : undefined} className={`rounded-full px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${tab.id === "jobs" ? "bg-white text-[#0c0a24]" : "text-[#c9c7ec] hover:bg-white/[.08] hover:text-white"}`}>Jobs</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2">
             <button type="button" onClick={run} disabled={busy} className="hidden h-10 items-center gap-2 rounded-full bg-[image:var(--grad)] px-4 text-[13.5px] font-bold text-[#0c0a24] disabled:opacity-70 lg:inline-flex">
@@ -213,6 +214,9 @@ function Sky() {
             <button type="button" onClick={flip} className={SKY_BTN} aria-label={light ? "Switch to dark" : "Switch to light"} title={light ? "Dark mode" : "Light mode"}>
               <Icon name={light ? "moon" : "sun"} className="h-[18px] w-[18px]" />
             </button>
+            <Link href="/jobs/" className={`${SKY_BTN} ${tab.id === "jobs" ? "!border-[#4ade80]/60 !bg-[#4ade80]/20 !text-[#4ade80]" : ""}`} aria-label="Automatic jobs" title="Automatic jobs" aria-current={tab.id === "jobs" ? "page" : undefined}>
+              <Icon name="jobs" className="h-[18px] w-[18px]" />
+            </Link>
             <NotificationBell className={SKY_BTN} radius={999} />
             <PopBox id="all-pages" title="All pages" radius={999} className={SKY_BTN} label="All pages" render={(close) => <AllPages close={close} />}>
               <Icon name="grid" className="h-[17px] w-[17px]" />
@@ -356,16 +360,15 @@ function Dock() {
   const item = (g: (typeof GROUPS)[number]) => {
     const on = tab.group === g.id;
     return (
-      <Link key={g.id} href={g.home} aria-current={on ? "page" : undefined} className={`flex flex-col items-center gap-1 text-[10.5px] font-semibold ${on ? "text-ink" : "text-dim"}`}>
-        <m.span className="grid place-items-center" whileTap={{ scale: 0.82 }} transition={{ type: "spring", stiffness: 500, damping: 16 }}><Icon name={g.icon} className="h-[22px] w-[22px]" /></m.span>
-        {g.label}
-        <span aria-hidden="true" className={`h-[3px] w-5 rounded-full ${on ? "bg-brand" : "bg-transparent"}`} />
+      <Link key={g.id} href={g.home} aria-current={on ? "page" : undefined} className={`dock-item flex flex-col items-center gap-1 ${on ? "is-on" : ""}`}>
+        <m.span className="dock-ic grid h-8 w-12 place-items-center rounded-full" whileTap={{ scale: 0.82 }} transition={{ type: "spring", stiffness: 500, damping: 16 }}><Icon name={g.icon} className="h-[21px] w-[21px]" /></m.span>
+        <span className="dock-lb">{g.label}</span>
       </Link>
     );
   };
   return (
     <div className="fixed inset-x-3 z-40 lg:hidden" style={{ bottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}>
-      <nav aria-label="Main" className="dock-pill grid h-[68px] grid-cols-[1fr_1fr_78px_1fr_1fr] items-center pt-1.5">
+      <nav aria-label="Main" className="dock-pill grid h-[70px] grid-cols-[1fr_1fr_78px_1fr_1fr] items-center pt-1">
         {item(a)}{item(b)}<span />{item(c)}{item(d)}
       </nav>
       <button type="button" onClick={run} disabled={busy} aria-label={busy ? "Refreshing" : "Refresh this screen"} className="absolute left-1/2 top-[-26px] grid h-[60px] w-[60px] -translate-x-1/2 place-items-center rounded-full bg-[image:var(--grad)] text-[#0c0a24] shadow-[0_10px_26px_-6px_rgba(99,102,241,.65)]">

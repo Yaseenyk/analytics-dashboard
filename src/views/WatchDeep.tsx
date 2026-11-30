@@ -24,14 +24,14 @@ const hourName = (h: number) => `${h % 12 === 0 ? 12 : h % 12}${h < 12 ? "am" : 
 export function AlertsCard({ ins }: { ins: Insights | null }) {
   const [all, setAll] = useState(false);
   const list = [...(ins?.alerts ?? [])].sort((x, y) => y.ts - x.ts);
-  const shown = all ? list : list.slice(0, 5);
+  const shown = all ? list : list.slice(0, 50);
   return (
     <Card title="What is new" note="The last 2 days: a download or contact, a new source, a broken page, a script error.">
       {!ins ? null : list.length === 0 ? (
         <p className="sub mt-3">Nothing new in the last 2 days.</p>
       ) : (
         <>
-          <ul className="m-0 mt-2 list-none divide-y divide-line p-0">
+          <ul className="scrollbox m-0 mt-2 list-none divide-y divide-line p-0">
             {shown.map((a) => (
               <li key={a.id} className="flex gap-2.5 py-2.5">
                 <i aria-hidden="true" className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${DOT[a.level]}`} />

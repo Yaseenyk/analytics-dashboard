@@ -176,7 +176,7 @@ export function FormInbox() {
         {!data ? (
           <div className="mt-3 space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-fg/[.03]" />)}</div>
         ) : rows.length ? (
-          <ul className="mt-2 divide-y divide-fg/[.06]">
+          <ul className="scrollbox scrollbox-tall mt-2 divide-y divide-fg/[.06]">
             {rows.map((l) => <Item key={l.id} l={l} keyStr={keyStr} all={all} open={openId === l.id} onToggle={() => setOpenId(openId === l.id ? "" : l.id)} onChange={() => setBump((b) => b + 1)} />)}
           </ul>
         ) : (

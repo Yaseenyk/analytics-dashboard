@@ -25,7 +25,7 @@ function BarList({ title, rows }: { title: string; rows: [string, number][] }) {
   return (
     <div className="min-w-0">
       <h3 className="text-[12.5px] font-semibold text-mute">{title}</h3>
-      <ul className="m-0 mt-1 list-none p-0">
+      <ul className="scrollbox m-0 mt-1 list-none p-0">
         {rows.map(([k, v]) => (
           <li key={k} className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-2 border-b border-fg/[.04] py-1.5 last:border-0">
             <span className="min-w-0"><span className="block [overflow-wrap:anywhere] text-[13px]">{k}</span><Bar v={v} max={max} /></span>
@@ -69,7 +69,7 @@ export default function Links() {
         <div className="mt-3 grid grid-cols-[minmax(0,1fr)_48px_48px_40px] gap-x-2 border-b border-fg/[.06] pb-1.5 text-[11.5px] text-dim">
           <span>Site · linking domains</span><span className="text-right">Domains</span><span className="text-right">Links</span><span className="text-right">New</span>
         </div>
-        <ul className="m-0 list-none p-0">
+        <ul className="scrollbox m-0 list-none p-0">
           {rows.map((r) => (
             <li key={r.h}>
               <button type="button" onClick={() => f.setSite(r.h)} className="grid w-full grid-cols-[minmax(0,1fr)_48px_48px_40px] items-center gap-x-2 border-b border-fg/[.04] py-2 text-left last:border-0 active:bg-fg/[.04]">
@@ -95,7 +95,7 @@ export default function Links() {
       <Card title="New links this week" extra={since ? <span className="text-[12px] text-dim">since {since}</span> : undefined} note={since ? "Domains Bing found linking to you that were not in the snapshot from about a week ago." : waitNote}>
         {since && fresh.length === 0 && <Empty msg="No new linking domains this week." />}
         {fresh.length > 0 && (
-          <ul className="m-0 mt-2 list-none p-0">
+          <ul className="scrollbox m-0 mt-2 list-none p-0">
             {fresh.slice(0, 30).map((x) => {
               const href = safeHref(x.from);
               return (
@@ -116,7 +116,7 @@ export default function Links() {
       <Card title="Lost this week" extra={since ? <span className="text-[12px] text-dim">since {since}</span> : undefined} note={since ? "Domains in the snapshot from about a week ago that Bing no longer shows. A link can also drop out because Bing reads only the top pages, so check before acting." : waitNote}>
         {since && lost.length === 0 && <Empty msg="No linking domains lost this week." />}
         {lost.length > 0 && (
-          <ul className="m-0 mt-2 list-none p-0">
+          <ul className="scrollbox m-0 mt-2 list-none p-0">
             {lost.slice(0, 30).map((x) => (
               <li key={x.h + x.domain} className="flex min-w-0 items-baseline justify-between gap-2 border-b border-fg/[.04] py-2 text-[13.5px] last:border-0">
                 <span className="[overflow-wrap:anywhere] text-bad">{x.domain}</span>

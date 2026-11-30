@@ -133,7 +133,9 @@ export default function Today() {
   const a = g ? gscTotals(g, f.site, false) : null;
   const b = g ? gscTotals(g, f.site, true) : null;
   const trend = g ? gscDaily(g, f.site).map((d) => d.clicks) : [];
-  const top = g ? gscMerge(g, f.site, list, 1).slice(0, 5) : null;
+  const allTop = g ? gscMerge(g, f.site, list, 1) : null;
+  const top = allTop ? allTop.slice(0, 50) : null;
+  const topMax = top && top.length ? Math.max(1, ...top.map((r) => +r[1])) : 1;
 
   const hosts = all ? SITE_HOSTS : [f.site];
   const ix = h ? indexBreakdown(hosts.map((x) => h.index?.[x])) : null;
@@ -219,11 +221,15 @@ export default function Today() {
               <button key={k} type="button" aria-pressed={list === k} onClick={() => setList(k)} className={`min-h-10 flex-1 rounded-xl text-[13.5px] font-bold transition-colors ${list === k ? "bg-card text-ink shadow-[var(--shadow)] [html:not(.light)_&]:bg-[#eeeeff] [html:not(.light)_&]:text-[#0c0a24]" : "text-mute"}`}>{l}</button>
             ))}
           </div>
-          <div className="mt-2">
+          {top && top.length > 0 && <p className="m-0 mt-2.5 px-1 text-[12px] text-dim">{allTop!.length > top.length ? `Top ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`}, most clicks first · scroll the list</p>}
+          <div className="mt-1 max-h-[360px] overflow-y-auto overscroll-contain pr-1">
             {!top ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : top.length === 0 ? <p className="m-0 py-3 text-[13.5px] text-dim">Nothing in this range yet.</p> : top.map((r) => (
-              <div key={String(r[0])} className="flex items-center gap-3 border-t border-line py-2.5 first:border-t-0">
-                <span className={`min-w-0 flex-1 break-words text-[14px] ${list === "pages" ? "font-mono text-[12.5px]" : "font-medium"}`}>{list === "pages" ? pathOf(String(r[0])) : String(r[0])}</span>
-                <span className="flex-none text-right tabular-nums"><b className="block text-[15px]">{n(r[1])}</b><span className="block text-[11px] text-dim">{n(r[2])} shown</span></span>
+              <div key={String(r[0])} className="border-t border-line py-2.5 first:border-t-0">
+                <div className="flex items-baseline gap-3">
+                  <span className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${list === "pages" ? "font-mono text-[12.5px]" : "text-[14px] font-medium"}`}>{list === "pages" ? pathOf(String(r[0])) : String(r[0])}</span>
+                  <span className="flex-none text-[12.5px] tabular-nums text-mute"><b className="text-[14px] text-ink">{n(r[1])}</b> {+r[1] === 1 ? "click" : "clicks"} · {n(r[2])} shown</span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-fg/[.07]"><i className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(2, (100 * +r[1]) / topMax)}%` }} /></div>
               </div>
             ))}
           </div>

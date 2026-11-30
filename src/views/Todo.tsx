@@ -127,7 +127,7 @@ export default function Todo() {
           <p className="sub">{t.groups ? `${actionLine(t)}, in ${t.groups} ${t.groups === 1 ? "group" : "groups"}. Tap a row to see exactly what to do.` : "Nothing needs action right now."}</p>
         </div>
         <div className="mt-4 grid grid-cols-[1fr_auto] border-y border-fg/[.06] px-5 py-2 text-[11.5px] text-dim"><span>Reason</span><span>Pages</span></div>
-        {action.length === 0 ? <p className="sub px-5 pb-5 pt-3">All clear.</p> : <ul className="m-0 list-none p-0">{action.map((x) => <Row key={x.id} x={x} sent={sentOf(x)} />)}</ul>}
+        {action.length === 0 ? <p className="sub px-5 pb-5 pt-3">All clear.</p> : <ul className="scrollbox scrollbox-tall m-0 list-none p-0">{action.map((x) => <Row key={x.id} x={x} sent={sentOf(x)} />)}</ul>}
       </section>
 
       {fine.length > 0 && (
@@ -137,7 +137,7 @@ export default function Todo() {
             <p className="sub">Google is not listing these, but that is expected or will fix itself. Tap one to see why.</p>
           </div>
           <div className="mt-4 grid grid-cols-[1fr_auto] border-y border-fg/[.06] px-5 py-2 text-[11.5px] text-dim"><span>Reason</span><span>Pages</span></div>
-          <ul className="m-0 list-none p-0">{fine.map((x) => <Row key={x.id} x={x} sent={sentOf(x)} />)}</ul>
+          <ul className="scrollbox m-0 list-none p-0">{fine.map((x) => <Row key={x.id} x={x} sent={sentOf(x)} />)}</ul>
         </section>
       )}
 

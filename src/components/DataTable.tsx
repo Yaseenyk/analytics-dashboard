@@ -28,7 +28,8 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
   const [dir, setDir] = useState(-1);
   const [q, setQ] = useState("");
   const [lim, setLim] = useState<number | null>(null);
-  const limit = lim ?? (small ? Math.min(max, 5) : max);
+  // show up to 100 rows; the list scrolls inside its box (owner, 30 Nov 2026)
+  const limit = lim ?? Math.max(max, 100);
 
   const shown = useMemo(() => {
     const ql = q.toLowerCase();
@@ -84,7 +85,7 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
               </select>
             </label>
           )}
-          <ul className="m-0 mt-2 list-none divide-y divide-line p-0">
+          <ul className="scrollbox m-0 mt-2 list-none divide-y divide-line p-0">
             {vis.map((r, ri) => { const few = !!weak?.(r); return (
               <li key={ri} className="py-2.5">
                 <div className={`text-[13.5px] leading-snug [overflow-wrap:anywhere] ${few ? "text-dim" : "text-ink"}`}>{few && <span className="mr-1.5 rounded bg-fg/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(r[0], fmt[0])}</div>
@@ -102,12 +103,12 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
           </ul>
         </>
       ) : (
-      <div className="mt-3 overflow-x-auto overscroll-x-contain">
+      <div className="scrollbox mt-3 overflow-x-auto">
         <table className="w-full min-w-max border-collapse text-[13px]">
           <thead>
             <tr>
               {cols.map((c, i) => (
-                <th key={c + i} aria-sort={th(i)} scope="col" className={`whitespace-nowrap border-b border-line py-2 text-[11.5px] font-medium ${i ? "w-px min-w-[5rem] px-3" : "sticky left-0 z-10 bg-card pr-3"} ${numeric(i) ? "text-right" : "text-left"}`}>
+                <th key={c + i} aria-sort={th(i)} scope="col" className={`whitespace-nowrap border-b border-line py-2 text-[11.5px] font-medium ${i ? "sticky top-0 z-10 w-px min-w-[5rem] bg-card px-3" : "sticky left-0 top-0 z-20 bg-card pr-3"} ${numeric(i) ? "text-right" : "text-left"}`}>
                   <button type="button" aria-describedby={id} onClick={() => { if (col === i) setDir(-dir); else { setCol(i); setDir(-1); } }} className={`inline-flex items-center gap-1 hover:text-ink ${col === i ? "text-brand" : "text-dim"}`}>
                     {c}
                     <span aria-hidden="true" className="text-[9px]">{col === i ? (dir > 0 ? "▲" : "▼") : ""}</span>

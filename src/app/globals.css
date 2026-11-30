@@ -183,15 +183,23 @@ html:not(.light) .orb:not(.orb-on) { background: #161438; }
 .orb.orb-on { background: var(--grad); color: #0c0a24; box-shadow: 0 0 0 4px var(--bg), 0 10px 24px -8px rgba(99, 102, 241, 0.6); }
 .filters { background: transparent; transition: background-color .2s ease, box-shadow .2s ease; }
 .filters.is-stuck { background: rgb(var(--bg-rgb) / .9); box-shadow: inset 0 -1px 0 var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* the bottom bar wears the header's night sky in both modes (owner, 30 Nov 2026) */
 .dock-pill {
-  background: var(--bar);
-  border: 1px solid var(--line);
+  background:
+    radial-gradient(80% 140% at 0% 0%, rgba(34, 197, 94, 0.22), transparent 60%),
+    radial-gradient(80% 140% at 100% 0%, rgba(99, 102, 241, 0.42), transparent 60%),
+    rgba(12, 10, 36, 0.94);
+  border: 1px solid rgba(129, 140, 248, 0.28);
   border-radius: 26px;
-  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 36px -14px rgba(8, 7, 26, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   -webkit-mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
   mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
 }
+.dock-item { color: #a9a7d6; }
+.dock-lb { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.dock-item.is-on { color: #4ade80; }
+.dock-item.is-on .dock-ic { background: rgba(74, 222, 128, 0.14); box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.35); }
 [id="now"], [id="google"], [id="inbox"], [id="from"], [id="indexed"], [id="people"], [id="visits"], [id="detail"], [id="links"], [id="pages"], [id="bing"] { scroll-margin-top: 110px; }
 .beat-run { stroke-dasharray: .12 .88; animation: beat 3.2s linear infinite; }
 @keyframes beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -214,3 +222,6 @@ html:not(.light) .hero-card {
 /* Chakra Petch is squared: its boldest is 700, and it reads best without tight letter-spacing */
 .font-black { font-weight: 700; letter-spacing: 0 !important; }
 h1 { letter-spacing: 0 !important; }
+/* every long list scrolls inside its own box (owner, 30 Nov 2026: "I need everything scrollable") */
+.scrollbox { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+.scrollbox-tall { max-height: min(70vh, 640px); }
