@@ -289,7 +289,7 @@ export default function Watch() {
   const has = !!sum && !!t && t.people + t.bots > 0;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {err && !sum && <p className="m-0 rounded-xl border border-warn/40 px-4 py-3 text-[13.5px] text-ink">Cannot reach our tracker right now. The numbers appear when it answers.</p>}
       {meFlash && <p role="status" className="m-0 rounded-xl border border-line px-4 py-3 text-[13.5px] text-ink">{meFlash === "on" ? "Done. This device is now left out on all 13 sites." : "Done. This device counts as a normal visitor again."}</p>}
 
@@ -301,7 +301,7 @@ export default function Watch() {
           <Tile href="/watch/#visits" icon="live" title="Online now" value={now ? n(now.people) : null} sub="Real people this minute" src="Our tracker · live" />
           <Tile icon="check" title="Reached a goal" value={reached === null ? null : n(reached)} sub={t ? `Real people who completed any goal, out of ${n(t.people)}` : "Real people who completed any goal"} src={tr} />
         </Grid>
-        <details className="group px-1 [&_summary::-webkit-details-marker]:hidden">
+        <details className="group [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-[13px] font-medium text-mute">How these are counted<Icon name="chevron" className="h-3.5 w-3.5 transition-transform group-open:rotate-180" /></summary>
           <p className="sub !mt-1">
             Our own tracker, not Google, for the last {days} days (it keeps 90). A person counts once a day however many pages they open. <b className="font-medium text-mute">Real people</b> are every visitor without evidence of a bot: those who tapped, scrolled or typed, plus those who only looked{sum?.idle && t?.looked ? ` (${n(sum.idle.left)} left within 2 seconds, ${n(sum.idle.stayed)} stayed and read)` : ""}. <b className="font-medium text-mute">Bots</b> showed evidence: a browser driven by software, a robot name, or a server network with no human action. <b className="font-medium text-mute">Reached a goal</b> is the same number as on Home: real people who sent a form, tapped WhatsApp, email or phone, downloaded a file, or went to an app store, GitHub or a product site.
@@ -318,7 +318,7 @@ export default function Watch() {
       {sum && !has && <Card title="No visits yet"><p className="sub mt-2">No visits in this period yet.</p></Card>}
 
       <div id="detail">
-        <p className="label m-0 mb-1 px-1 text-dim">More detail</p>
+        <p className="label m-0 mb-1 text-dim">More detail</p>
         {has && goals && (
           <Fold title="Goals" note="Each goal type, by site, by page, and where those people came from">
             <GoalsCard g={goals} all={all} people={t!.people} />

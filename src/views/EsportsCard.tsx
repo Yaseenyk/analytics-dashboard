@@ -54,7 +54,7 @@ export function EsportsCard({ part = "all" }: { part?: "all" | "signups" | "feed
   );
   const feedbackCard = (
     <Section title="Feedback from the Esports Hub app" note="Esports database · newest first" id="es-feedback">
-      <p className="m-0 px-1 text-[12.5px] leading-snug text-dim">The report button and contact form inside Esports Hub save here, never to email.</p>
+      <p className="m-0 text-[12.5px] leading-snug text-dim">The report button and contact form inside Esports Hub save here, never to email.</p>
       {items.length ? (
         <ul className="m-0 list-none space-y-2.5 p-0">
           {items.map((x) => (

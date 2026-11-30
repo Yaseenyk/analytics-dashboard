@@ -833,6 +833,17 @@
       ],
       "detail": "Section headings start on the box edge; the four small boxes share three fixed rows (label, number, two-line note) so numbers sit on one line; Google and Index cards get a three-column second row with hairlines; the locked forms row is a normal row; one card padding (16 px) at every width; values in one right-hand column.",
       "expect": "Home reads as a clean grid on a phone."
+    },
+    {
+      "id": "dashboard-spacing-google-dock",
+      "date": "2026-11-30",
+      "title": "Dashboard: new bottom bar, header fix, Google page restyle, even spacing on every page",
+      "kind": "design",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Bottom bar: one calm dark pill with Refresh inside it, normal-case labels. Header: the heartbeat moved inside the online pill so nothing overlaps the round buttons. Google page: metric boxes in the dashboard colours with check circles and change badges, swipeable chip tabs with no scrollbar, tables on phones as four even columns. One typeface everywhere (monospace replaced). Every page: text outside boxes on the box edge, 16 px inside every box, 24 px between sections, table filter, sort and rows on one line.",
+      "expect": "Every page reads as one clean, evenly spaced system on a phone."
     }
   ]
 }

@@ -16,11 +16,11 @@ import { CrawlIssues, PageIndexing, SpeedCard } from "./HealthExtras";
 function Explainer() {
   return (
     <details className="group rounded-2xl border border-line bg-card/60 [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-[13.5px] font-semibold text-mute group-open:text-ink">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-[13.5px] font-semibold text-mute group-open:text-ink">
         What do these statuses mean?
         <Icon name="chevron" className="h-4 w-4 flex-none text-dim transition-transform duration-300 group-open:rotate-180" />
       </summary>
-      <dl className="grid gap-4 px-5 pb-5 text-[13px] leading-relaxed text-mute md:grid-cols-3">
+      <dl className="grid gap-4 px-4 pb-4 text-[13px] leading-relaxed text-mute md:grid-cols-3">
         <div><dt className="font-semibold text-ink">Discovered, currently not indexed</dt><dd className="mt-1">Google knows the page exists (from the sitemap or a link) but has not visited it yet. It usually just needs time and links pointing at it.</dd></div>
         <div><dt className="font-semibold text-ink">Crawled, currently not indexed</dt><dd className="mt-1">Google read the page and chose not to keep it. Thin, repeated or low-value content is the usual cause. This one needs a better page, not more waiting.</dd></div>
         <div><dt className="font-semibold text-ink">URL is unknown to Google</dt><dd className="mt-1">Google has no record of the page yet. Request indexing in Search Console and make sure other pages link to it.</dd></div>

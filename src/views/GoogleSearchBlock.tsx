@@ -38,7 +38,7 @@ export function GoogleSearchBlock() {
   ];
   return (
     <section className="space-y-4" aria-label="Google search">
-      <div className="flex items-baseline justify-between gap-3 px-1">
+      <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 text-[15px] font-semibold tracking-tight">Google search · {f.site === "all" ? "all sites" : SITES[f.site]}</h2>
         <Link href="/search/" className="text-[12.5px] font-semibold text-brand">Search Console</Link>
       </div>
@@ -60,10 +60,10 @@ export function GoogleSearchBlock() {
           );
         })}
       </div>
-      <p className="sub !mt-0 px-1">Google reports Search Console 2 to 3 days late. Position: lower is better, so its arrow turns green when it falls. Turn on Compare to see the change on the period before.</p>
+      <p className="sub !mt-0">Google reports Search Console 2 to 3 days late. Position: lower is better, so its arrow turns green when it falls. Turn on Compare to see the change on the period before.</p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <GscRank title="Top Google searches" max={8} empty="No searches in this range yet." build={(gs, site) => gscMerge(gs, site, "queries", 1).map((r) => [String(r[0]), +r[1] + +r[2] / 1e6, `${n(r[1])} clicks · ${n(r[2])} shown`])} />
-        <GscRank title="Top pages in Google" max={8} empty="No pages in this range yet." build={(gs, site) => gscMerge(gs, site, "pages", 1).map((r) => [path(String(r[0])), +r[1] + +r[2] / 1e6, `${n(r[1])} clicks · ${n(r[2])} shown`])} />
+        <GscRank title="Top Google searches" max={8} empty="No searches in this range yet." build={(gs, site) => gscMerge(gs, site, "queries", 1).map((r) => [String(r[0]), +r[1] + +r[2] / 1e6, `${n(r[1])} ${+r[1] === 1 ? "click" : "clicks"} · ${n(r[2])} shown`])} />
+        <GscRank title="Top pages in Google" max={8} empty="No pages in this range yet." build={(gs, site) => gscMerge(gs, site, "pages", 1).map((r) => [path(String(r[0])), +r[1] + +r[2] / 1e6, `${n(r[1])} ${+r[1] === 1 ? "click" : "clicks"} · ${n(r[2])} shown`])} />
       </div>
       {v && v.sites.length > 1 && (
         <div className="card !p-0 overflow-hidden">

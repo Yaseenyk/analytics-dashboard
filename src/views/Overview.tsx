@@ -43,8 +43,8 @@ function SearchBlock() {
         <Tile href="/search/" icon="search" title="Average position" value={a && b ? <WithDelta v={a.pos ? a.pos.toFixed(1) : "–"} cur={a.pos} prev={b.pos} invert show={f.cmp} /> : null} sub="Lower is better; 1 is the top result" src={src} />
       </Grid>
       <div className={cols2}>
-        <GscRank title="Top searches" max={5} empty="No searches in this range yet." build={(gs, site) => gscMerge(gs, site, "queries", 1).map((r) => [String(r[0]), +r[1] + +r[2] / 1e6, `${n(r[1])} clicks · ${n(r[2])} shown`])} />
-        <GscRank title="Top pages" max={5} empty="No pages in this range yet." build={(gs, site) => gscMerge(gs, site, "pages", 1).map((r) => [path(String(r[0])), +r[1] + +r[2] / 1e6, `${n(r[1])} clicks · ${n(r[2])} shown`])} />
+        <GscRank title="Top searches" max={5} empty="No searches in this range yet." build={(gs, site) => gscMerge(gs, site, "queries", 1).map((r) => [String(r[0]), +r[1] + +r[2] / 1e6, `${n(r[1])} ${+r[1] === 1 ? "click" : "clicks"} · ${n(r[2])} shown`])} />
+        <GscRank title="Top pages" max={5} empty="No pages in this range yet." build={(gs, site) => gscMerge(gs, site, "pages", 1).map((r) => [path(String(r[0])), +r[1] + +r[2] / 1e6, `${n(r[1])} ${+r[1] === 1 ? "click" : "clicks"} · ${n(r[2])} shown`])} />
       </div>
       <Why>
         Google reports Search Console 2 to 3 days late. Turn on Compare to see each number against the {g?.days ?? daysFor(f.range)} days before.{" "}
@@ -119,7 +119,7 @@ export default function Overview() {
           <Tile href="/watch/" icon="sources" title="AI visits" value={src ? n(src.ai) : null} sub="From links in ChatGPT, Gemini, Perplexity and other AI" src={tr} />
           <Tile href="/watch/" icon="check" title="Reached a goal" value={reached === null ? null : n(reached)} sub={t ? `Real people who completed any goal, out of ${n(t.people)}` : "Real people who completed any goal"} src={tr} />
         </Grid>
-        <h3 className="m-0 px-1 pt-1 text-[13px] font-semibold text-mute">Actions</h3>
+        <h3 className="m-0 pt-1 text-[13px] font-semibold text-mute">Actions</h3>
         <Grid cols={3}>
           <Tile href="/forms/" icon="leads" title="Forms submitted" value={locked ? "Locked" : forms === null ? null : n(forms)} sub={locked ? lockSub : "Saved in your form inbox"} src={inbox} />
           <Tile href="/feedback/" icon="help" title="Feedback" value={locked ? "Locked" : feedback === null ? null : `${n(feedback)}${capped ? "+" : ""}`} sub={locked ? lockSub : esOn ? `App ${n(esFeedback)}, contact ${n(esContacts)}, forms ${n(feedbackForms)}` : "Feedback forms"} src={inbox} />

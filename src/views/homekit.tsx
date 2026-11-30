@@ -41,7 +41,7 @@ export function Tile({ href, icon, title, value, sub, src, wide, tone }: {
 export function Section({ title, note, children, id }: { title: string; note?: ReactNode; children: ReactNode; id?: string }) {
   return (
     <section aria-labelledby={id} className="space-y-2.5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <h2 id={id} className="m-0 text-[15px] font-semibold tracking-tight text-ink">{title}</h2>
         {note && <span className="text-[12px] text-dim">{note}</span>}
       </div>
@@ -57,7 +57,7 @@ export const Grid = ({ children, cols = 4 }: { children: ReactNode; cols?: 2 | 3
 );
 
 /** One plain line under a block that explains why two numbers differ. */
-export const Why = ({ children }: { children: ReactNode }) => <p className="m-0 px-1 text-[12.5px] leading-snug text-dim">{children}</p>;
+export const Why = ({ children }: { children: ReactNode }) => <p className="m-0 text-[12.5px] leading-snug text-dim">{children}</p>;
 
 /**
  * A section that stays folded until tapped. Its content is only built (and its data only asked for) once it is opened, so a closed
@@ -67,7 +67,7 @@ export function Fold({ title, note, children }: { title: string; note?: string; 
   const [open, setOpen] = useState(false);
   return (
     <section className="border-t border-line">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-[56px] w-full items-center gap-3 px-1 py-3 text-left">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-[56px] w-full items-center gap-3 py-3 text-left">
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-semibold text-ink">{title}</span>
           {note && <span className="mt-0.5 block text-[12.5px] leading-snug text-dim">{note}</span>}

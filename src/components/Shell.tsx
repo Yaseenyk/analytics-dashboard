@@ -119,18 +119,18 @@ function useOnline(): number | null {
  * when nobody is on. It is the logo's chart line turned into a pulse.
  */
 function Heartbeat({ people }: { people: number | null }) {
-  const beats = Math.min(9, people ?? 0);
-  const W = 600, mid = 30;
+  const beats = Math.min(4, people ?? 0);
+  const W = 64, mid = 9;
   let d = `M0 ${mid}`;
   for (let i = 0; i < beats; i++) {
     const x = ((i + 1) * W) / (beats + 1);
-    d += ` L${x - 16} ${mid} L${x - 9} ${mid - 6} L${x - 4} ${mid + 5} L${x} ${mid - 22} L${x + 5} ${mid + 12} L${x + 10} ${mid}`;
+    d += ` L${x - 6} ${mid} L${x - 3} ${mid - 3} L${x - 1} ${mid + 2} L${x + 1} ${mid - 8} L${x + 3} ${mid + 5} L${x + 5} ${mid}`;
   }
   d += ` L${W} ${mid}`;
   return (
-    <svg className="pointer-events-none absolute inset-x-0 bottom-[34px] h-[60px] w-full" viewBox={`0 0 ${W} 60`} preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} fill="none" stroke="rgba(74,222,128,.2)" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-      {beats > 0 && <path key={beats} className="beat-run" d={d} pathLength={1} fill="none" stroke="#4ade80" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+    <svg className="h-[18px] w-[64px] flex-none" viewBox={`0 0 ${W} 18`} aria-hidden="true">
+      <path d={d} fill="none" stroke="rgba(74,222,128,.28)" strokeWidth="1.4" strokeLinejoin="round" />
+      {beats > 0 && <path key={beats} className="beat-run" d={d} pathLength={1} fill="none" stroke="#4ade80" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
     </svg>
   );
 }
@@ -190,8 +190,7 @@ function Sky() {
   const home = tab.id === "home";
   const orbs = ORBS[tab.group];
   return (
-    <header className={`sky relative z-10 -mx-5 px-5 pt-[calc(14px+env(safe-area-inset-top,0px))] sm:-mx-7 sm:px-7 ${orbs ? "pb-[70px]" : "pb-10"}`}>
-      <Heartbeat people={online} />
+    <header className={`sky relative z-10 -mx-5 px-5 pt-[calc(14px+env(safe-area-inset-top,0px))] sm:-mx-7 sm:px-7 ${orbs ? "pb-[78px]" : "pb-10"}`}>
       <div className="relative mx-auto max-w-[1100px]">
         <div className="flex items-center gap-3">
           <Link href="/" className="logo-wrap flex min-w-0 items-center gap-2.5 text-white" aria-label="Analytics home">
@@ -237,9 +236,10 @@ function Sky() {
               <p className="m-0 mt-1.5 max-w-[60ch] text-[13.5px] leading-snug text-[#c2c0e6]">{tab.what}</p>
             </>
           )}
-          <p className="m-0 mt-3 inline-flex items-center gap-2 rounded-full bg-white/[.07] py-1 pl-2.5 pr-3 text-[12.5px] font-semibold text-[#dcdbf5]">
+          <p className="m-0 mt-3 inline-flex items-center gap-2 rounded-full bg-white/[.07] py-1 pl-2.5 pr-2 text-[12.5px] font-semibold text-[#dcdbf5]">
             <span className={online ? "live-dot" : "inline-block h-[7px] w-[7px] rounded-full bg-white/30"} />
             {online === null ? "Checking who is online" : online === 0 ? "Nobody on your sites right now" : `${online} ${online === 1 ? "person" : "people"} on your sites right now`}
+            <Heartbeat people={online} />
           </p>
         </div>
       </div>
@@ -352,7 +352,7 @@ function Filters() {
   );
 }
 
-/** The floating bar on a phone: four places and Refresh raised in the middle. */
+/** The floating bar on a phone: four places, with Refresh as a round button in the middle of the bar. */
 function Dock() {
   const tab = useTab();
   const { run, busy } = useRefreshAll();
@@ -360,20 +360,23 @@ function Dock() {
   const item = (g: (typeof GROUPS)[number]) => {
     const on = tab.group === g.id;
     return (
-      <Link key={g.id} href={g.home} aria-current={on ? "page" : undefined} className={`dock-item flex flex-col items-center gap-1 ${on ? "is-on" : ""}`}>
-        <m.span className="dock-ic grid h-8 w-12 place-items-center rounded-full" whileTap={{ scale: 0.82 }} transition={{ type: "spring", stiffness: 500, damping: 16 }}><Icon name={g.icon} className="h-[21px] w-[21px]" /></m.span>
+      <Link key={g.id} href={g.home} aria-current={on ? "page" : undefined} className={`dock-item flex h-full flex-col items-center justify-center gap-1 ${on ? "is-on" : ""}`}>
+        <m.span className="grid place-items-center" whileTap={{ scale: 0.85 }} transition={{ type: "spring", stiffness: 500, damping: 16 }}><Icon name={g.icon} className="h-[22px] w-[22px]" /></m.span>
         <span className="dock-lb">{g.label}</span>
       </Link>
     );
   };
   return (
-    <div className="fixed inset-x-3 z-40 lg:hidden" style={{ bottom: "calc(12px + env(safe-area-inset-bottom, 0px))" }}>
-      <nav aria-label="Main" className="dock-pill grid h-[70px] grid-cols-[1fr_1fr_78px_1fr_1fr] items-center pt-1">
-        {item(a)}{item(b)}<span />{item(c)}{item(d)}
+    <div className="fixed inset-x-3 z-40 lg:hidden" style={{ bottom: "calc(10px + env(safe-area-inset-bottom, 0px))" }}>
+      <nav aria-label="Main" className="dock-pill mx-auto grid h-[64px] max-w-[460px] grid-cols-5 items-center px-1">
+        {item(a)}{item(b)}
+        <span className="grid place-items-center">
+          <button type="button" onClick={run} disabled={busy} aria-label={busy ? "Refreshing" : "Refresh this screen"} className="dock-fab grid h-[48px] w-[48px] place-items-center rounded-full text-[#0c0a24]">
+            <Icon name="refresh" className={`h-[22px] w-[22px] ${busy ? "animate-spin" : ""}`} />
+          </button>
+        </span>
+        {item(c)}{item(d)}
       </nav>
-      <button type="button" onClick={run} disabled={busy} aria-label={busy ? "Refreshing" : "Refresh this screen"} className="absolute left-1/2 top-[-26px] grid h-[60px] w-[60px] -translate-x-1/2 place-items-center rounded-full bg-[image:var(--grad)] text-[#0c0a24] shadow-[0_10px_26px_-6px_rgba(99,102,241,.65)]">
-        <Icon name="refresh" className={`h-6 w-6 ${busy ? "animate-spin" : ""}`} />
-      </button>
     </div>
   );
 }

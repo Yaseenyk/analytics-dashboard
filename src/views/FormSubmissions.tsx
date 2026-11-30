@@ -43,7 +43,7 @@ export default function FormSubmissions() {
       </Grid>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search forms, sites, names, messages" aria-label="Search form submissions" className="min-h-11 w-full !rounded-xl" inputMode="search" />
       <Section title={`Every submission${data ? ` (${rows.length})` : ""}`} note="Newest first · India time" id="forms-list">
-        <p className="m-0 px-1 text-[12.5px] leading-snug text-dim">Email and phone are shortened here. The full details, reply buttons and notes are on <Link href="/leads/" className="font-semibold text-brand">Leads</Link>.</p>
+        <p className="m-0 text-[12.5px] leading-snug text-dim">Email and phone are shortened here. The full details, reply buttons and notes are on <Link href="/leads/" className="font-semibold text-brand">Leads</Link>.</p>
         {!data ? (
           err ? <Empty msg="Could not reach the form inbox. Reload to try again." /> : <div className="space-y-2.5"><Sk w="100%" h={110} /><Sk w="100%" h={110} /></div>
         ) : rows.length ? (

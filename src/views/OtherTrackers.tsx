@@ -50,7 +50,7 @@ export default function OtherTrackers() {
         <Tile icon="live" title="Sessions recorded (Clarity)" value={clarity ? (m.clarity === null ? "–" : n(m.clarity)) : null} sub="How people scroll, click and get stuck" src="Microsoft Clarity · last 3 days" />
         <Tile href="/pages/" icon="pages" title="All top pages" value="Open" sub="Every page by views, from Google Analytics" src={gaTag} />
       </Grid>
-      <div className="px-1 pt-2">
+      <div className="pt-2">
         <h3 className="m-0 text-[15px] font-semibold text-ink">Google Analytics: where visitors came from</h3>
         <p className="m-0 mt-1 text-[12.5px] leading-snug text-dim">Its own source and campaign breakdown. Our tracker&apos;s sources are at the top of Watch. <Link href="/search/" className="font-medium text-brand">Search</Link> has what people typed into Google and Bing.</p>
       </div>

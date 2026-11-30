@@ -66,7 +66,12 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
       {(showFilter || rows.length > 1) && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {showFilter && <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label={`Filter ${title}`} className="min-w-0 basis-full md:flex-1 md:basis-32" />}
-                    {showRows && (
+          {small && cols.length > 2 && rows.length > 1 && (
+            <select aria-label={`Sort ${title}`} value={col ?? 0} onChange={(e) => { setCol(+e.target.value); setDir(-1); }}>
+              {cols.map((c, i) => <option key={c + i} value={i}>Sort: {c}</option>)}
+            </select>
+          )}
+          {showRows && (
             <select aria-label="Rows" value={limit} onChange={(e) => setLim(+e.target.value)}>
               {[...new Set([limit, max, 25, 100, 100000])].sort((a, b) => a - b).map((v) => <option key={v} value={v}>{v === 100000 ? "All" : `${v} rows`}</option>)}
             </select>
@@ -78,23 +83,17 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
           "name value", so no number hides off the right edge */}
       {small ? (
         <>
-          {cols.length > 2 && rows.length > 1 && (
-            <label className="mt-2 flex items-center gap-2 text-[12px] text-dim">Sort by
-              <select aria-label={`Sort ${title}`} value={col ?? 0} onChange={(e) => { setCol(+e.target.value); setDir(-1); }}>
-                {cols.map((c, i) => <option key={c + i} value={i}>{c}</option>)}
-              </select>
-            </label>
-          )}
+
           <ul className="scrollbox m-0 mt-2 list-none divide-y divide-line p-0">
             {vis.map((r, ri) => { const few = !!weak?.(r); return (
               <li key={ri} className="py-2.5">
                 <div className={`text-[13.5px] leading-snug [overflow-wrap:anywhere] ${few ? "text-dim" : "text-ink"}`}>{few && <span className="mr-1.5 rounded bg-fg/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(r[0], fmt[0])}</div>
                 {bar != null && <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-fg/[.06]"><div className="h-full rounded-full bg-brand/70" style={{ width: `${pctOf(r)}%` }} /></div>}
-                <dl className="m-0 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
+                <dl className="m-0 mt-2 grid gap-x-3 gap-y-1.5 text-[12px]" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, r.length - 1))}, minmax(0, 1fr))` }}>
                   {r.slice(1).map((c, k) => (
-                    <div key={k} className="flex min-w-0 items-baseline gap-1.5">
-                      <dt className="text-dim">{cols[k + 1]}</dt>
-                      <dd className={`m-0 [overflow-wrap:anywhere] ${numeric(k + 1) ? "font-mono font-semibold text-ink" : "text-mute"}`}>{fmtCell(c, fmt[k + 1])}</dd>
+                    <div key={k} className="min-w-0">
+                      <dt className="truncate text-[11px] text-dim">{cols[k + 1]}</dt>
+                      <dd className={`m-0 mt-0.5 [overflow-wrap:anywhere] ${numeric(k + 1) ? "text-[13.5px] font-bold tabular-nums text-ink" : "text-mute"}`}>{fmtCell(c, fmt[k + 1])}</dd>
                     </div>
                   ))}
                 </dl>

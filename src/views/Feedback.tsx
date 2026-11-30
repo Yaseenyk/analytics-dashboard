@@ -29,7 +29,7 @@ export default function Feedback() {
   return (
     <>
       {esports ? <Boundary label="Esports feedback"><EsportsCard part="feedback" /></Boundary> : (
-        <Section title="Esports Hub app"><p className="m-0 px-1 text-[13.5px] text-mute">Only Esports Hub has an in-app feedback button. Pick All sites or Esports Hub to see it.</p></Section>
+        <Section title="Esports Hub app"><p className="m-0 text-[13.5px] text-mute">Only Esports Hub has an in-app feedback button. Pick All sites or Esports Hub to see it.</p></Section>
       )}
       <Section title="Feedback forms on the sites" note="Form inbox · newest first" id="fb-forms">
         {forms.length ? (

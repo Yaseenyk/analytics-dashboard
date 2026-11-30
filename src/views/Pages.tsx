@@ -79,7 +79,7 @@ function Story({ titles }: { titles: Map<string, string> }) {
           </ul>
         </Card>
       )}
-      <p className="sub !mt-0 px-1">Which pages grew or dropped cannot be shown yet: the saved Google Analytics copy keeps one period per page, without the period before. Page names come from the nightly site check; a path is shown when the page has no name there.</p>
+      <p className="sub !mt-0">Which pages grew or dropped cannot be shown yet: the saved Google Analytics copy keeps one period per page, without the period before. Page names come from the nightly site check; a path is shown when the page has no name there.</p>
     </>
   );
 }

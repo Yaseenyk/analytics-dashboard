@@ -42,7 +42,7 @@ export default function Changes() {
   return (
     <div className="space-y-4">
       <GoogleSearchBlock />
-      <h2 className="m-0 px-1 pt-2 text-[15px] font-semibold tracking-tight">What our changes did{f.site === "all" ? "" : ` · ${SITES[f.site]}`}</h2>
+      <h2 className="m-0 pt-2 text-[15px] font-semibold tracking-tight">What our changes did{f.site === "all" ? "" : ` · ${SITES[f.site]}`}</h2>
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
         {tile("Helped", count("helped"), "pages in Google or impressions up", count("helped") ? "text-good" : "")}
@@ -50,7 +50,7 @@ export default function Changes() {
         {tile("No clear effect", count("no-effect"), "numbers barely moved")}
         {tile("Too early", count("too-early"), "less than 7 days of data")}
       </div>
-      <p className="sub !mt-0 px-1">Each change is compared with the 14 days before it and the days after it (up to 28), from Search Console and the daily index check. This is a reading, not proof: when several things change in the same week we cannot say which one did it, and the table says so.</p>
+      <p className="sub !mt-0">Each change is compared with the 14 days before it and the days after it (up to 28), from Search Console and the daily index check. This is a reading, not proof: when several things change in the same week we cannot say which one did it, and the table says so.</p>
 
       {!readings ? (
         <Sk w="100%" h={160} />

@@ -9,7 +9,7 @@ import { useFilters } from "@/lib/filters";
 import type { Cell, Series } from "@/lib/types";
 import { AreaChart } from "@/components/charts";
 import { DataTable } from "@/components/DataTable";
-import { Card, Delta, Empty, ErrorCard, Kpi, SkChart, SkKpi, SkTable } from "@/components/ui";
+import { Card, Delta, Empty, ErrorCard, Icon, Kpi, SkChart, SkKpi, SkTable } from "@/components/ui";
 import AllPages from "./AllPages";
 import Links from "./Links";
 import { grid4 } from "./kit";
@@ -17,8 +17,9 @@ import { grid4 } from "./kit";
 type Metric = "clicks" | "impr" | "ctr" | "pos";
 const DIMS: [string, string][] = [["queries", "Queries"], ["pages", "Pages"], ["countries", "Countries"], ["devices", "Devices"], ["daily", "Dates"], ["queryPage", "Query on page"]];
 const TOP: Record<string, string> = { queries: "Top queries", pages: "Top pages", countries: "Countries", devices: "Devices", daily: "Dates", queryPage: "Top queries on pages" };
-/** The four metric tiles take Search Console's colours so the report reads the same. */
-const GSC_COLOR: Record<Metric, string> = { clicks: "#4285f4", impr: "#7e57c2", ctr: "#0f9d58", pos: "#f29900" };
+/** The four metrics in the dashboard's own colours (Arcade, 30 Nov 2026), set for light and dark in globals.css. */
+const GSC_COLOR: Record<Metric, string> = { clicks: "var(--m1)", impr: "var(--m2)", ctr: "var(--m3)", pos: "var(--m4)" };
+const GSC_RGB: Record<Metric, string> = { clicks: "var(--m1-rgb)", impr: "var(--m2-rgb)", ctr: "var(--m3-rgb)", pos: "var(--m4-rgb)" };
 const DIM_LABEL: Record<string, string> = { queries: "Query", pages: "Page", countries: "Country", devices: "Device" };
 
 function GoogleSearch() {
@@ -95,36 +96,39 @@ function GoogleSearch() {
   const dateLabel = (calc.gd.length ? `${calc.gd[0].d} to ${calc.gd[calc.gd.length - 1].d}` : "").replace(/-/g, "/");
   return (
     <>
-      <p className="px-1 text-[13px] leading-relaxed text-mute">New to these numbers? Tap a word: <Term k="clicks">Clicks</Term> · <Term k="impressions">Impressions</Term> · <Term k="ctr">CTR</Term> · <Term k="position">Position</Term></p>
+      <p className="m-0 text-[13px] leading-relaxed text-mute">New to these numbers? Tap a word: <Term k="clicks">Clicks</Term> · <Term k="impressions">Impressions</Term> · <Term k="ctr">CTR</Term> · <Term k="position">Position</Term></p>
       <div className="hidden flex-wrap gap-2 text-[12.5px] sm:flex" aria-label="Report filters">
-        <span className="rounded-lg border border-line px-3 py-1 text-mute">Search type: <b className="text-ink">Web</b></span>
-        <span className="rounded-lg border border-line px-3 py-1 text-mute">Date: <b className="text-ink">{DEFAULT_RANGES.find((x) => x.id === f.range)?.label ?? f.range}</b>{dateLabel ? <span className="text-dim"> ({dateLabel})</span> : null}</span>
-        <span className="rounded-lg border border-line px-3 py-1 text-mute">Property: <b className="text-ink">{f.site === "all" ? "All sites" : label(f.site)}</b></span>
+        <span className="rounded-full border border-line px-3 py-1 text-mute">Search type: <b className="text-ink">Web</b></span>
+        <span className="rounded-full border border-line px-3 py-1 text-mute">Date: <b className="text-ink">{DEFAULT_RANGES.find((x) => x.id === f.range)?.label ?? f.range}</b>{dateLabel ? <span className="text-dim"> ({dateLabel})</span> : null}</span>
+        <span className="rounded-full border border-line px-3 py-1 text-mute">Property: <b className="text-ink">{f.site === "all" ? "All sites" : label(f.site)}</b></span>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-line bg-card animate-fadein">
+      <div className="hero-card overflow-hidden rounded-[22px] animate-fadein">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          {toggles.map((t) => {
+          {toggles.map((t, i) => {
             const on = sm[t.key];
             const c = GSC_COLOR[t.key];
             return (
-              <button key={t.key} type="button" aria-pressed={on} onClick={() => setSm({ ...sm, [t.key]: !sm[t.key] })} className="text-left transition-colors" style={on ? { background: `${c}1f`, boxShadow: `inset 0 2px 0 ${c}` } : undefined}>
-                <div className="px-4 py-3.5">
-                  <div className="flex items-center gap-2 text-[12.5px]" style={{ color: "var(--mute)" }}>
-                    <i className="grid h-3.5 w-3.5 place-items-center rounded-[3px] border-2 text-[9px] leading-none" style={{ borderColor: c, background: on ? c : "transparent", color: "#fff" }}>{on ? "✓" : ""}</i>
-                    {t.name}
-                  </div>
-                  <div className="mt-1 text-[24px] font-semibold leading-tight tracking-tight">{t.value}</div>
-                  {f.cmp && t.prev ? <div className="mt-0.5 font-mono text-[11px]" style={{ opacity: on ? 0.85 : 0.6 }}>{t.cur >= t.prev ? "▲" : "▼"} {Math.abs(((t.cur - t.prev) / t.prev) * 100).toFixed(0)}% vs previous</div> : null}
-                </div>
+              <button key={t.key} type="button" aria-pressed={on} onClick={() => setSm({ ...sm, [t.key]: !sm[t.key] })}
+                className={`flex flex-col px-4 py-3.5 text-left transition-colors ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+                style={on ? { background: `rgb(${GSC_RGB[t.key]} / .1)` } : undefined}>
+                <span className="flex items-center gap-2 whitespace-nowrap text-[12.5px] font-semibold text-mute">
+                  <i className="grid h-4 w-4 flex-none place-items-center rounded-full border-2 transition-colors" style={{ borderColor: c, background: on ? c : "transparent" }} aria-hidden="true">
+                    {on && <Icon name="check" className="h-2.5 w-2.5 text-[#0c0a24] [stroke-width:3.5]" />}
+                  </i>
+                  {t.name}
+                </span>
+                <span className="mt-2 flex h-[28px] items-center text-[26px] font-black leading-none tabular-nums" style={on ? { color: c } : undefined}>{t.value}</span>
+                <span className="mt-2 flex h-5 items-center">{f.cmp && t.prev ? <Delta show cur={t.cur} prev={t.prev} invert={t.invert} /> : <span className="text-[11.5px] text-dim">No earlier period</span>}</span>
               </button>
             );
           })}
         </div>
-        <AreaChart bare title="Performance" series={series} norm empty="Select a metric above to show it." />
+        <div className="border-t border-line"><AreaChart bare title="Performance" series={series} norm empty="Select a metric above to show it." /></div>
       </div>
-      <div className="flex gap-6 overflow-x-auto border-b border-line" role="tablist" aria-label="Report dimension">
+      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:-mx-7 sm:px-7" role="tablist" aria-label="Report dimension">
         {DIMS.map(([id, nm]) => (
-          <button key={id} type="button" role="tab" aria-selected={dim === id} onClick={() => setDim(id)} className={`-mb-px whitespace-nowrap border-b-2 px-0.5 pb-2.5 pt-1 text-[12.5px] font-semibold uppercase tracking-wide transition-colors ${dim === id ? "border-[#4285f4] text-[#8ab4f8]" : "border-transparent text-dim hover:text-ink"}`}>{nm}</button>
+          <button key={id} type="button" role="tab" aria-selected={dim === id} onClick={() => setDim(id)}
+            className={`min-h-9 flex-none whitespace-nowrap rounded-full border px-4 text-[13px] font-semibold transition-colors ${dim === id ? "border-transparent bg-[image:var(--grad)] text-[#0c0a24]" : "border-line bg-card text-mute hover:text-ink"}`}>{nm}</button>
         ))}
       </div>
       <DataTable key={dim} title={TOP[dim] ?? ""} cols={table.cols} rows={table.rows} fmt={table.fmt} bar={table.bar} sort={table.sort} max={20} />
@@ -194,11 +198,11 @@ export function BingSearch() {
 export default function Search() {
   return (
     <>
-      <div id="google"><GoogleSearch /></div>
-      <div id="links"><Links /></div>
-      <div id="pages"><AllPages /></div>
+      <div id="google" className="space-y-3"><GoogleSearch /></div>
+      <div id="links" className="space-y-3"><Links /></div>
+      <div id="pages" className="space-y-3"><AllPages /></div>
       <section id="bing" className="space-y-4 border-t border-line pt-5" aria-labelledby="bing-h">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h2 id="bing-h" className="m-0 text-[17px] font-semibold tracking-tight text-ink">Bing</h2>
           <span className="text-[12px] text-dim">Bing Webmaster Tools</span>
         </div>

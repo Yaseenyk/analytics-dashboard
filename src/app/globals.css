@@ -64,7 +64,7 @@ html.light {
 
 @layer components {
   .card {
-    @apply min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5;
+    @apply min-w-0 rounded-xl border border-line bg-card p-4;
     box-shadow: var(--shadow);
   }
   .h2 { @apply m-0 text-[14px] font-semibold tracking-tight; }
@@ -159,6 +159,7 @@ body { overflow-x: clip; max-width: 100%; }
 /* One corner radius for every box, whatever the view asked for. */
 .rounded-2xl, .rounded-3xl { border-radius: 20px; }
 .rounded-xl { border-radius: 16px; }
+.card { border-radius: 22px; }
 
 /* ---- .tint is kept for older views but is now the plain card: same surface, same hairline, no coloured top line or wash.
    Labels are muted text; only the small icon chip carries the one accent. ---- */
@@ -183,23 +184,20 @@ html:not(.light) .orb:not(.orb-on) { background: #161438; }
 .orb.orb-on { background: var(--grad); color: #0c0a24; box-shadow: 0 0 0 4px var(--bg), 0 10px 24px -8px rgba(99, 102, 241, 0.6); }
 .filters { background: transparent; transition: background-color .2s ease, box-shadow .2s ease; }
 .filters.is-stuck { background: rgb(var(--bg-rgb) / .9); box-shadow: inset 0 -1px 0 var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-/* the bottom bar wears the header's night sky in both modes (owner, 30 Nov 2026) */
+/* the bottom bar: one calm dark pill in both modes (matches the header), Refresh as a round button inside it */
 .dock-pill {
-  background:
-    radial-gradient(80% 140% at 0% 0%, rgba(34, 197, 94, 0.22), transparent 60%),
-    radial-gradient(80% 140% at 100% 0%, rgba(99, 102, 241, 0.42), transparent 60%),
-    rgba(12, 10, 36, 0.94);
-  border: 1px solid rgba(129, 140, 248, 0.28);
-  border-radius: 26px;
-  box-shadow: 0 18px 36px -14px rgba(8, 7, 26, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(17, 15, 44, 0.92);
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  border-radius: 22px;
+  box-shadow: 0 14px 30px -12px rgba(8, 7, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  -webkit-mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
-  mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
 }
-.dock-item { color: #a9a7d6; }
-.dock-lb { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.dock-item.is-on { color: #4ade80; }
-.dock-item.is-on .dock-ic { background: rgba(74, 222, 128, 0.14); box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.35); }
+.dock-item { color: #9a98c6; transition: color .2s ease; }
+.dock-lb { font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+.dock-item.is-on { color: #ffffff; }
+.dock-item.is-on svg { color: #4ade80; }
+.dock-fab { background: var(--grad); box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.dock-fab:active { transform: scale(.94); }
 [id="now"], [id="google"], [id="inbox"], [id="from"], [id="indexed"], [id="people"], [id="visits"], [id="detail"], [id="links"], [id="pages"], [id="bing"] { scroll-margin-top: 110px; }
 .beat-run { stroke-dasharray: .12 .88; animation: beat 3.2s linear infinite; }
 @keyframes beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -225,3 +223,11 @@ h1 { letter-spacing: 0 !important; }
 /* every long list scrolls inside its own box (owner, 30 Nov 2026: "I need everything scrollable") */
 .scrollbox { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
 .scrollbox-tall { max-height: min(70vh, 640px); }
+/* the four Search Console metrics, in the dashboard's colours */
+:root { --m1: #4ade80; --m2: #818cf8; --m3: #22d3ee; --m4: #fbbf24; --m1-rgb: 74 222 128; --m2-rgb: 129 140 248; --m3-rgb: 34 211 238; --m4-rgb: 251 191 36; }
+html.light { --m1: #15803d; --m2: #4f46e5; --m3: #0e7490; --m4: #b45309; --m1-rgb: 21 128 61; --m2-rgb: 79 70 229; --m3-rgb: 14 116 144; --m4-rgb: 180 83 9; }
+/* horizontal chip rows scroll by swipe, without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+/* one typeface everywhere (owner, 30 Nov 2026): the old monospace numbers and labels now use Chakra Petch with even-width digits */
+.font-mono { font-family: var(--font-inter), system-ui, sans-serif !important; font-variant-numeric: tabular-nums; letter-spacing: 0; }

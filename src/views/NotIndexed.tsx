@@ -149,7 +149,7 @@ export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: 
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search these pages" aria-label="Search these pages" className="field min-h-11 min-w-0 flex-1 !rounded-xl" inputMode="search" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
         <button type="button" className={btn} onClick={copyAll}>Copy all</button>
       </div>
-      <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Priority">
+      <div className="no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Priority">
         {(["all", "high", "medium", "low"] as const).map((l) => (
           <button key={l} type="button" aria-pressed={pri === l} onClick={() => setPri(l)} className={`min-h-9 shrink-0 rounded-lg px-3 text-[13px] font-semibold ${pri === l ? "bg-brand/15 text-brand" : "bg-fg/[.07] text-mute"}`}>
             {l === "all" ? `All ${scoped.length}` : `${l[0].toUpperCase()}${l.slice(1)} ${count(l)}`}

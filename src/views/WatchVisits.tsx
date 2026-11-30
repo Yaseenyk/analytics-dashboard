@@ -54,7 +54,7 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
   const more = !!inRange && (inRange.length > shown || (data!.length >= limit && inRange.length === data!.length && limit < 200));
 
   const head = (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
       <h2 className="m-0 text-[15px] font-semibold tracking-tight text-ink">Every visit</h2>
       <span className="text-[12px] text-dim">Our tracker · newest first · India time</span>
     </div>
@@ -81,14 +81,14 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
         </button>
         <button type="button" onClick={() => setBump((b) => b + 1)} className={chip(false)}><Icon name="refresh" className="h-4 w-4" />Refresh</button>
       </div>
-      <p className="m-0 px-1 text-[12.5px] leading-snug text-dim">
+      <p className="m-0 text-[12.5px] leading-snug text-dim">
         One card per visit (a browser tab) in the last {days} days. {bots ? "Bots are shown." : "Bots are left out."} Tap a visit to see each page it opened, in order, with the time on each and what was tapped.
       </p>
 
-      {err === "server" && <p className="m-0 px-1 text-[13.5px] text-bad">The visits could not be loaded{detail ? ` (${detail})` : ""}. Tap Refresh to try again.</p>}
-      {err === "offline" && <p className="m-0 px-1 text-[13.5px] text-bad">Could not reach the tracker. Check the connection and tap Refresh.</p>}
+      {err === "server" && <p className="m-0 text-[13.5px] text-bad">The visits could not be loaded{detail ? ` (${detail})` : ""}. Tap Refresh to try again.</p>}
+      {err === "offline" && <p className="m-0 text-[13.5px] text-bad">Could not reach the tracker. Check the connection and tap Refresh.</p>}
       {!data && !err && <div className="space-y-2.5"><Sk w="100%" h={96} /><Sk w="100%" h={96} /><Sk w="100%" h={96} /></div>}
-      {rows && rows.length === 0 && <p className="m-0 px-1 text-[14px] text-mute">No visits like this in the last {days} days.</p>}
+      {rows && rows.length === 0 && <p className="m-0 text-[14px] text-mute">No visits like this in the last {days} days.</p>}
 
       {rows && rows.length > 0 && (
         <ul className="m-0 max-h-[70vh] list-none space-y-2 overflow-y-auto overscroll-contain rounded-2xl p-0 pr-1 sm:max-h-[640px]" onScroll={(e) => { const el = e.currentTarget; if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 240) setShown((x) => (x < (inRange?.length ?? 0) || (data?.length ?? 0) >= limit ? x + STEP : x)); }}>
@@ -119,9 +119,9 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
           })}
         </ul>
       )}
-      {rows && rows.length > 0 && <p className="m-0 px-1 text-[12.5px] text-dim">Showing the newest {n(rows.length)}{more ? ". Scroll the list for more." : "."}</p>}
+      {rows && rows.length > 0 && <p className="m-0 text-[12.5px] text-dim">Showing the newest {n(rows.length)}{more ? ". Scroll the list for more." : "."}</p>}
       {more && <button type="button" onClick={() => setShown((s) => s + STEP)} className="min-h-11 w-full rounded-xl border border-line bg-card text-[13.5px] font-semibold text-brand">Show {STEP} more</button>}
-      {inRange && !more && data!.length >= 200 && <p className="m-0 px-1 text-[12.5px] text-dim">The tracker sends at most the newest 200 visits at once.</p>}
+      {inRange && !more && data!.length >= 200 && <p className="m-0 text-[12.5px] text-dim">The tracker sends at most the newest 200 visits at once.</p>}
     </section>
   );
 }

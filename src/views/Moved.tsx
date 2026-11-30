@@ -9,5 +9,5 @@ export default function Moved({ to, what }: { to: string; what: string }) {
     const [path, hash] = to.split("#");
     location.replace(path + location.search + (hash ? `#${hash}` : ""));
   }, [to]);
-  return <p className="m-0 px-1 text-[14px] text-mute">This screen moved to <Link href={to} className="font-semibold text-brand">{what}</Link>. Taking you there…</p>;
+  return <p className="m-0 text-[14px] text-mute">This screen moved to <Link href={to} className="font-semibold text-brand">{what}</Link>. Taking you there…</p>;
 }
