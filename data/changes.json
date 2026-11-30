@@ -844,6 +844,17 @@
       ],
       "detail": "Bottom bar: one calm dark pill with Refresh inside it, normal-case labels. Header: the heartbeat moved inside the online pill so nothing overlaps the round buttons. Google page: metric boxes in the dashboard colours with check circles and change badges, swipeable chip tabs with no scrollbar, tables on phones as four even columns. One typeface everywhere (monospace replaced). Every page: text outside boxes on the box edge, 16 px inside every box, 24 px between sections, table filter, sort and rows on one line.",
       "expect": "Every page reads as one clean, evenly spaced system on a phone."
+    },
+    {
+      "id": "streameros-ai-blogger-resumed",
+      "date": "2026-12-01",
+      "title": "streamerOS AI Blogger resumed (weekly, Thursdays)",
+      "kind": "content",
+      "hosts": [
+        "streamerosai.com"
+      ],
+      "detail": "Owner asked to restart every paused blogger. The streamerOS AI Blogger schedule (paused 19 Nov for the AdSense review) is back on: one post every Thursday at 09:00 UTC, first run 3 Dec. Checked the rest: esports guides resumed 30 Nov; SpotAI (queued to May 2027), portfolio (to 10 Dec), Campus, FitRank and Exams release daily from dated queues; LinkedIn bot and DEV.to cross-posting active. Solar, Sable and the sites-lab tool sites have no blog queue. streamer-os-website commit d1cc65c.",
+      "expect": "One new streamerOS post a week; watch its indexing in Search Console."
     }
   ]
 }
