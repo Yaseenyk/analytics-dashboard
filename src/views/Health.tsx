@@ -91,7 +91,7 @@ function Tables() {
     <div>
       <DataTable title="What Google says about your pages" cols={["Status", "Pages"]} rows={calc.states} fmt={[0, "n"]} bar={1} max={12} empty="No inspection results yet. They appear after the first daily run." />
       <p className="sub">
-        Checked {calc.checked ? new Date(calc.checked).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "not yet"}. This uses Google&apos;s URL Inspection data, so it can lag what you see in Search Console by a day.
+        Checked {calc.checked ? new Date(calc.checked).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" }) : "not yet"}. This uses Google&apos;s URL Inspection data, so it can lag what you see in Search Console by a day.
       </p>
     </div>
   );

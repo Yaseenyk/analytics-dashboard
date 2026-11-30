@@ -11,7 +11,7 @@ import { Journeys, Unlock } from "./Watch";
 import { Badge, secs, site } from "./watchkit";
 
 /** "30 Nov, 14:05" in India time, the tracker's day. */
-const ist = (ms: number) => new Date(ms).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const ist = (ms: number) => new Date(ms).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" });
 
 const NAME: Record<string, string> = { chatgpt: "ChatGPT", google: "Google search", bing: "Bing", direct: "Direct (typed, bookmark or an app)" };
 /** Where a visit came from, in the same groups as the Watch source boxes. */

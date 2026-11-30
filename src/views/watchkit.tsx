@@ -14,7 +14,7 @@ export const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0)
 export const secs = (s: number | null | undefined) => (s == null ? "–" : s >= 60 ? `${Math.floor(s / 60)}m ${Math.round(s % 60)}s` : `${Math.round(s)}s`);
 export const when = (ms: number) => {
   const d = new Date(ms);
-  return new Date().toDateString() === d.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return new Date().toDateString() === d.toDateString() ? d.toLocaleTimeString([], { hour: "numeric", hour12: true, minute: "2-digit", second: "2-digit" }) : d.toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" });
 };
 
 export const ago = (ms: number) => {

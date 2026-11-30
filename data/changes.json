@@ -778,6 +778,17 @@
       ],
       "detail": "Home: no title; order is Google Search Console (clicks, impressions, click rate, position with compare arrows, top 5 searches and pages), Our tracker (online now, visited today, people, visits, AI visits, reached a goal, then forms, feedback, sign-ups, downloads, WhatsApp), Not indexed in Google (reconciled card), Pages in Google by site. The filter row, data status and Refresh are one sticky block under the top bar. The horizontal sub-tab row is gone (every page is in the top menu and the phone menu). Menu order: Home, Watch, Search, then Leads, Forms, Feedback, To do, Top pages and the rest, What worked last; phone bar Home, Watch, Search, More. Watch: Every visit (newest 10, Show more, bots hidden by default, India time, tap for steps; key needed as before; no polling) after the real people card, which links to it; an Every source site table in Pages and sources; a folded Other trackers section with the Google Analytics and Clarity numbers and the Google Analytics source tables. Overview (/visitors/) and Sources (/sources/) removed and now open Watch; Bing is a section of Search (/bing/ opens it). Forms, Feedback and Leads: one card per submission with a status chip (cyan new, teal replied, amber pending, rose spam), India time, wrapped messages, wrapping filters, a stacked unlock box on phones.",
       "expect": "The owner finds Google search first on Home, all tracker data in one place (Watch), and can read forms on a phone."
+    },
+    {
+      "id": "dashboard-12-hour-clock",
+      "date": "2026-11-30",
+      "title": "Dashboard times in 12-hour format",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Every time on the analytics dashboard (Watch, Every visit, Forms, Feedback, Leads, health and jobs) now shows a 12-hour clock with am/pm, e.g. 30 Nov, 10:06 pm.",
+      "expect": "The owner reads times without converting from 24-hour."
     }
   ]
 }

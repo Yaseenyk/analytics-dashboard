@@ -59,7 +59,7 @@ export function PageIndexing() {
       <div className="overflow-hidden rounded-2xl border border-line bg-card animate-fadein">
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
           <h2 className="h2">Page indexing</h2>
-          <span className="font-mono text-[11.5px] text-dim">Last checked {calc.at ? new Date(calc.at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "not yet"}</span>
+          <span className="font-mono text-[11.5px] text-dim">Last checked {calc.at ? new Date(calc.at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" }) : "not yet"}</span>
         </div>
         <div className="mt-3 grid grid-cols-2 border-y border-line">
           {tile("not", "Not indexed", calc.notCount, NOT_COLOR)}

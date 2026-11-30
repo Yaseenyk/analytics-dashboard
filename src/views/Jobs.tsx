@@ -447,7 +447,7 @@ function ReindexCard({ job }: { job: Job }) {
         <ul className="mt-3 border-t border-line">
           {(runs || []).map((r, i) => (
             <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-line py-2 text-[12.5px] last:border-0">
-              <span className="font-mono text-[11.5px] text-dim">{new Date(r.at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="font-mono text-[11.5px] text-dim">{new Date(r.at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" })}</span>
               <span className={r.ok ? "text-good" : "text-bad"}>{r.ok ? "ok" : "failed"}</span>
               <span className="text-dim">{r.trigger}</span>
               <span className="min-w-0 flex-1 text-mute">{r.ok ? (r.baseline ? `baseline, ${r.articles} articles` : `${r.added.length} new · ${r.changed.length} updated · ${r.removed.length} removed`) : r.error}</span>

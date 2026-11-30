@@ -43,7 +43,7 @@ export function IndexingSection() {
   const hosts = f.site === "all" ? SITE_HOSTS : [f.site];
   const b = h ? indexBreakdown(hosts.map((x) => h.index?.[x])) : null;
   const dropped = rows ? rows.filter((r) => r.flags.dropped).length : null;
-  const at = h?.indexAt ? new Date(h.indexAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+  const at = h?.indexAt ? new Date(h.indexAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" }) : "";
   const open = (focus?: Focus) => () => <NotIndexedSheet site={f.site} focus={focus} />;
   const tap = "block w-full text-left active:bg-white/[.04]";
   const left = b ? notCounted(b) : 0;

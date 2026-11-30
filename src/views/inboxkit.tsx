@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 /** Date and time in India time, e.g. "30 Nov 2026, 14:05". */
 export const istTime = (d: Date | number) =>
-  new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " IST";
+  new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", hour12: true, minute: "2-digit" }) + " IST";
 
 /** Status colours inside the one palette: cyan new, teal replied, amber pending, rose spam; won reads as done, lost is grey. */
 const TONE: Record<string, string> = {

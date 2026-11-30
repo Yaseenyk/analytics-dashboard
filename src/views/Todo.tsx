@@ -32,7 +32,7 @@ function WhyDifferent({ indexed, not, at }: { indexed: number; not: number; at: 
   return (
     <div className="text-[14.5px] leading-relaxed text-mute">
       <H>What each one counts</H>
-      <p className="m-0"><b className="text-ink">This dashboard</b> checks only the pages in your sitemaps, the ones you want in Google. It asks Google about each one every night, so it is fresh. Right now: <b className="text-ink">{indexed.toLocaleString("en-US")} in Google</b> and <b className="text-ink">{not.toLocaleString("en-US")} not</b>{at ? ` (checked ${new Date(at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })})` : ""}.</p>
+      <p className="m-0"><b className="text-ink">This dashboard</b> checks only the pages in your sitemaps, the ones you want in Google. It asks Google about each one every night, so it is fresh. Right now: <b className="text-ink">{indexed.toLocaleString("en-US")} in Google</b> and <b className="text-ink">{not.toLocaleString("en-US")} not</b>{at ? ` (checked ${new Date(at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" })})` : ""}.</p>
       <p className="m-0 mt-2"><b className="text-ink">Search Console’s Pages report</b> counts every address Google has ever found, including ones that are not in your sitemap: old links that redirect, the same page with and without a slash at the end, test or tool pages. Its numbers are also refreshed only every few days.</p>
       <H>So you will usually see</H>
       <ul className="m-0 list-disc space-y-1.5 pl-5">
@@ -74,7 +74,7 @@ function Summary({ need }: { need: number }) {
     <div className="animate-fadein overflow-hidden rounded-3xl bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5">
         <h2 className="h2">Page indexing</h2>
-        <span className="font-mono text-[11.5px] text-dim">Checked {c.at ? new Date(c.at).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "not yet"}</span>
+        <span className="font-mono text-[11.5px] text-dim">Checked {c.at ? new Date(c.at).toLocaleString([], { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" }) : "not yet"}</span>
       </div>
       <div className="mt-4 grid grid-cols-2">{tile("Not indexed", c.not, NOT_COLOR, need ? `${need.toLocaleString("en-US")} of them need action` : "none need action")}{tile("Indexed", c.indexed, IN_COLOR, [c.waiting ? `${c.waiting.toLocaleString("en-US")} new pages not checked yet` : "", c.onPurpose ? `${c.onPurpose.toLocaleString("en-US")} noindex on purpose` : ""].filter(Boolean).join(" · ") || "in Google now")}</div>
       <div className="px-5 pt-1">
