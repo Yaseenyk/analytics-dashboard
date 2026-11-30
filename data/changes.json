@@ -822,6 +822,17 @@
       ],
       "detail": "Owner asked to restart the paused blog queues. The esports Monday/Wednesday scheduled-guide queue (paused 28 Nov for the core update) runs again: PAUSED_AFTER set to null. The next guide (30 Nov) goes live with this deploy, then two a week. SpotAI queue, portfolio posts and the LinkedIn bot were never paused. Esports commit 71e3b90.",
       "expect": "Watch esports impressions in Search Console over the next 2-4 weeks for any further drop."
+    },
+    {
+      "id": "dashboard-home-aligned",
+      "date": "2026-11-30",
+      "title": "Dashboard Home: every box lined up",
+      "kind": "design",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Section headings start on the box edge; the four small boxes share three fixed rows (label, number, two-line note) so numbers sit on one line; Google and Index cards get a three-column second row with hairlines; the locked forms row is a normal row; one card padding (16 px) at every width; values in one right-hand column.",
+      "expect": "Home reads as a clean grid on a phone."
     }
   ]
 }

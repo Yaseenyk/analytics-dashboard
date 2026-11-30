@@ -32,7 +32,7 @@ const pathOf = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 function Part({ id, label, more, children }: { id: string; label: string; more?: [string, string]; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="space-y-2.5">
-      <div className="flex items-baseline justify-between gap-3 px-1">
+      <div className="flex min-h-[20px] items-center justify-between gap-3">
         <h2 id={`${id}-h`} className="label m-0 text-dim">{label}</h2>
         {more && <Link href={more[0]} className="inline-flex items-center gap-0.5 text-[13px] font-semibold text-brand">{more[1]}<Icon name="chevron" className="h-3.5 w-3.5 -rotate-90" /></Link>}
       </div>
@@ -42,9 +42,37 @@ function Part({ id, label, more, children }: { id: string; label: string; more?:
 }
 
 /** The one card that carries the gradient edge on each part. */
-const HERO = "hero-card rounded-[22px] p-4 sm:p-5";
+const HERO = "hero-card rounded-[22px] p-4";
 const BOX = "card !rounded-[22px] !p-4";
 const BIG = "text-[40px] font-black leading-none tracking-[-.03em] tabular-nums";
+
+/**
+ * One small number box. Every box has the same three rows at the same heights (a one-line label, the number, a two-line note),
+ * so the numbers in a row of boxes sit on one line whatever the notes say.
+ */
+function Tile({ label, value, sub }: { label: string; value: ReactNode; sub: string }) {
+  return (
+    <div className={`${BOX} flex flex-col`}>
+      <p className="label m-0 whitespace-nowrap text-brand">{label}</p>
+      <div className="mt-2.5 flex h-[30px] items-center text-[30px] font-black leading-none tabular-nums">{value}</div>
+      <p className="m-0 mt-2 line-clamp-2 min-h-[2.8em] text-[12.5px] leading-[1.4] text-dim">{sub}</p>
+    </div>
+  );
+}
+
+/** Three numbers side by side in equal columns, with a hairline between them: the second line of every big card. */
+function Stats({ items }: { items: [ReactNode, string, string?][] }) {
+  return (
+    <div className="mt-4 grid grid-cols-3 border-t border-line pt-3">
+      {items.map(([v, l, tone], i) => (
+        <div key={l} className={`min-w-0 ${i ? "border-l border-line pl-3" : "pr-3"}`}>
+          <div className={`text-[18px] font-bold leading-none tabular-nums ${tone ?? "text-ink"}`}>{v}</div>
+          <div className="mt-1.5 truncate text-[11.5px] leading-tight text-dim">{l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Real people per day for the last 7 days (India time), today drawn in the accent. */
 function Week({ rows }: { rows: { day: string; status: string; n: number }[] }) {
@@ -85,8 +113,8 @@ function Row({ label, sub, value, tone, href }: { label: string; sub?: string; v
         <span className="block text-[14.5px] font-semibold leading-snug text-ink">{label}</span>
         {sub && <span className="mt-0.5 block text-[12.5px] leading-snug text-dim">{sub}</span>}
       </span>
-      <span className={`flex-none text-[20px] font-extrabold tabular-nums ${tone === "brand" ? "text-brand" : tone === "warn" ? "text-warn" : tone === "dim" ? "text-[15px] font-semibold text-dim" : "text-ink"}`}>{value}</span>
-      {href && <Icon name="chevron" className="h-4 w-4 flex-none -rotate-90 text-dim" />}
+      <span className={`min-w-12 flex-none text-right font-extrabold tabular-nums ${typeof value === "string" && !/^[\d,.…]+$/.test(value) ? "text-[13px]" : "text-[20px]"} ${tone === "brand" ? "text-brand" : tone === "warn" ? "text-warn" : tone === "dim" ? "text-dim" : "text-ink"}`}>{value}</span>
+      <span className="w-4 flex-none">{href && <Icon name="chevron" className="h-4 w-4 -rotate-90 text-dim" />}</span>
     </>
   );
   const cls = "flex items-center gap-3 border-t border-line py-3 first:border-t-0";
@@ -175,26 +203,10 @@ export default function Today() {
           {story && <p className="m-0 mt-4 border-t border-line pt-3 text-[14px] leading-snug text-ink">{story}</p>}
         </div>
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          <div className={BOX}>
-            <p className="label m-0 text-[var(--purple-ink)]">From AI chats</p>
-            <div className="mt-2 text-[30px] font-black leading-none tabular-nums">{src ? n(src.ai) : <Sk w={50} h={28} />}</div>
-            <p className="m-0 mt-1.5 text-[12.5px] leading-snug text-dim">{src ? `${n(src.chatgpt)} ChatGPT · last ${days} days` : `ChatGPT, Gemini, Perplexity`}</p>
-          </div>
-          <div className={BOX}>
-            <p className="label m-0 text-brand">Online now</p>
-            <div className="mt-2 text-[30px] font-black leading-none tabular-nums">{online === null ? <Sk w={40} h={28} /> : n(online)}</div>
-            <p className="m-0 mt-1.5 text-[12.5px] leading-snug text-dim">Real people this minute</p>
-          </div>
-          <div className={BOX}>
-            <p className="label m-0 text-brand">streamerOS downloads</p>
-            <div className="mt-2 text-[30px] font-black leading-none tabular-nums">{appDl === null ? <Sk w={40} h={28} /> : n(appDl)}</div>
-            <p className="m-0 mt-1.5 text-[12.5px] leading-snug text-dim">{dl ? `${n(dl.n)} downloads on all sites · ${days} days` : `Last ${days} days`}</p>
-          </div>
-          <div className={BOX}>
-            <p className="label m-0 text-[var(--purple-ink)]">Visits</p>
-            <div className="mt-2 text-[30px] font-black leading-none tabular-nums">{t ? n(t.visits) : <Sk w={50} h={28} />}</div>
-            <p className="m-0 mt-1.5 text-[12.5px] leading-snug text-dim">{t ? `By ${n(t.people)} real people · ${days} days` : `Last ${days} days`}</p>
-          </div>
+          <Tile label="AI chats" value={src ? n(src.ai) : <Sk w={50} h={28} />} sub={src ? `${n(src.chatgpt)} from ChatGPT · ${days} days` : "ChatGPT, Gemini, Perplexity"} />
+          <Tile label="Online now" value={online === null ? <Sk w={40} h={28} /> : n(online)} sub="Real people this minute" />
+          <Tile label="Downloads" value={appDl === null ? <Sk w={40} h={28} /> : n(appDl)} sub={dl ? `streamerOS app · ${n(dl.n)} files on all sites` : "streamerOS app"} />
+          <Tile label="Visits" value={t ? n(t.visits) : <Sk w={50} h={28} />} sub={t ? `By ${n(t.people)} real people · ${days} days` : `Last ${days} days`} />
         </div>
       </Part>
 
@@ -207,13 +219,7 @@ export default function Today() {
           </div>
           <p className="m-0 mt-1.5 text-[13.5px] text-mute">{a ? `From ${n(a.impr)} times your pages were shown in Google search.` : "Clicks on your pages in Google search."}</p>
           <Trend vals={trend} />
-          {a && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              <span className="rounded-full bg-fg/[.07] px-3 py-1.5 text-[13px] font-bold tabular-nums">{a.ctr.toFixed(1)}% click rate</span>
-              <span className="rounded-full bg-fg/[.07] px-3 py-1.5 text-[13px] font-bold tabular-nums">Position {a.pos ? a.pos.toFixed(1) : "–"}</span>
-              {b && <span className="rounded-full bg-fg/[.07] px-3 py-1.5 text-[13px] font-bold tabular-nums">{n(b.clicks)} the {g?.days ?? days} days before</span>}
-            </div>
-          )}
+          {a && <Stats items={[[`${a.ctr.toFixed(1)}%`, "Click rate"], [a.pos ? a.pos.toFixed(1) : "–", "Avg position"], [b ? n(b.clicks) : "–", `Prev. ${g?.days ?? days} days`]]} />}
         </div>
         <div className={BOX}>
           <div className="flex rounded-2xl bg-fg/[.06] p-1" role="group" aria-label="Show">
@@ -221,8 +227,8 @@ export default function Today() {
               <button key={k} type="button" aria-pressed={list === k} onClick={() => setList(k)} className={`min-h-10 flex-1 rounded-xl text-[13.5px] font-bold transition-colors ${list === k ? "bg-card text-ink shadow-[var(--shadow)] [html:not(.light)_&]:bg-[#eeeeff] [html:not(.light)_&]:text-[#0c0a24]" : "text-mute"}`}>{l}</button>
             ))}
           </div>
-          {top && top.length > 0 && <p className="m-0 mt-2.5 px-1 text-[12px] text-dim">{allTop!.length > top.length ? `Top ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`}, most clicks first · scroll the list</p>}
-          <div className="mt-1 max-h-[360px] overflow-y-auto overscroll-contain pr-1">
+          {top && top.length > 0 && <p className="m-0 mt-3 text-[12px] text-dim">{allTop!.length > top.length ? `Top ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`}, most clicks first · scroll the list</p>}
+          <div className="mt-1 max-h-[360px] overflow-y-auto overscroll-contain">
             {!top ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : top.length === 0 ? <p className="m-0 py-3 text-[13.5px] text-dim">Nothing in this range yet.</p> : top.map((r) => (
               <div key={String(r[0])} className="border-t border-line py-2.5 first:border-t-0">
                 <div className="flex items-baseline gap-3">
@@ -239,11 +245,7 @@ export default function Today() {
       <Part id="inbox" label={`Waiting for you · ${leadDays} days`} more={["/forms/", "Inbox"]}>
         <div className={BOX}>
           {locked ? (
-            <Link href="/watch/#visits" className="flex items-center gap-3 py-1">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand/10 text-brand"><Icon name="info" /></span>
-              <span className="min-w-0 flex-1"><b className="block text-[14.5px]">Enter your key to see forms and feedback</b><span className="block text-[12.5px] text-dim">Once, on Visitors, under Every visit. It stays on this phone.</span></span>
-              <Icon name="chevron" className="h-4 w-4 -rotate-90 text-dim" />
-            </Link>
+            <Row label="Forms and feedback" sub="Enter your key once on Visitors, under Every visit" value="Locked" tone="dim" href="/watch/#visits" />
           ) : (
             <>
               <Row label="New forms" sub={forms === null ? "Loading" : `${n(forms)} forms in all; new means you have not replied`} value={leads.data ? n(fresh) : "…"} tone={fresh ? "warn" : "dim"} href="/forms/" />
@@ -282,18 +284,14 @@ export default function Today() {
             <>
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <span className={BIG}>{n(ix.indexed)}</span>
-                <span className="text-[15px] font-semibold text-mute">of {n(ix.sitemap)} sitemap pages are in Google</span>
+                <span className="text-[14px] font-semibold text-mute">of {n(ix.sitemap)} sitemap pages are in Google</span>
               </div>
               <div className="mt-3 flex h-2.5 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`${ix.indexed} in Google, ${ix.notIndexed} not, ${notCounted(ix)} left out on purpose`}>
                 <i className="block h-full bg-brand" style={{ flex: ix.indexed }} />
                 <i className="block h-full bg-warn" style={{ flex: ix.notIndexed }} />
                 <i className="block h-full bg-fg/20" style={{ flex: notCounted(ix) }} />
               </div>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-mute">
-                <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-brand" />In Google {n(ix.indexed)}</span>
-                <Link href="/fix/" className="font-semibold text-warn"><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-warn" />Not yet {n(ix.notIndexed)}</Link>
-                <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-fg/20" />Left out on purpose {n(notCounted(ix))}</span>
-              </div>
+              <Stats items={[[n(ix.indexed), "In Google", "text-brand"], [n(ix.notIndexed), "Not in yet", "text-warn"], [n(notCounted(ix)), "Left out"]]} />
             </>
           )}
         </div>
