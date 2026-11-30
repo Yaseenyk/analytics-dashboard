@@ -10,7 +10,7 @@ import { Locked } from "./FormInbox";
 import { site } from "./watchkit";
 
 const DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };
-const STATUS_TONE: Record<string, Accent> = { new: ACCENT.cyan, replied: ACCENT.violet, won: ACCENT.green, lost: ACCENT.orange, spam: ACCENT.red };
+const STATUS_TONE: Record<string, Accent> = { new: ACCENT.cyan, replied: ACCENT.violet, won: ACCENT.teal, lost: ACCENT.neutral, spam: ACCENT.rose };
 const when = (ts: number) => new Date(ts).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 /** Contact details are shown in part here; the full ones stay on the Leads page, behind the same key. */
 const maskEmail = (e: string) => { const [u, d] = e.split("@"); return d ? `${u.slice(0, 2)}${u.length > 2 ? "…" : ""}@${d}` : e ? "…" : ""; };
@@ -38,9 +38,9 @@ export default function FormSubmissions() {
   return (
     <>
       <div className="grid grid-cols-3 gap-3">
-        {tile("Forms sent", data ? String(total) : "–", "spam left out", ACCENT.sky)}
+        {tile("Forms sent", data ? String(total) : "–", "spam left out", ACCENT.cyan)}
         {tile("Sites", data ? String(data.bySite.length) : "–", `${forms} different forms`, ACCENT.violet)}
-        {tile("Spam", data ? String(spam) : "–", "kept 30 days", ACCENT.red)}
+        {tile("Spam", data ? String(spam) : "–", "kept 30 days", ACCENT.rose)}
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search forms, sites, names, messages" aria-label="Search form submissions" className="min-h-11 w-full !rounded-xl" inputMode="search" />
       <Card title={`Every submission${data ? ` (${rows.length})` : ""}`} note={<>Newest first. Email and phone are shortened here; the full details, replies and notes are on <Link href="/leads/" className="text-brand underline">Leads</Link>.</>}>

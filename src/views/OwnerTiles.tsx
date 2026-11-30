@@ -86,25 +86,25 @@ export default function OwnerTiles({ sum, goals }: { sum: Summary | null; goals:
     <section className="space-y-2.5" aria-label="Your numbers">
       <div className="flex items-baseline justify-between gap-3 px-1"><h2 className="m-0 text-[15px] font-semibold tracking-tight">Your numbers</h2><span className="text-[12px] text-dim">{all ? "All sites" : SITES[f.site]}</span></div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <Tile href="/sources/" accent={ACCENT.fuchsia} icon="sources" title="Visits from AI answers"
+        <Tile href="/sources/" accent={ACCENT.violet} icon="sources" title="Visits from AI answers"
           big={ai.pulseN !== null ? n(ai.pulseN) : ai.gaN !== null ? n(ai.gaN) : <Wait />}
           small={ai.pulseN !== null ? `${ai.names.length ? ai.names.join(", ") : "ChatGPT, Gemini, Perplexity…"}${ai.gaN !== null ? ` · Google Analytics ${n(ai.gaN)}` : ""}` : "Links clicked in ChatGPT, Gemini, Perplexity…"}
           note="People who clicked a link inside an AI answer. Searches inside ChatGPT itself cannot be seen." />
-        <Tile href="/forms/" accent={ACCENT.sky} icon="leads" title="Forms submitted"
+        <Tile href="/forms/" accent={ACCENT.cyan} icon="leads" title="Forms submitted"
           big={formsInbox !== null ? n(formsInbox) : formsTracker !== null ? n(formsTracker) : <Wait />}
           small={formsInbox !== null ? `Saved in your form inbox, all sites${gaLeads !== null ? ` · GA ${n(gaLeads)}` : ""}` : locked ? `Sends the tracker saw · ${lockNote} for the inbox` : "Loading the inbox…"} />
-        <Tile href="/feedback/" accent={ACCENT.yellow} icon="help" title="Feedback sent"
+        <Tile href="/feedback/" accent={locked ? ACCENT.neutral : ACCENT.violet} icon="help" title="Feedback sent"
           big={locked ? <Muted>Locked</Muted> : feedback === null ? <Wait /> : `${n(feedback)}${capped ? "+" : ""}`}
           small={locked ? lockNote : esOn ? `Esports app ${n(esFeedback)}${capped ? "+" : ""} · esports contact ${n(esContacts)}${feedbackForms ? ` · forms ${n(feedbackForms)}` : ""}` : feedbackForms ? `Feedback forms ${n(feedbackForms)}` : "Only Esports Hub collects feedback"} />
         <Tile href="/watch/" accent={ACCENT.indigo} icon="pages" title="streamerOS downloads"
           big={appDl === undefined ? <Wait /> : appDl === null ? <Muted>–</Muted> : n(appDl)}
           small={appDl === null ? "Pick All sites or streamerOS" : "Installer clicks (.exe, .msi) on the download page"}
           note="Counted when a real person clicks the Windows installer link. A click, not a finished install." />
-        <Tile href="/leads/" accent={ACCENT.green} icon="leads" title="WhatsApp taps"
+        <Tile href="/leads/" accent={ACCENT.teal} icon="leads" title="WhatsApp taps"
           big={wa ? n(wa.n) : goals ? "0" : <Wait />}
           small={wa ? `${n(wa.people)} ${wa.people === 1 ? "person" : "people"} · before: ${n(wa.prevN)}` : "Real people only"} />
         {(all || f.site === ESPORTS) && (
-          <Tile href="/leads/" accent={ACCENT.rose} icon="audience" title="Esports sign-ups"
+          <Tile href="/leads/" accent={!keyStr || es.err === "key" ? ACCENT.neutral : ACCENT.cyan} icon="audience" title="Esports sign-ups"
             big={!keyStr || es.err === "key" ? <Muted>Locked</Muted> : es.data ? n(es.data.inPeriod.n) : <Wait />}
             small={!keyStr || es.err === "key" ? lockNote : es.data ? `${n(es.data.inPeriod.verified ?? 0)} confirmed their email` : "Loading…"} />
         )}

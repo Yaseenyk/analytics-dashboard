@@ -745,6 +745,17 @@
       ],
       "detail": "Watch opens with tappable source boxes (ChatGPT, Google search, Bing, other AI, other search, direct, social, own sites, other websites) from the tracker, real people and bots smaller below. What worked: stale freeze box removed; Search Console clicks, impressions, CTR and position with compare arrows, top searches, top pages and a per-site table, then the change readings (filtered to the chosen site). Overview: per-site indexed / in sitemap / not indexed table at the top; source boxes tinted. Top pages: plain summary (top page, top page per site) with page titles and site names in every table. New /forms/ (every inbox submission, contact details shortened) and /feedback/ (esports in-app feedback and contact, plus feedback-named forms); Leads keeps the pipeline and esports sign-ups. Leads and esports reads no longer repeat every 60/120 s.",
       "expect": "The owner reads each screen without decoding paths or codes; fewer tracker requests from the Leads page."
+    },
+    {
+      "id": "2026-11-30-dashboard-one-palette",
+      "date": "2026-11-30",
+      "title": "Dashboard: one colour palette from the page background; boxes share one card surface",
+      "kind": "technical",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Owner said the box colours and background did not match. Boxes now keep the plain card surface and hairline border; colour shows only as a 2px top line, a 7% same-hue wash, and the icon, label and sparkline. Palette: brand cyan, teal, blue, indigo, a cool violet; amber for warnings, rose for problems; no brown, olive, orange or pink. Groups: traffic cyan/teal/blue, Google indigo/blue, owner tiles violet/cyan (locked tiles grey), indexing amber/rose. Background glows dimmed to one faint cyan, purple removed; the top bar uses the page colour.",
+      "expect": "Home and the other screens read as one design."
     }
   ]
 }

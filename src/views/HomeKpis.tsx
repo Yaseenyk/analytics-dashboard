@@ -16,10 +16,10 @@ import { Delta, Icon, Sk, Spark } from "@/components/ui";
 
 type Key = "people" | "visits" | "leads" | "clicks";
 const META: Record<Key, { title: string; help: string; accent: Accent; link: [string, string]; met?: string }> = {
-  people: { title: "People", help: "people", accent: ACCENT.violet, link: ["/sources/", "See where they came from"], met: "activeUsers" },
+  people: { title: "People", help: "people", accent: ACCENT.cyan, link: ["/sources/", "See where they came from"], met: "activeUsers" },
   visits: { title: "Visits", help: "visits", accent: ACCENT.blue, link: ["/pages/", "See the most visited pages"], met: "sessions" },
-  leads: { title: "Leads and clicks", help: "leads", accent: ACCENT.pink, link: ["/leads/", "See every action"], met: "keyEvents" },
-  clicks: { title: "Google clicks", help: "clicks", accent: ACCENT.orange, link: ["/search/", "Open Search Console numbers"] },
+  leads: { title: "Leads and clicks", help: "leads", accent: ACCENT.violet, link: ["/leads/", "See every action"], met: "keyEvents" },
+  clicks: { title: "Google clicks", help: "clicks", accent: ACCENT.indigo, link: ["/search/", "Open Search Console numbers"] },
 };
 const DOT_ICON: Record<Key, string> = { people: "audience", visits: "pages", leads: "leads", clicks: "search" };
 
@@ -112,17 +112,17 @@ function GoogleKpis() {
 /** Our own tracker in one card: real people (everyone without bot evidence: interacted + only looked), who reached a goal, and the
     bots, as one split bar. Tap to open Watch. Uses the summary and goals Home already loaded (no extra tracker requests). */
 function WatchKpis({ sum, goals }: { sum: Summary | null; goals: Goals | null }) {
-  if (!sum) return <div style={tint(ACCENT.emerald)}><div className="tint card !p-4"><Sk w={120} h={12} /><Sk w={80} h={28} className="mt-3" /><Sk w="100%" h={10} className="mt-4" /></div></div>;
+  if (!sum) return <div style={tint(ACCENT.teal)}><div className="tint card !p-4"><Sk w={120} h={12} /><Sk w={80} h={28} className="mt-3" /><Sk w="100%" h={10} className="mt-4" /></div></div>;
   const acted = peopleOf(sum.status, "real"), looked = peopleOf(sum.status, "unclear"), bot = peopleOf(sum.status, "bot");
   const people = acted + looked, all = Math.max(1, people + bot);
   const wins = goals ? goals.sites.reduce((a, s) => a + s.converters, 0) : null;
   const parts = [
-    { k: "acted", label: "Interacted", v: acted, color: "#34d399" },
-    { k: "looked", label: "Only looked", v: looked, color: "#a7f3d0" }, // still a person: a lighter shade of the same colour, not grey
-    { k: "bot", label: "Bots (not counted)", v: bot, color: "var(--bad)" },
+    { k: "acted", label: "Interacted", v: acted, color: "#2dd4bf" },
+    { k: "looked", label: "Only looked", v: looked, color: "#99f6e4" }, // still a person: a lighter shade of the same colour, not grey
+    { k: "bot", label: "Bots (not counted)", v: bot, color: "#fb7185" },
   ];
   return (
-    <div style={tint(ACCENT.emerald)}>
+    <div style={tint(ACCENT.teal)}>
       <Link href="/watch/" className="tint card block !p-4" aria-label={`Real people: ${n(people)} (${n(acted)} interacted, ${n(looked)} only looked), ${n(bot)} bots left out. Open Watch`}>
         <div className="flex items-center justify-between gap-3">
           <span className="tint-ink flex items-center gap-1.5 text-[12.5px] font-semibold"><Icon name="live" className="h-[15px] w-[15px]" />Real people · our tracker</span>

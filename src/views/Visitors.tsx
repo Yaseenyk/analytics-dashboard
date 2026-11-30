@@ -13,7 +13,7 @@ import { ACCENT, tint, type Accent } from "@/lib/home";
 
 const LOOK: Record<string, [string, number]> = { "/sources/": ["audience", 0], "/search/": ["search", 3], "/bing/": ["search", 4], "/clarity/": ["live", 5], "/pages/": ["pages", 1], "/leads/": ["leads", 2], "/audience/": ["audience", 6], "/live/": ["live", 7] };
 
-const BOX_ACCENT: Accent[] = [ACCENT.violet, ACCENT.blue, ACCENT.pink, ACCENT.orange, ACCENT.sky, ACCENT.emerald, ACCENT.amber, ACCENT.green];
+const BOX_ACCENT: Accent[] = [ACCENT.cyan, ACCENT.blue, ACCENT.violet, ACCENT.blue, ACCENT.indigo, ACCENT.violet, ACCENT.teal, ACCENT.teal];
 function Box({ href, title, tag, value, note }: { href: string; title: string; tag: string; value: string; note: string }) {
   const [icon, c] = LOOK[href] ?? ["pages", 0];
   const a = BOX_ACCENT[c % BOX_ACCENT.length];

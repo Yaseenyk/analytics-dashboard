@@ -50,16 +50,16 @@ export function IndexingSection() {
   const at = h?.indexAt ? new Date(h.indexAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
   const v = (x: number) => (rows ? fmt(x) : "–");
   const open = (focus?: Focus) => () => <NotIndexedSheet site={f.site} focus={focus} />;
-  const REASONS: [Reason, Accent, string][] = [["crawled", ACCENT.amber, "search"], ["discovered", ACCENT.sky, "sources"], ["unknown", ACCENT.violet, "help"]];
+  const REASONS: [Reason, Accent, string][] = [["crawled", ACCENT.rose, "search"], ["discovered", ACCENT.amber, "sources"], ["unknown", ACCENT.amber, "help"]];
   return (
     <section className="space-y-2.5" aria-label="Google indexing">
       <H2 extra={<span className="font-mono text-[11px] text-dim">{at ? `Checked ${at}` : ""}</span>}>Google indexing</H2>
       <div className="card !p-0 divide-y divide-white/[.06] overflow-hidden">
         <PopBox id="ix-all" title="Not indexed" radius={20} className={rowCls} label={`Not indexed: ${rows?.length ?? 0} pages`} render={open()}>
-          <Row accent={ACCENT.cyan} icon="health" title="Not indexed" sub={sp ? `of ${fmt(sp.checked)} sitemap pages${sp.waiting ? ` · ${fmt(sp.waiting)} new, not checked yet` : ""}` : "Loading…"} value={v(rows?.length ?? 0)} />
+          <Row accent={ACCENT.amber} icon="health" title="Not indexed" sub={sp ? `of ${fmt(sp.checked)} sitemap pages${sp.waiting ? ` · ${fmt(sp.waiting)} new, not checked yet` : ""}` : "Loading…"} value={v(rows?.length ?? 0)} />
         </PopBox>
         <PopBox id="ix-dropped" title="Dropped out of Google" radius={20} className={rowCls} label={`Dropped out of Google: ${counts.dropped} pages`} render={open("dropped")}>
-          <Row accent={ACCENT.red} icon="rankings" title="Dropped out of Google" sub="Were in Google, now are not" value={v(counts.dropped)} />
+          <Row accent={ACCENT.rose} icon="rankings" title="Dropped out of Google" sub="Were in Google, now are not" value={v(counts.dropped)} />
         </PopBox>
         {REASONS.map(([k, accent, icon]) => (
           <PopBox key={k} id={`ix-${k}`} title={REASON_LABEL[k]} radius={20} className={rowCls} label={`${REASON_LABEL[k]}: ${counts[k]} pages`} render={open(k)}>
@@ -145,9 +145,9 @@ export function SiteIndexTable() {
                   <PopBox id={`site-ix-${host}`} title={SITES[host] ?? host} radius={12} className={`${grid} w-full px-4 py-2.5 text-left active:bg-white/[.04]`} label={s ? `${SITES[host]}: ${s.indexed} of ${s.inspected} sitemap pages in Google` : `${SITES[host]}: not checked yet`} render={() => <SitePages host={host} />}>
                     <span className="min-w-0">
                       <span className="block truncate text-[13.5px] font-medium">{SITES[host] ?? host}</span>
-                      <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/[.06]" aria-hidden="true"><i className="block h-full rounded-full" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%`, background: "#34d399" }} /></span>
+                      <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/[.06]" aria-hidden="true"><i className="block h-full rounded-full" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%`, background: "#2dd4bf" }} /></span>
                     </span>
-                    <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#6ee7b7]">{s ? fmt(s.indexed) : "–"}</span>
+                    <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#5eead4]">{s ? fmt(s.indexed) : "–"}</span>
                     <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s ? fmt(s.inspected) : "–"}</span>
                     <span className={`text-right font-mono text-[13px] tabular-nums ${sp?.real ? "text-[#fcd34d]" : "text-mute"}`}>{sp ? fmt(sp.real) : "–"}</span>
                   </PopBox>
@@ -157,7 +157,7 @@ export function SiteIndexTable() {
             {tot && hosts.length > 1 && (
               <li className={`${grid} border-t border-white/[.08] bg-white/[.02] px-4 py-2.5`}>
                 <span className="text-[13px] font-semibold">All sites</span>
-                <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#6ee7b7]">{fmt(tot.indexed)}</span>
+                <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#5eead4]">{fmt(tot.indexed)}</span>
                 <span className="text-right font-mono text-[13px] tabular-nums text-mute">{fmt(tot.checked)}</span>
                 <span className="text-right font-mono text-[13px] tabular-nums text-[#fcd34d]">{fmt(tot.real)}</span>
               </li>

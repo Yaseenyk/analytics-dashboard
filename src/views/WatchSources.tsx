@@ -9,15 +9,15 @@ import { PopBox } from "@/components/Pop";
 import { Icon, Sk } from "@/components/ui";
 
 const META: Record<SourceKey, { title: string; accent: Accent; icon: string; what: string }> = {
-  chatgpt: { title: "ChatGPT", accent: ACCENT.emerald, icon: "sources", what: "People who clicked a link inside a ChatGPT answer. Searches inside ChatGPT itself cannot be seen." },
+  chatgpt: { title: "ChatGPT", accent: ACCENT.teal, icon: "sources", what: "People who clicked a link inside a ChatGPT answer. Searches inside ChatGPT itself cannot be seen." },
   google: { title: "Google search", accent: ACCENT.blue, icon: "search", what: "People who came from a Google search result." },
-  bing: { title: "Bing", accent: ACCENT.sky, icon: "search", what: "People who came from a Bing search result." },
-  ai: { title: "Other AI", accent: ACCENT.fuchsia, icon: "sources", what: "Gemini, Perplexity, Copilot, Claude and other AI assistants." },
+  bing: { title: "Bing", accent: ACCENT.indigo, icon: "search", what: "People who came from a Bing search result." },
+  ai: { title: "Other AI", accent: ACCENT.violet, icon: "sources", what: "Gemini, Perplexity, Copilot, Claude and other AI assistants." },
   search: { title: "Other search", accent: ACCENT.indigo, icon: "search", what: "DuckDuckGo, Yahoo, Yandex, Brave and other search engines." },
-  direct: { title: "Direct", accent: ACCENT.amber, icon: "live", what: "Typed the address, a bookmark, or an app that hides where the visitor came from." },
-  social: { title: "Social", accent: ACCENT.pink, icon: "audience", what: "LinkedIn, X, Reddit, YouTube, WhatsApp, Discord and other social apps." },
-  own: { title: "Your sites", accent: ACCENT.violet, icon: "overview", what: "A link on one of your other sites." },
-  other: { title: "Other websites", accent: ACCENT.orange, icon: "pages", what: "Any other website, an email or an ad." },
+  direct: { title: "Direct", accent: ACCENT.cyan, icon: "live", what: "Typed the address, a bookmark, or an app that hides where the visitor came from." },
+  social: { title: "Social", accent: ACCENT.violet, icon: "audience", what: "LinkedIn, X, Reddit, YouTube, WhatsApp, Discord and other social apps." },
+  own: { title: "Your sites", accent: ACCENT.cyan, icon: "overview", what: "A link on one of your other sites." },
+  other: { title: "Other websites", accent: ACCENT.neutral, icon: "pages", what: "Any other website, an email or an ad." },
 };
 
 function Sheet({ g, total, days }: { g: SourceGroup; total: number; days: number }) {

@@ -170,11 +170,11 @@ export default function QuickBoxes({ sum }: { sum: Summary | null }) {
   const worst = issues[0]?.level;
   const box = "tint card !p-3.5 h-[100px] w-full";
   const needDot = todoN ? (worst === "bad" ? "bg-bad" : "bg-yellow-400") : "bg-good";
-  const needAccent = todoN ? (worst === "bad" ? ACCENT.red : ACCENT.amber) : ACCENT.green;
+  const needAccent = todoN ? (worst === "bad" ? ACCENT.rose : ACCENT.amber) : ACCENT.teal;
 
   return (
     <div className="grid grid-cols-3 gap-3">
-      <div style={tint(ACCENT.green)} className="min-w-0">
+      <div style={tint(ACCENT.teal)} className="min-w-0">
         <PopBox id="online" title="Online now" radius={18} className={box} render={() => <OnlineSheet site={f.site} />} label={pulseNow ? `Online now: ${now.people} real people, ${now.bots} bots` : `Online now: ${online}`}>
           <Body label={<Label dot="bg-good" pulse>Online now</Label>} big={pulseNow ? n(now.people) : live ? n(online) : "–"} small={pulseNow ? (now.bots ? `real people · ${n(now.bots)} bots` : "real people") : liveAge(live?.generatedAt)} />
         </PopBox>

@@ -159,7 +159,7 @@ function MenuColumns({ onPick }: { onPick: () => void }) {
     <>
       {NAV_SECTIONS.map(([heading, ids]) => (
         <div key={heading} className="min-w-0">
-          <p className="m-0 px-3 pb-1 pt-2 text-[12px] font-bold text-[#c4b5fd]">{heading}</p>
+          <p className="m-0 px-3 pb-1 pt-2 text-[12px] font-bold text-[#67e8f9]">{heading}</p>
           {ids.map((id) => {
             const t = TABS.find((x) => x.id === id);
             if (!t) return null;
