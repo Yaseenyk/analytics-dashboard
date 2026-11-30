@@ -756,6 +756,17 @@
       ],
       "detail": "Owner said the box colours and background did not match. Boxes now keep the plain card surface and hairline border; colour shows only as a 2px top line, a 7% same-hue wash, and the icon, label and sparkline. Palette: brand cyan, teal, blue, indigo, a cool violet; amber for warnings, rose for problems; no brown, olive, orange or pink. Groups: traffic cyan/teal/blue, Google indigo/blue, owner tiles violet/cyan (locked tiles grey), indexing amber/rose. Background glows dimmed to one faint cyan, purple removed; the top bar uses the page colour.",
       "expect": "Home and the other screens read as one design."
+    },
+    {
+      "id": "2026-11-30-dashboard-exact-numbers-navy",
+      "date": "2026-11-30",
+      "title": "Dashboard: one source per number, numbers that add up, short Watch, flat navy with one cyan accent",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Owner said the phone view was messy, names were cut off, data was wrong and colours did not match. Home is now four blocks: Today (online now, visited today), the period (people, visits, AI visits from our tracker; Google clicks from Search Console), your actions (reached a goal, forms from the inbox, feedback, esports sign-ups, downloads, WhatsApp) and one Google indexing card that adds up (in Google + not in Google + left out on purpose = sitemap pages; dropped-out pages shown as part of not in Google), plus the per-site table with a Left out column. Google Analytics no longer feeds any Home tile; its numbers stay on All visitor numbers with a line saying why they are higher. Every tile names its source and range. ChatGPT visits tagged utm_source=chatgpt.com (filed as other) now count as ChatGPT, so the AI tile shows 62, not 3. Reached a goal has one meaning and one number on Home and Watch (Watch Took action removed). Needs a look tile removed. Watch shows sources, real people = interacted + only looked + bots, online now, reached a goal and the newest 5 alerts; everything else is folded and only loads when opened. Tables on a phone stack each row instead of hiding columns off-screen; titles wrap instead of ending in an ellipsis. Style: flat navy background, no glow, grid, rings or coloured top lines; cyan accent, amber warnings, rose problems and bots. Logic in src/lib/numbers.ts with tests/numbers.test.ts on real saved files.",
+      "expect": "The owner reads every number once, with no two screens disagreeing; the phone Watch page is about three screens tall."
     }
   ]
 }
