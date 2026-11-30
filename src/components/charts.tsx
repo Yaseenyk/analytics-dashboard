@@ -155,8 +155,8 @@ export function Rank({ title, items, max = 7, empty = "Nothing here yet.", note 
       {items.length ? (
         <div className="mt-3 space-y-2.5">
           {items.slice(0, max).map((i, ix) => (
-            <div key={i[0]} style={{ "--r": ix } as React.CSSProperties} className="row-in grid grid-cols-[1fr_auto] gap-x-3 gap-y-1">
-              <span className="truncate text-[13px]" title={i[0]}>{i[0]}</span>
+            <div key={i[0]} style={{ "--r": ix } as React.CSSProperties} className="row-in grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
+              <span className="[overflow-wrap:anywhere] text-[13px]" title={i[0]}>{i[0]}</span>
               <span className="font-mono text-[12px] text-mute">{i[2] ?? n(i[1])}</span>
               <div className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/5">
                 <div className="bar-grow h-full rounded-full" style={{ width: `${Math.max(2, (100 * i[1]) / top)}%`, background: BRAND, animationDelay: `${ix * 60 + 150}ms` }} />
@@ -200,7 +200,7 @@ export function Donut({ title, items, colorOf, empty = "Nothing here yet." }: { 
           {top.map((it, i) => (
             <li key={it[0]} className="flex items-center gap-2">
               <i className="h-2 w-2 flex-none rounded-full" style={{ background: cof(it[0], i) }} />
-              <span className="truncate text-mute">{it[0]}</span>
+              <span className="[overflow-wrap:anywhere] text-mute">{it[0]}</span>
               <span className="ml-auto whitespace-nowrap font-mono text-[12px]">{n(it[1])} <span className="text-dim">({pct(it[1], tot).toFixed(0)}%)</span></span>
             </li>
           ))}

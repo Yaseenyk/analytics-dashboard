@@ -118,11 +118,11 @@ function Item({ l, keyStr, open, onToggle, onChange, all }: { l: Lead; keyStr: s
         <span className={`mt-1.5 h-2.5 w-2.5 flex-none rounded-full ${st.dot}`} title={st.label} aria-label={st.label} />
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-2">
-            <span className={`truncate text-[14.5px] ${l.status === "new" ? "font-semibold text-ink" : "font-medium text-ink/90"}`}>{who}</span>
+            <span className={`[overflow-wrap:anywhere] text-[14.5px] ${l.status === "new" ? "font-semibold text-ink" : "font-medium text-ink/90"}`}>{who}</span>
             <span className="ml-auto flex-none text-[12px] text-dim">{ago(l.ts)}</span>
           </span>
-          <span className="mt-0.5 block truncate text-[12.5px] text-mute">{all ? `${site(l.site)} · ` : ""}{l.form}{l.note ? " · has a note" : ""}</span>
-          {!open && preview && <span className="mt-1 block truncate text-[13px] text-dim">{preview}</span>}
+          <span className="mt-0.5 block [overflow-wrap:anywhere] text-[12.5px] text-mute">{all ? `${site(l.site)} · ` : ""}{l.form}{l.note ? " · has a note" : ""}</span>
+          {!open && preview && <span className="mt-1 block [overflow-wrap:anywhere] text-[13px] text-dim">{preview}</span>}
         </span>
       </button>
       {open && <Detail l={l} keyStr={keyStr} onChange={onChange} />}

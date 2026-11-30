@@ -33,7 +33,7 @@ export default function FormSubmissions() {
   const spam = data?.byStatus.find((x) => x.status === "spam")?.n ?? 0;
   const forms = data ? new Set(data.byForm.map((x) => `${x.site}|${x.form}`)).size : 0;
   const tile = (label: string, value: string, sub: string, a: Accent) => (
-    <div style={tint(a)} className="min-w-0"><div className="tint card !p-3.5"><div className="tint-ink text-[12.5px] font-semibold">{label}</div><div className="mt-1.5 text-[24px] font-semibold leading-none">{value}</div><div className="mt-1.5 truncate text-[11.5px] text-dim">{sub}</div></div></div>
+    <div style={tint(a)} className="min-w-0"><div className="tint card !p-3.5"><div className="tint-ink text-[12.5px] font-semibold">{label}</div><div className="mt-1.5 text-[24px] font-semibold leading-none">{value}</div><div className="mt-1.5 [overflow-wrap:anywhere] text-[11.5px] text-dim">{sub}</div></div></div>
   );
   return (
     <>
@@ -54,13 +54,13 @@ export default function FormSubmissions() {
                 <li key={r.id} className="py-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span style={tint(a)} className="tint-chip rounded-full px-2 py-0.5 text-[11.5px] font-semibold capitalize">{r.status}</span>
-                    <b className="min-w-0 truncate text-[14px]">{site(r.site)}</b>
-                    <span className="min-w-0 truncate text-[12.5px] text-mute">{r.form || "form"}</span>
+                    <b className="min-w-0 [overflow-wrap:anywhere] text-[14px]">{site(r.site)}</b>
+                    <span className="min-w-0 [overflow-wrap:anywhere] text-[12.5px] text-mute">{r.form || "form"}</span>
                     <span className="ml-auto flex-none text-[12px] text-dim">{when(r.ts)}</span>
                   </div>
                   <div className="mt-1 text-[13px] text-mute">{[r.name, maskEmail(r.email), maskPhone(r.phone)].filter(Boolean).join(" · ") || "No contact details"}</div>
                   {r.message && <p className="m-0 mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-ink">{r.message}</p>}
-                  {r.path && <div className="mt-1 truncate font-mono text-[11.5px] text-dim">{r.path}</div>}
+                  {r.path && <div className="mt-1 [overflow-wrap:anywhere] font-mono text-[11.5px] text-dim">{r.path}</div>}
                 </li>
               );
             })}

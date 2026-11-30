@@ -16,7 +16,7 @@ const Bar = ({ v, max }: { v: number; max: number }) => (
 const Stat = ({ v, t }: { v: string; t: string }) => (
   <div className="min-w-0">
     <div className="text-[22px] font-semibold leading-none tracking-tight tabular-nums">{v}</div>
-    <div className="mt-1 truncate text-[11.5px] text-dim">{t}</div>
+    <div className="mt-1 [overflow-wrap:anywhere] text-[11.5px] text-dim">{t}</div>
   </div>
 );
 
@@ -28,7 +28,7 @@ function BarList({ title, rows }: { title: string; rows: [string, number][] }) {
       <ul className="m-0 mt-1 list-none p-0">
         {rows.map(([k, v]) => (
           <li key={k} className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-2 border-b border-white/[.04] py-1.5 last:border-0">
-            <span className="min-w-0"><span className="block truncate text-[13px]">{k}</span><Bar v={v} max={max} /></span>
+            <span className="min-w-0"><span className="block [overflow-wrap:anywhere] text-[13px]">{k}</span><Bar v={v} max={max} /></span>
             <span className="text-right font-mono text-[13px] tabular-nums">{n(v)}</span>
           </li>
         ))}
@@ -74,7 +74,7 @@ export default function Links() {
             <li key={r.h}>
               <button type="button" onClick={() => f.setSite(r.h)} className="grid w-full grid-cols-[minmax(0,1fr)_48px_48px_40px] items-center gap-x-2 border-b border-white/[.04] py-2 text-left last:border-0 active:bg-white/[.04]">
                 <span className="min-w-0">
-                  <span className="block truncate text-[13.5px] font-medium">{r.name}{r.partial ? <span className="text-dim" title="Bing had more pages than one daily run reads"> +</span> : null}</span>
+                  <span className="block [overflow-wrap:anywhere] text-[13.5px] font-medium">{r.name}{r.partial ? <span className="text-dim" title="Bing had more pages than one daily run reads"> +</span> : null}</span>
                   {r.state === "ok" ? <Bar v={r.domains} max={max} /> : <span className="mt-0.5 block text-[11.5px] leading-snug text-dim" title={r.why}>{STATE_TEXT[r.state]}</span>}
                 </span>
                 <span className="text-right font-mono text-[13px] tabular-nums">{r.state === "ok" ? n(r.domains) : "–"}</span>
@@ -101,9 +101,9 @@ export default function Links() {
               return (
                 <li key={x.h + x.domain} className="border-b border-white/[.04] py-2 last:border-0">
                   <div className="flex min-w-0 items-baseline gap-1.5 text-[13.5px]">
-                    {href ? <a className="truncate font-medium text-brand underline-offset-2 hover:underline" href={href} target="_blank" rel="noopener noreferrer nofollow">{x.domain} ↗</a> : <span className="truncate font-medium">{x.domain}</span>}
+                    {href ? <a className="[overflow-wrap:anywhere] font-medium text-brand underline-offset-2 hover:underline" href={href} target="_blank" rel="noopener noreferrer nofollow">{x.domain} ↗</a> : <span className="[overflow-wrap:anywhere] font-medium">{x.domain}</span>}
                     <span className="flex-none text-dim">→</span>
-                    <span className="min-w-0 truncate text-mute">{x.to ? pathOf(x.to) : "–"}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere] text-mute">{x.to ? pathOf(x.to) : "–"}</span>
                   </div>
                   {f.site === "all" && <div className="mt-0.5 text-[11.5px] text-dim">{x.name}</div>}
                 </li>
@@ -119,7 +119,7 @@ export default function Links() {
           <ul className="m-0 mt-2 list-none p-0">
             {lost.slice(0, 30).map((x) => (
               <li key={x.h + x.domain} className="flex min-w-0 items-baseline justify-between gap-2 border-b border-white/[.04] py-2 text-[13.5px] last:border-0">
-                <span className="truncate text-bad">{x.domain}</span>
+                <span className="[overflow-wrap:anywhere] text-bad">{x.domain}</span>
                 {f.site === "all" && <span className="flex-none text-[11.5px] text-dim">{x.name}</span>}
               </li>
             ))}

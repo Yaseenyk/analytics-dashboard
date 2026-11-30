@@ -9,7 +9,6 @@ import { useMeta } from "@/lib/data";
 import { FiltersProvider, useFilters } from "@/lib/filters";
 import { GA_NEEDS, GSC_TABS } from "@/lib/sections";
 import SavedChips from "@/components/SavedChips";
-import Backdrop from "@/components/Backdrop";
 import { NotificationBell } from "@/views/Alerts";
 import { Icon } from "./ui";
 import { HelpDot } from "./Term";
@@ -23,7 +22,7 @@ export function Logo({ className = "h-9 w-9" }: { className?: string }) {
     <svg className={`${className} flex-none`} viewBox="0 0 32 32" aria-hidden="true">
       <defs>
         <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#A855F7" />
+          <stop offset="0" stopColor="#22D3EE" />
           <stop offset="1" stopColor="#22D3EE" />
         </linearGradient>
         <linearGradient id={`${id}-a`} x1="0" y1="0" x2="0" y2="1">
@@ -35,7 +34,7 @@ export function Logo({ className = "h-9 w-9" }: { className?: string }) {
       <rect x=".5" y=".5" width="31" height="31" rx="8.5" fill="none" stroke="#fff" strokeOpacity=".08" />
       <polygon className="logo-area" fill={`url(#${id}-a)`} points="6,21.5 11.5,15.5 15,19 20,9.5 23.5,13 26,10 26,25.5 6,25.5" />
       <polyline className="logo-line" pathLength={1} fill="none" stroke={`url(#${id}-l)`} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" points="6,21.5 11.5,15.5 15,19 20,9.5 23.5,13 26,10" />
-      <circle className="logo-glow" cx="26" cy="10" r="4.4" fill="#22D3EE" fillOpacity=".22" />
+      <circle className="logo-glow" cx="26" cy="10" r="4.4" fill="#22D3EE" fillOpacity="0" />
       <circle className="logo-dot" cx="26" cy="10" r="2.2" fill="#22D3EE" />
     </svg>
   );
@@ -159,7 +158,7 @@ function MenuColumns({ onPick }: { onPick: () => void }) {
     <>
       {NAV_SECTIONS.map(([heading, ids]) => (
         <div key={heading} className="min-w-0">
-          <p className="m-0 px-3 pb-1 pt-2 text-[12px] font-bold text-[#67e8f9]">{heading}</p>
+          <p className="m-0 px-3 pb-1 pt-2 text-[12px] font-bold text-brand">{heading}</p>
           {ids.map((id) => {
             const t = TABS.find((x) => x.id === id);
             if (!t) return null;
@@ -235,7 +234,7 @@ function TopBar() {
                 {inMore && under}
               </button>
               {menu && (
-                <div className="topmenu-panel absolute right-[-16px] top-[calc(100%+18px)] grid w-[min(960px,calc(100vw-48px))] grid-cols-4 gap-2 rounded-2xl bg-[#171b22] p-2.5 before:absolute before:inset-x-0 before:-top-[18px] before:h-[18px] before:content-['']">
+                <div className="topmenu-panel absolute right-[-16px] top-[calc(100%+18px)] grid w-[min(960px,calc(100vw-48px))] grid-cols-4 gap-2 rounded-2xl bg-card2 p-2.5 before:absolute before:inset-x-0 before:-top-[18px] before:h-[18px] before:content-['']">
                   <MenuColumns onPick={() => setMenu(false)} />
                 </div>
               )}
@@ -264,7 +263,7 @@ function Nav() {
   const rest = tabsOf("more");
   return (
     <>
-      <div className="z-40 flex-none border-t border-line bg-card px-2 pb-[calc(8px+env(safe-area-inset-bottom))] pt-1.5 max-lg:order-2 lg:hidden">
+      <div className="z-40 flex-none border-t border-line bg-bg px-2 pb-[calc(8px+env(safe-area-inset-bottom))] pt-1.5 max-lg:order-2 lg:hidden">
       <nav aria-label="Main" className="grid grid-cols-4 gap-1">
         {GROUPS.map((g) => {
           const on = tab.group === g.id;
@@ -317,7 +316,6 @@ export function Shell({ children }: { children: ReactNode }) {
       <LazyMotion features={loadMotion} strict>
         <FiltersProvider>
           <PopProvider>
-          <Backdrop />
           <div className="max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:flex max-lg:h-[100dvh] max-lg:flex-col lg:min-h-screen">
             <Nav />
             <main ref={mainRef} className="min-w-0 px-5 pb-8 sm:px-7 max-lg:order-1 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto max-lg:overflow-x-hidden max-lg:overscroll-contain lg:pb-14">

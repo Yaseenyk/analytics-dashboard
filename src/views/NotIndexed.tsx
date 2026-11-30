@@ -12,7 +12,7 @@ import { REASON_LABEL, reasonOf, type Reason } from "@/lib/home";
 import { Icon } from "@/components/ui";
 
 interface Row { url: string; host: string; state: string; crawled: string | null; pri: PriorityInfo; impr: number; flags: LedgerFlags; firstSeen: string | null }
-const PRI_STYLE: Record<Priority, string> = { high: "bg-bad/15 text-bad", medium: "bg-yellow-400/15 text-yellow-300", low: "bg-white/[.07] text-mute" };
+const PRI_STYLE: Record<Priority, string> = { high: "bg-bad/15 text-bad", medium: "bg-warn/15 text-warn", low: "bg-white/[.07] text-mute" };
 const norm = (u: string) => u.replace(/\/+$/, "");
 const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 const ago = (iso: string) => { const d = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400000)); return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
@@ -180,7 +180,7 @@ export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: 
                   <td className={td}>{r.crawled ?? "–"}</td>
                   <td className={td}>{shortDate(r.firstSeen)}</td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-[12.5px]">
-                    {r.flags.dropped ? <span className="font-semibold text-bad">Dropped {shortDate(r.flags.dropDate)}</span> : sent ? <span className={r.flags.stillOut !== null ? "font-semibold text-yellow-300" : "text-good"}>Sent {ago(sent.at)}{r.flags.stillOut !== null ? ", still out" : ""}</span> : <span className="text-dim">Not sent</span>}
+                    {r.flags.dropped ? <span className="font-semibold text-bad">Dropped {shortDate(r.flags.dropDate)}</span> : sent ? <span className={r.flags.stillOut !== null ? "font-semibold text-warn" : "text-good"}>Sent {ago(sent.at)}{r.flags.stillOut !== null ? ", still out" : ""}</span> : <span className="text-dim">Not sent</span>}
                   </td>
                   <td className="px-3 py-2">
                     <span className="flex gap-2">

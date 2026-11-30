@@ -91,8 +91,9 @@ export function Delta({ cur, prev, invert, show }: { cur: number; prev: number; 
   );
 }
 
-export function Spark({ vals, color = BRAND, id }: { vals: number[]; color?: string; id: string }) {
+export function Spark({ vals, color = BRAND, id: rawId }: { vals: number[]; color?: string; id: string }) {
   if (!vals || vals.length < 2) return null;
+  const id = rawId.replace(/[^a-zA-Z0-9_-]/g, ""); // a space in the id broke url(#id) and filled the area black
   const mx = Math.max(...vals) || 1;
   const mn = Math.min(...vals);
   const pts = vals.map((v, i) => `${((i * 100) / (vals.length - 1)).toFixed(1)},${(27 - (24 * (v - mn)) / (mx - mn || 1)).toFixed(1)}`);
@@ -140,7 +141,7 @@ function CountUp({ value }: { value: string }) {
 export function Kpi({ title, value, delta, spark, color, id, note, help }: { title: string; value: ReactNode; delta?: ReactNode; spark?: number[]; color?: string; id: string; note?: ReactNode; help?: string }) {
   return (
     <div className="card animate-fadein !p-3.5 sm:!p-5">
-      <div className="flex items-center gap-1.5 text-[12.5px] text-mute"><span className="truncate">{title}</span>{help && <HelpDot k={help} />}</div>
+      <div className="flex items-center gap-1.5 text-[12.5px] text-mute"><span className="[overflow-wrap:anywhere]">{title}</span>{help && <HelpDot k={help} />}</div>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="text-[24px] font-semibold leading-none tracking-tight sm:text-[26px]">{typeof value === "string" ? <CountUp value={value} /> : value}</span>
         {delta}
@@ -159,7 +160,7 @@ export function Empty({ msg }: { msg: string }) {
 
 export function Banner({ children }: { children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-2xl border border-amber-400/25 bg-amber-400/5 p-4 text-[13px] text-amber-100/90">
+    <div className="flex gap-3 rounded-2xl border border-warn/30 bg-transparent p-4 text-[13px] text-ink">
       <span aria-hidden="true">⏳</span>
       <span>{children}</span>
     </div>

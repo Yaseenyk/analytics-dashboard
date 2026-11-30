@@ -42,7 +42,7 @@ function Sheet({ o, close }: { o: Opened; close: () => void }) {
         className="relative flex max-h-[calc(100dvh-72px-env(safe-area-inset-bottom))] w-full max-w-lg flex-col overflow-hidden bg-card shadow-2xl ring-1 ring-white/10"
       >
         <div className="flex items-center justify-between gap-3 border-b border-white/[.06] px-6 pb-4 pt-5">
-          <h2 className="m-0 min-w-0 truncate text-[17px] font-bold">{o.title}</h2>
+          <h2 className="m-0 min-w-0 [overflow-wrap:anywhere] text-[17px] font-bold">{o.title}</h2>
           <button type="button" onClick={close} aria-label="Close" className="grid h-9 w-9 flex-none place-items-center rounded-full bg-card2 text-mute active:scale-90">✕</button>
         </div>
         <m.div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-7 pt-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ ...FADE, delay: 0.08 }}>

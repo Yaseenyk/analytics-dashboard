@@ -42,10 +42,11 @@ function Stat({ value, label, note }: { value: string | number; label: string; n
   );
 }
 
-export function GoalsCard({ g, all }: { g: Goals; all: boolean }) {
+/** `people` is the period's real people from the summary, so the goal rate uses the same people count as every other screen. */
+export function GoalsCard({ g, all, people: shared }: { g: Goals; all: boolean; people?: number }) {
   const total = g.types.reduce((s, t) => s + t.n, 0);
   const prevTotal = g.types.reduce((s, t) => s + t.prevN, 0);
-  const people = g.sites.reduce((s, x) => s + x.people, 0);
+  const people = shared ?? g.sites.reduce((s, x) => s + x.people, 0);
   const reached = g.sites.reduce((s, x) => s + x.converters, 0);
   const shown = g.types.filter((t) => t.n || t.prevN);
   const top = useMemo(() => (row: Goals["sites"][number]) =>
@@ -58,8 +59,8 @@ export function GoalsCard({ g, all }: { g: Goals; all: boolean }) {
           Contacts, forms, downloads and clicks to your products · last {g.days} days
         </p>
         <dl className="mt-4 grid grid-cols-1 gap-x-4 sm:grid-cols-3">
-          <Stat value={total} label="Goals reached" note={prevTotal ? `${change(total, prevTotal)} vs the ${g.days} days before` : "No earlier period to compare yet"} />
-          <Stat value={reached} label="People who reached one" note={`out of ${people} real people`} />
+          <Stat value={reached} label="Reached a goal" note={`real people, out of ${people}`} />
+          <Stat value={total} label="Goals in total" note={prevTotal ? `${change(total, prevTotal)} vs the ${g.days} days before` : "One person can reach several"} />
           <Stat value={`${pct(reached, people)}%`} label="Goal rate" note={people < FEW ? "Too few people to judge yet" : "of real people reached a goal"} />
         </dl>
         {total === 0 && <p className="sub mt-3">No goals yet in this period. Form sends are counted from 19 Nov 2026; the other goals come from clicks recorded since 17 Nov.</p>}

@@ -7,13 +7,16 @@ import { SITE_HOSTS } from "@/lib/config";
 import { n } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
 import {
-  PULSE_API, WHY_LABEL, daysFor, peopleOf, pulsePost, regionName, useKey, usePulse,
+  PULSE_API, WHY_LABEL, daysFor, pulsePost, regionName, useKey, usePulse,
   type ClickMap, type FeedRow, type Goals, type Insights, type Journey, type Live, type Status, type Summary,
 } from "@/lib/pulse";
 import { Card, Icon, Sk } from "@/components/ui";
+import { reachedGoal, trackerTotals, type TrackerTotals } from "@/lib/numbers";
+import { splitPeople } from "@/lib/home";
+import { Fold, Grid, Tile } from "./homekit";
 import { AlertsCard, Broken, CrossCheck, Flow, Landing, PagesDeep, SourceQuality, When } from "./WatchDeep";
 import { GoalsCard } from "./WatchGoals";
-import { Badge, CLICK_LABEL, COLOR, KIND_LABEL, ORDER, Rows, ago, offset, pct, say, secs, site, when } from "./watchkit";
+import { Badge, CLICK_LABEL, COLOR, KIND_LABEL, ORDER, Rows, ago, offset, say, secs, site, when } from "./watchkit";
 import { DataTable } from "@/components/DataTable";
 import { HealthCards } from "./WatchHealth";
 
@@ -30,7 +33,7 @@ function Daily({ rows }: { rows: Summary["daily"] }) {
   if (!days.length) return null;
   const max = Math.max(...days.map(([, o]) => o.real + o.unclear + o.bot), 1);
   return (
-    <Card title="People per day" note="Green: interacted · Grey: only looked · Red: bot · one count per person per day (Indian time)">
+    <Card title="People per day" note="Cyan: interacted · light cyan: only looked · rose: bot · one count per person per day (Indian time)">
       <div className="mt-3 flex h-36 items-end gap-[3px]" role="img" aria-label="People per day, split into real people, no interaction and bots">
         {days.map(([d, o]) => (
           <div key={d} title={`${d}: ${o.real} real, ${o.unclear} no interaction, ${o.bot} bots`} className="flex h-full min-w-[3px] max-w-10 flex-1 flex-col-reverse overflow-hidden rounded-t">
@@ -272,20 +275,42 @@ function MyDevices({ mine, onMark, onUnmark, onHide }: { mine: Summary["mine"]; 
   );
 }
 
-/** "▲ 13 vs before": one short line, so every tile reads the same. */
-const vs = (cur: number, prev: number) => {
-  const d = cur - prev;
-  return d === 0 ? "same as before" : `${d > 0 ? "▲" : "▼"} ${Math.abs(d)} vs before`;
-};
-const tile = (label: string, value: string, sub: string, color: string, tone: "up" | "down" | "" = "") => (
-  <div key={label} className="card flex flex-col !px-3 !py-2.5">
-    <div className="flex items-center gap-1.5 text-[11.5px] text-mute"><i className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} /><span className="truncate">{label}</span></div>
-    <div className="mt-1 text-[19px] font-semibold leading-none tracking-tight">{value}</div>
-    <div className={`mt-1 truncate text-[11px] leading-4 ${tone === "up" ? "text-good" : tone === "down" ? "text-bad" : "text-dim"}`}>{sub}</div>
-  </div>
-);
-const tone = (cur: number, prev: number) => (cur > prev ? "up" : cur < prev ? "down" : "");
+/** Real people and bots in one card: real = interacted + only looked, shown as one split bar. Labels wrap; nothing is cut off. */
+function PeopleCard({ t, days }: { t: TrackerTotals; days: number }) {
+  const all = Math.max(1, t.people + t.bots);
+  const parts = [
+    { k: "real" as Status, label: "Interacted", sub: "tapped, scrolled or typed", v: t.acted },
+    { k: "unclear" as Status, label: "Only looked", sub: "no tap, still a person", v: t.looked },
+    { k: "bot" as Status, label: "Bots", sub: "left out of every number", v: t.bots },
+  ];
+  return (
+    <section className="card" aria-label="Real people and bots">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 className="m-0 text-[13px] font-medium text-mute">Real people</h2>
+        <span className="text-[11px] text-dim">Our tracker · {days} days</span>
+      </div>
+      <p className="m-0 mt-1.5 text-[13px] leading-snug text-dim"><b className="mr-1.5 text-[28px] font-semibold text-ink">{n(t.people)}</b>= {n(t.acted)} interacted + {n(t.looked)} only looked</p>
+      <div className="mt-3 flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${p.v}`).join(", ")}>
+        {parts.filter((p) => p.v > 0).map((p) => <i key={p.k} className="block h-full" style={{ width: `${(100 * p.v) / all}%`, background: COLOR[p.k] }} />)}
+      </div>
+      <ul className="m-0 mt-3 grid list-none grid-cols-3 gap-2 p-0">
+        {parts.map((p) => (
+          <li key={p.k} className="min-w-0">
+            <span className="flex items-start gap-1.5 text-[12.5px] font-medium leading-tight text-mute"><i className="mt-[3px] h-2 w-2 flex-none rounded-full" style={{ background: COLOR[p.k] }} aria-hidden="true" />{p.label}</span>
+            <span className="mt-1 block font-mono text-[16px] font-semibold tabular-nums text-ink">{n(p.v)}</span>
+            <span className="mt-0.5 block text-[11.5px] leading-snug text-dim">{p.sub}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
+/**
+ * Watch, kept short for a phone (owner's brief, 30 Nov 2026): where people came from, real people and bots, online now and who
+ * reached a goal, and the newest five things that happened. Everything else is folded away and only built (and asked for) when
+ * opened. Numbers come from src/lib/numbers.ts, the same as Home.
+ */
 export default function Watch() {
   const f = useFilters();
   const days = daysFor(f.range);
@@ -323,12 +348,9 @@ export default function Watch() {
     } catch { /* ignore */ }
   }, [setKey]);
 
-  const counts = useMemo(() => {
-    const o: Record<Status, number> = { real: 0, unclear: 0, bot: 0 };
-    ORDER.forEach((s) => (o[s] = peopleOf(sum?.status, s)));
-    return o;
-  }, [sum]);
-  const total = counts.real + counts.unclear + counts.bot;
+  const t = sum ? trackerTotals(sum) : null;
+  const reached = reachedGoal(goals);
+  const now = live ? splitPeople(live.status) : null;
   const real = sum?.status.find((r) => r.status === "real");
   const reporting = useMemo(() => new Set(sum?.bySite.map((r) => r.site)), [sum]);
   const perSite = useMemo(() => {
@@ -341,107 +363,121 @@ export default function Watch() {
     return [...m.entries()].sort((a, b) => b[1].real + b[1].unclear + b[1].bot - (a[1].real + a[1].unclear + a[1].bot));
   }, [sum]);
   const silent = f.site === "all" ? SITE_HOSTS.filter((h) => !reporting.has(h)) : [];
-  // real people now = everyone without bot evidence (interacted + only looked), like every other "real" number
-  const liveReal = (live?.status ?? []).filter((x) => x.status !== "bot").reduce((a, x) => a + x.n, 0);
   const all = f.site === "all";
-  const c = ins?.compare;
+  const tr = `Our tracker · ${days} days`;
+  const has = !!sum && !!t && t.people + t.bots > 0;
 
   return (
-    <div className="space-y-4">
-      {!err && <WatchSources sum={sum} days={days} />}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {sum ? (
-          <>
-            {tile("Real people", n(counts.real + counts.unclear), `${n(counts.real)} interacted`, COLOR.real, c ? tone(c.real, c.prevReal) : "")}
-            {tile("Took action", n(c?.wins ?? 0), c ? vs(c.wins, c.prevWins) : "no earlier data", "var(--brand)", c ? tone(c.wins, c.prevWins) : "")}
-            {tile("Online now", n(liveReal), "this minute", COLOR.real)}
-            {tile("Bots", n(counts.bot), `${pct(counts.bot, total)}% of all visitors`, COLOR.bot)}
-          </>
-        ) : err ? (
-          <p className="sub col-span-2">Cannot reach the tracker right now.</p>
-        ) : (
-          <><Sk w="100%" h={62} /><Sk w="100%" h={62} /><Sk w="100%" h={62} /><Sk w="100%" h={62} /></>
-        )}
-      </div>
-      <details className="group px-1 [&_summary::-webkit-details-marker]:hidden">
-        <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[12.5px] font-medium text-mute">How these are counted<Icon name="chevron" className="h-3.5 w-3.5 transition-transform group-open:rotate-180" /></summary>
-      <p className="sub !mt-2">
-        Our own tracker, not Google, for the last {days} days. <b className="font-medium text-mute">Real people</b> are every visitor without evidence of a bot, and each person counts once a day however many pages they open{c?.visits ? ` (${n(counts.real + counts.unclear)} ${counts.real + counts.unclear === 1 ? "person" : "people"} made ${n(c.visits)} visit${c.visits === 1 ? "" : "s"} and opened ${n(c.pages ?? 0)} page${c.pages === 1 ? "" : "s"})` : ""}. {sum ? `${n(counts.real)} of them touched, scrolled or typed; ${n(counts.unclear)} did not${sum.idle && counts.unclear ? ` (${n(sum.idle.left)} left within 2 seconds, ${n(sum.idle.stayed)} stayed and only looked)` : ""}. ` : ""}<b className="font-medium text-mute">Took action</b> is people who tapped something that counts. <b className="font-medium text-mute">Bots</b> showed evidence: a browser driven by software, a robot name, or a server network with no human action. Arrows compare with the {days} days before.
-        {sum && real ? ` A real visitor stays ${secs(real.active)} on a page and reads ${real.scroll ?? 0}% of it.` : ""}
-        {sum?.mine?.visits ? ` Your own ${n(sum.mine.visits)} visit${sum.mine.visits === 1 ? " is" : "s are"} left out.` : ""} Days are in Indian time.
-      </p>
-      </details>
+    <div className="space-y-5">
+      {err && !sum && <p className="m-0 rounded-xl border border-warn/40 px-4 py-3 text-[13.5px] text-ink">Cannot reach our tracker right now. The numbers appear when it answers.</p>}
+      {meFlash && <p role="status" className="m-0 rounded-xl border border-line px-4 py-3 text-[13.5px] text-ink">{meFlash === "on" ? "Done. This device is now left out on all 13 sites." : "Done. This device counts as a normal visitor again."}</p>}
 
-      {meFlash && <p role="status" className="m-0 rounded-xl bg-brand/10 px-4 py-3 text-[13.5px] text-ink">{meFlash === "on" ? "Done. This device is now left out on all 13 sites." : "Done. This device counts as a normal visitor again."}</p>}
-      {keyStr && <Boundary label="Visits one by one"><Feed keyStr={keyStr} siteFilter={f.site} bots={counts.bot} /></Boundary>}
+      <WatchSources sum={sum} days={days} />
+
+      <section className="space-y-2.5" aria-label="Real people">
+        {t ? <PeopleCard t={t} days={days} /> : <Sk w="100%" h={150} />}
+        <Grid cols={2}>
+          <Tile href="/live/" icon="live" title="Online now" value={now ? n(now.people) : null} sub="Real people this minute" src="Our tracker · live" />
+          <Tile icon="check" title="Reached a goal" value={reached === null ? null : n(reached)} sub={t ? `Real people who completed any goal, out of ${n(t.people)}` : "Real people who completed any goal"} src={tr} />
+        </Grid>
+        <details className="group px-1 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-[13px] font-medium text-mute">How these are counted<Icon name="chevron" className="h-3.5 w-3.5 transition-transform group-open:rotate-180" /></summary>
+          <p className="sub !mt-1">
+            Our own tracker, not Google, for the last {days} days (it keeps 90). A person counts once a day however many pages they open. <b className="font-medium text-mute">Real people</b> are every visitor without evidence of a bot: those who tapped, scrolled or typed, plus those who only looked{sum?.idle && t?.looked ? ` (${n(sum.idle.left)} left within 2 seconds, ${n(sum.idle.stayed)} stayed and read)` : ""}. <b className="font-medium text-mute">Bots</b> showed evidence: a browser driven by software, a robot name, or a server network with no human action. <b className="font-medium text-mute">Reached a goal</b> is the same number as on Home: real people who sent a form, tapped WhatsApp, email or phone, downloaded a file, or went to an app store, GitHub or a product site.
+            {real ? ` A real visitor who interacted stays ${secs(real.active)} on a page and reads ${real.scroll ?? 0}% of it.` : ""}
+            {sum?.mine?.visits ? ` Your own ${n(sum.mine.visits)} visit${sum.mine.visits === 1 ? " is" : "s are"} left out.` : ""} Days are in Indian time.
+          </p>
+        </details>
+      </section>
 
       <AlertsCard ins={ins} />
 
-      {sum && total === 0 && <Card title="No visits yet"><p className="sub mt-2">The tracker was just switched on, so numbers appear as visitors arrive.</p></Card>}
+      {sum && !has && <Card title="No visits yet"><p className="sub mt-2">No visits in this period yet.</p></Card>}
 
-      {sum && total > 0 && (
-        <>
-          <Daily rows={sum.daily} />
-          {goals && <GoalsCard g={goals} all={all} />}
-          {ins && <HealthCards ins={ins} all={all} />}
-          <DataTable
-            title="Key moments: downloads, exits, contacts and goals"
-            note="The biggest actions: a file downloaded, a link to another website, an email or phone tap, or a goal a page reported. Every other tap is in the list further down. Real people only."
-            cols={["What happened", "Times", "Where", "When"]}
-            fmt={[0, "n", 0, 0]}
-            bar={1}
-            max={10}
-            empty="None yet. Download tracking started on 17 Nov 2026, so earlier ones were not recorded."
-            rows={(sum.actions ?? []).map((a) => [say(a).text, a.n, `${all ? site(a.site) + " " : ""}${a.path}`, ago(a.last)])}
-          />
-          {ins && <SourceQuality ins={ins} />}
-          {ins && <Landing ins={ins} />}
-          {ins && <CrossCheck ins={ins} />}
-          {ins && <PagesDeep ins={ins} all={all} />}
-          {ins && <Flow ins={ins} all={all} />}
-          {ins && <When ins={ins} />}
-          <DataTable
-            title="What real people tapped"
-            note="Buttons and links, most tapped first."
-            cols={["What", "Taps", "Quick repeats"]}
-            fmt={[0, "n", "n"]}
-            bar={1}
-            max={10}
-            empty="No taps on buttons or links yet."
-            rows={sum.clicks.map((x) => [`${CLICK_LABEL[x.kind] ?? x.kind}: ${x.label || x.href || "(no label)"}`, x.n, x.rage ?? 0])}
-          />
-          <DataTable title="Countries" cols={["Country", "People"]} fmt={[0, "n"]} bar={1} max={10} rows={sum.countries.map((x) => [regionName(x.country), x.n])} />
-          <DataTable title="Devices" cols={["Device", "People"]} fmt={[0, "n"]} bar={1} max={10} rows={sum.devices.map((d) => [`${d.device}, ${d.browser}`, d.n])} />
-          <DataTable
-            title="Your sites"
-            note={silent.length ? `Not reporting yet: ${silent.map(site).join(", ")}.` : undefined}
-            cols={["Site", "Real people", "Interacted", "Only looked", "Bots"]}
-            fmt={[0, "n", "n", "n", "n"]}
-            bar={1}
-            max={12}
-            rows={perSite.map(([h, o]) => [site(h), o.real + o.unclear, o.real, o.unclear, o.bot])}
-          />
-          <DataTable
-            title="Who the bots are"
-            note="Every visit counted as a bot, by the network it came from and the reason. A visit with a real touch, key press or scroll is never in this list unless the browser itself says software is driving it."
-            cols={["Network", "Visits", "Why it is a bot", "Longest time active", "Taps"]}
-            fmt={[0, "n", 0, 0, "n"]}
-            bar={1}
-            max={8}
-            empty="No bots in this period."
-            rows={(sum.bots ?? []).map((b) => [b.org || "Unknown network", b.n, WHY_LABEL[b.why] ?? b.why, secs(b.active ?? 0), b.clicks ?? 0])}
-          />
-          {ins && <Broken ins={ins} all={all} />}
-        </>
-      )}
-
-      <Unlock keyStr={keyStr} setKey={setKey} onDevices={marked ? () => setMarked(false) : undefined} />
-      {keyStr && (
-        <>
-          {!marked && <Boundary label="My devices"><MyDevices mine={sum?.mine} onMark={() => setMarked(true)} onUnmark={() => setMarked(false)} onHide={() => setMarked(true)} /></Boundary>}
-          {sum && sum.pages.length > 0 && <Boundary label="Where people tap"><ClickMapCard keyStr={keyStr} pages={sum.pages} days={days} /></Boundary>}
-        </>
-      )}
+      <div>
+        <p className="m-0 mb-1 px-1 text-[12px] font-semibold uppercase tracking-wider text-dim">More detail</p>
+        {has && goals && (
+          <Fold title="Goals" note="Each goal type, by site, by page, and where those people came from">
+            <GoalsCard g={goals} all={all} people={t!.people} />
+          </Fold>
+        )}
+        {has && (
+          <Fold title="People per day, sites and bots" note="Daily chart, each site, countries, devices, who the bots are">
+            <Daily rows={sum!.daily} />
+            <DataTable
+              title="Your sites"
+              note={silent.length ? `Not reporting yet: ${silent.map(site).join(", ")}.` : undefined}
+              cols={["Site", "Real people", "Interacted", "Only looked", "Bots"]}
+              fmt={[0, "n", "n", "n", "n"]}
+              bar={1}
+              max={12}
+              rows={perSite.map(([h, o]) => [site(h), o.real + o.unclear, o.real, o.unclear, o.bot])}
+            />
+            <DataTable title="Countries" cols={["Country", "People"]} fmt={[0, "n"]} bar={1} max={10} rows={sum!.countries.map((x) => [regionName(x.country), x.n])} />
+            <DataTable title="Devices" cols={["Device", "People"]} fmt={[0, "n"]} bar={1} max={10} rows={sum!.devices.map((d) => [`${d.device}, ${d.browser}`, d.n])} />
+            <DataTable
+              title="Who the bots are"
+              note="Every visit counted as a bot, by network and reason. A visit with a real touch, key press or scroll is never here unless the browser itself says software drives it."
+              cols={["Network", "Visits", "Why it is a bot", "Longest time active", "Taps"]}
+              fmt={[0, "n", 0, 0, "n"]}
+              bar={1}
+              max={8}
+              empty="No bots in this period."
+              rows={(sum!.bots ?? []).map((b) => [b.org || "Unknown network", b.n, WHY_LABEL[b.why] ?? b.why, secs(b.active ?? 0), b.clicks ?? 0])}
+            />
+          </Fold>
+        )}
+        {has && ins && (
+          <Fold title="Pages and sources" note="Which sources bring people who act, landing pages, where people go next and leave, busy hours">
+            <SourceQuality ins={ins} />
+            <Landing ins={ins} />
+            <CrossCheck ins={ins} />
+            <PagesDeep ins={ins} all={all} />
+            <Flow ins={ins} all={all} />
+            <When ins={ins} />
+          </Fold>
+        )}
+        {has && (
+          <Fold title="Taps and key moments" note="Downloads, exits, contacts, and every button or link tapped">
+            <DataTable
+              title="Key moments: downloads, exits, contacts and goals"
+              note="A file downloaded, a link to another website, an email or phone tap, or a goal a page reported. Real people only."
+              cols={["What happened", "Times", "Where", "When"]}
+              fmt={[0, "n", 0, 0]}
+              bar={1}
+              max={10}
+              empty="None yet. Download tracking started on 17 Nov 2026."
+              rows={(sum!.actions ?? []).map((a) => [say(a).text, a.n, `${all ? site(a.site) + " " : ""}${a.path}`, ago(a.last)])}
+            />
+            <DataTable
+              title="What real people tapped"
+              note="Buttons and links, most tapped first."
+              cols={["What", "Taps", "Quick repeats"]}
+              fmt={[0, "n", "n"]}
+              bar={1}
+              max={10}
+              empty="No taps on buttons or links yet."
+              rows={sum!.clicks.map((x) => [`${CLICK_LABEL[x.kind] ?? x.kind}: ${x.label || x.href || "(no label)"}`, x.n, x.rage ?? 0])}
+            />
+            {keyStr && sum!.pages.length > 0 && <Boundary label="Where people tap"><ClickMapCard keyStr={keyStr} pages={sum!.pages} days={days} /></Boundary>}
+          </Fold>
+        )}
+        {has && ins && (
+          <Fold title="Problems on pages" note="Script errors, dead taps, slow taps, layout jumps, translation, connection speed, broken links">
+            <HealthCards ins={ins} all={all} />
+            <Broken ins={ins} all={all} />
+          </Fold>
+        )}
+        {keyStr && (
+          <Fold title="Visits one by one" note="Each visit with its steps. Private: needs your key.">
+            <Boundary label="Visits one by one"><Feed keyStr={keyStr} siteFilter={f.site} bots={t?.bots ?? 0} /></Boundary>
+          </Fold>
+        )}
+        <Fold title={keyStr ? "Your key and devices" : "Unlock private views"} note={keyStr ? "Lock this phone again, or leave your own devices out" : "See each visitor one by one with your Watch key"}>
+          <Unlock keyStr={keyStr} setKey={setKey} onDevices={marked ? () => setMarked(false) : undefined} />
+          {keyStr && !marked && <Boundary label="My devices"><MyDevices mine={sum?.mine} onMark={() => setMarked(true)} onUnmark={() => setMarked(false)} onHide={() => setMarked(true)} /></Boundary>}
+        </Fold>
+      </div>
     </div>
   );
 }

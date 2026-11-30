@@ -20,8 +20,8 @@ const IN_COLOR = "#0f9d58";
 
 /** Search Console's "Validation" column, in our words: have you sent these pages yet? */
 function Validation({ issue, sent }: { issue: Issue; sent: number }) {
-  if (issue.action !== "inspect") return <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute"><i className={`h-2 w-2 rounded-full ${issue.level === "bad" ? "bg-bad" : issue.level === "warn" ? "bg-yellow-400" : "bg-dim"}`} aria-hidden="true" />{issue.level === "bad" ? "Needs fixing" : issue.level === "warn" ? "Needs a look" : "No action needed"}</span>;
-  const [cls, text] = sent === 0 ? ["bg-bad", "Not started"] : sent < issue.count ? ["bg-yellow-400", `Started (${sent}/${issue.count})`] : ["bg-brand", "All sent"];
+  if (issue.action !== "inspect") return <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute"><i className={`h-2 w-2 rounded-full ${issue.level === "bad" ? "bg-bad" : issue.level === "warn" ? "bg-warn" : "bg-dim"}`} aria-hidden="true" />{issue.level === "bad" ? "Needs fixing" : issue.level === "warn" ? "Needs a look" : "No action needed"}</span>;
+  const [cls, text] = sent === 0 ? ["bg-bad", "Not started"] : sent < issue.count ? ["bg-warn", `Started (${sent}/${issue.count})`] : ["bg-brand", "All sent"];
   return <span className="inline-flex items-center gap-1.5 text-[12.5px] text-mute"><i className={`h-2 w-2 rounded-full ${cls}`} aria-hidden="true" />{text}</span>;
 }
 

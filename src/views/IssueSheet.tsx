@@ -11,7 +11,7 @@ const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 const ago = (iso: string) => { const d = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400000)); return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
 const btn = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white/[.07] px-4 text-[13.5px] font-semibold text-ink active:scale-[.98]";
 const btnMain = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-4 text-[13.5px] font-semibold text-brand active:scale-[.98]";
-const LEVEL: Record<Issue["level"], string> = { bad: "bg-bad", warn: "bg-yellow-400", info: "bg-brand", good: "bg-good" };
+const LEVEL: Record<Issue["level"], string> = { bad: "bg-bad", warn: "bg-warn", info: "bg-brand", good: "bg-good" };
 
 /** What an issue means and exactly what to do, with the pages behind it. Used in popups, on the To do list and on Home. */
 export function IssueSheet({ issue }: { issue: Issue }) {

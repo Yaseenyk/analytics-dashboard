@@ -19,7 +19,7 @@ function Row({ e }: { e: Experiment }) {
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-left">
         <span className="font-mono text-[11.5px] text-dim">{e.created}</span>
         <span className="text-[12.5px] text-mute">{SITES[e.host] || e.host}</span>
-        <span className="min-w-0 flex-1 truncate font-mono text-[12.5px]" title={e.page}>{path(e.page)}</span>
+        <span className="min-w-0 flex-1 [overflow-wrap:anywhere] font-mono text-[12.5px]" title={e.page}>{path(e.page)}</span>
         <span className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] text-mute">{TYPE[e.type] || e.type}</span>
         {e.verdict ? <span className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${VERDICT[e.verdict]}`}>{e.verdict}{e.delta ? ` · ${e.delta.pos > 0 ? "▲" : e.delta.pos < 0 ? "▼" : ""}${Math.abs(e.delta.pos)} pos` : ""}</span> : <span className="font-mono text-[11px] text-dim">{STATUS[e.status]}</span>}
       </button>
@@ -145,7 +145,7 @@ function PullRequests() {
             <li key={key} className="border-t border-line py-2.5 first:border-t-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span className="text-[12.5px] text-mute">{siteOfRepo(pr.repo)}</span>
-                <button type="button" onClick={() => setOpen(open === key ? "" : key)} className="min-w-0 flex-1 truncate text-left text-[13px] font-medium hover:text-brand" title="Show the change">{pr.title.replace(/^seo\(optimizer\):\s*/, "")}</button>
+                <button type="button" onClick={() => setOpen(open === key ? "" : key)} className="min-w-0 flex-1 [overflow-wrap:anywhere] text-left text-[13px] font-medium hover:text-brand" title="Show the change">{pr.title.replace(/^seo\(optimizer\):\s*/, "")}</button>
                 <span className={`rounded-md px-2 py-0.5 font-mono text-[11px] ${tone}`}>{label}</span>
                 <span className="font-mono text-[11px] text-dim">{agoDays(pr.created)} d</span>
                 <a href={pr.url} target="_blank" rel="noreferrer" className="font-mono text-[11.5px] text-brand">#{pr.number}</a>

@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// streamerOS "Void & Neon": pure black base, elevated surfaces, cyan + purple brand, white-alpha borders.
+// Flat navy, one cyan accent, amber for warnings, rose for problems (see globals.css).
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
@@ -18,6 +18,7 @@ const config: Config = {
         purple: "rgb(var(--purple-rgb) / <alpha-value>)",
         good: "rgb(var(--good-rgb) / <alpha-value>)",
         bad: "rgb(var(--bad-rgb) / <alpha-value>)",
+        warn: "rgb(var(--warn-rgb) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -27,7 +28,7 @@ const config: Config = {
       keyframes: {
         shimmer: { "100%": { transform: "translateX(100%)" } },
         fadein: { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "none" } },
-        pulseglow: { "0%,100%": { boxShadow: "0 0 3px rgba(34,197,94,.1)" }, "50%": { boxShadow: "0 0 12px rgba(34,197,94,.55)" } },
+        pulseglow: { "0%,100%": { opacity: "1" }, "50%": { opacity: ".5" } },
       },
       animation: { shimmer: "shimmer 1.6s infinite", fadein: "fadein .25s ease backwards", pulseglow: "pulseglow 3s ease-in-out infinite" },
     },

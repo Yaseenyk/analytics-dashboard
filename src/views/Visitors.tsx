@@ -64,7 +64,7 @@ export default function Visitors() {
 
   return (
     <>
-      <SiteIndexTable />
+      <p className="m-0 px-1 text-[13px] leading-snug text-mute">This screen shows each outside service on its own, with its name on every box. Google Analytics counts bots and every device, so its People number is higher than Home, which uses our own tracker and leaves bots out.</p>
       <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
         <Box href="/sources/" tag="Google Analytics" title="People" value={dash(m.people)} note={m.visits === null ? "Where they came from" : `${n(m.visits)} visits. Tap for sources`} />
         <Box href="/search/" tag="Search Console" title="Google clicks" value={m.gsc ? n(m.gsc.clicks) : "–"} note={m.gsc ? `${n(m.gsc.impr)} times shown in Google` : "Searches and pages"} />
@@ -76,6 +76,7 @@ export default function Visitors() {
         <Box href="/live/" tag="Google Analytics" title="Online now" value={dash(m.online)} note={`People on the sites, ${liveAge(live?.generatedAt)}`} />
       </div>
 
+      <SiteIndexTable />
 
       <section aria-labelledby="each-h">
         <div className="mb-2 flex items-baseline justify-between gap-2 px-1">
@@ -92,7 +93,7 @@ export default function Visitors() {
             return (
               <li key={h}>
                 <button type="button" onClick={() => f.setSite(h)} className="card w-full !border-transparent text-left !p-4 active:bg-card2 lg:h-full">
-                  <div className="flex items-baseline justify-between gap-2"><h3 className="m-0 text-[15px] font-semibold">{SITES[h]}</h3><span className="truncate font-mono text-[11px] text-dim">{h}</span></div>
+                  <div className="flex items-baseline justify-between gap-2"><h3 className="m-0 text-[15px] font-semibold">{SITES[h]}</h3><span className="break-all font-mono text-[11px] text-dim">{h}</span></div>
                   <div className="mt-2.5 grid grid-cols-3 gap-x-3 gap-y-2.5">
                     {cell("People", ga && hasGA(ga) ? n(people[h] ?? 0) : "–")}
                     {cell("Google clicks", g?.ok && g.total ? n(g.total[0]) : "–")}

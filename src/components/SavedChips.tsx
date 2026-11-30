@@ -14,7 +14,7 @@ const age = (ms: number) => {
   return m < 1 ? "just now" : m < 90 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
 };
 /** Green when fresh, amber when old, red when nothing is saved. Live visitors go stale in minutes, reports in hours. */
-const dotOf = (saved: number | null, fastMs: number) => (!saved ? "bg-bad" : Date.now() - saved < fastMs ? "bg-good" : "bg-yellow-400");
+const dotOf = (saved: number | null, fastMs: number) => (!saved ? "bg-bad" : Date.now() - saved < fastMs ? "bg-good" : "bg-warn");
 
 /**
  * The one place to refresh data. One row per source this screen uses, each with its own Refresh button, so there is exactly

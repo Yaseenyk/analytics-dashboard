@@ -36,7 +36,7 @@ function useRead(): Set<string> {
   );
 }
 const isUnread = (a: AlertItem, read: Set<string>) => a.level !== "good" && !read.has(a.id);
-const DOT = { bad: "bg-bad", warn: "bg-yellow-400", good: "bg-good" } as const;
+const DOT = { bad: "bg-bad", warn: "bg-warn", good: "bg-good" } as const;
 const ago = (iso: string) => {
   const mins = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
   return mins < 90 ? `${mins} min ago` : mins < 2880 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} days ago`;

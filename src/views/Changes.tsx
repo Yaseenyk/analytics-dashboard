@@ -18,9 +18,9 @@ const hostNames = (h: string[]) => (h.length > 3 ? `${h.length} sites` : h.map((
 
 const tile = (label: string, value: number, sub: string, tone = "") => (
   <div key={label} className="card flex flex-col !p-3.5">
-    <div className="truncate text-[12.5px] text-mute">{label}</div>
+    <div className="[overflow-wrap:anywhere] text-[12.5px] text-mute">{label}</div>
     <div className={`mt-2 text-[28px] font-semibold leading-none tracking-tight ${tone}`}>{value}</div>
-    <div className="mt-2 truncate text-[12px] leading-4 text-dim">{sub}</div>
+    <div className="mt-2 [overflow-wrap:anywhere] text-[12px] leading-4 text-dim">{sub}</div>
   </div>
 );
 
@@ -89,7 +89,7 @@ export default function Changes() {
                   <p className="m-0 mt-2 text-[13px] leading-relaxed text-mute">{r.change.detail}</p>
                   <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-mute"><b className="font-medium text-ink">Hoped for: </b>{r.change.expect}</p>
                   <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-mute"><b className="font-medium text-ink">Numbers: </b>{r.why}</p>
-                  {r.overlaps.length > 0 && <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-yellow-300/90">Other changes landed within a week on the same sites ({r.overlaps.join("; ")}), so the effect cannot be separated.</p>}
+                  {r.overlaps.length > 0 && <p className="m-0 mt-1.5 text-[12.5px] leading-relaxed text-warn/90">Other changes landed within a week on the same sites ({r.overlaps.join("; ")}), so the effect cannot be separated.</p>}
                 </li>
               ))}
             </ul>

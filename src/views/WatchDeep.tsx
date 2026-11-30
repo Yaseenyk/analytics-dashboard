@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { SITE_HOSTS, gscProperty } from "@/lib/config";
 import { gscMerge } from "@/lib/derive";
 import { useGSC } from "@/lib/data";
@@ -11,7 +11,7 @@ import { Card } from "@/components/ui";
 import { DataTable } from "@/components/DataTable";
 import { KIND_LABEL, Rows, ago, pct, site } from "./watchkit";
 
-const DOT = { good: "bg-good", warn: "bg-yellow-400", bad: "bg-bad" } as const;
+const DOT = { good: "bg-brand", warn: "bg-warn", bad: "bg-bad" } as const;
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const label = (kind: string, host: string) => (host ? `${host} (${KIND_LABEL[kind] ?? kind})` : KIND_LABEL[kind] ?? kind);
 /** Under this many visits a percentage can be one person, so the row is marked FEW. */
@@ -19,25 +19,33 @@ export const FEW = 10;
 const FEW_NOTE = ` Rows marked FEW have under ${FEW} visits: one person can swing the numbers, so do not read much into them.`;
 const hourName = (h: number) => `${h % 12 === 0 ? 12 : h % 12}${h < 12 ? "am" : "pm"}`;
 
-/** What happened lately that you would want to know about: wins, new sources, broken pages, bot spikes. */
+/** What happened lately that you would want to know about: wins, new sources, broken pages, bot spikes. The newest 5 show; the
+    rest are one tap away. */
 export function AlertsCard({ ins }: { ins: Insights | null }) {
-  const list = ins?.alerts ?? [];
+  const [all, setAll] = useState(false);
+  const list = [...(ins?.alerts ?? [])].sort((x, y) => y.ts - x.ts);
+  const shown = all ? list : list.slice(0, 5);
   return (
     <Card title="What is new" note="The last 2 days: a download or contact, a new source, a broken page, a script error.">
       {!ins ? null : list.length === 0 ? (
         <p className="sub mt-3">Nothing new in the last 2 days.</p>
       ) : (
-        <ul className="m-0 mt-3 list-none space-y-2 p-0">
-          {list.map((a) => (
-            <li key={a.id} className="flex gap-2.5 rounded-xl bg-white/[.03] px-3 py-2.5">
-              <i aria-hidden="true" className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${DOT[a.level]}`} />
-              <div className="min-w-0 text-[13.5px]">
-                <div className="break-words">{a.title}</div>
-                <div className="mt-0.5 break-all text-[12px] text-dim">{a.site ? `${site(a.site)} · ` : ""}{a.detail ? `${a.detail} · ` : ""}{ago(a.ts)}</div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="m-0 mt-2 list-none divide-y divide-line p-0">
+            {shown.map((a) => (
+              <li key={a.id} className="flex gap-2.5 py-2.5">
+                <i aria-hidden="true" className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${DOT[a.level]}`} />
+                <div className="min-w-0 text-[13.5px]">
+                  <div className="break-words text-ink">{a.title}</div>
+                  <div className="mt-0.5 break-all text-[12px] text-dim">{a.site ? `${site(a.site)} · ` : ""}{a.detail ? `${a.detail} · ` : ""}{ago(a.ts)}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {list.length > 5 && (
+            <button type="button" onClick={() => setAll(!all)} className="mt-1 min-h-10 text-[13px] font-semibold text-brand">{all ? "Show the newest 5" : `Show all ${list.length}`}</button>
+          )}
+        </>
       )}
     </Card>
   );

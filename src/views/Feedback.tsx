@@ -36,7 +36,7 @@ export default function Feedback() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-white/[.07] px-2 py-0.5 text-[11.5px] font-semibold capitalize text-mute">{r.status}</span>
                   <b className="text-[14px]">{site(r.site)}</b>
-                  <span className="min-w-0 truncate font-mono text-[12px] text-dim">{r.path}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-[12px] text-dim">{r.path}</span>
                   <span className="ml-auto flex-none text-[12px] text-dim">{when(r.ts)}</span>
                 </div>
                 <p className="m-0 mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-ink">{r.message || "(no message)"}</p>

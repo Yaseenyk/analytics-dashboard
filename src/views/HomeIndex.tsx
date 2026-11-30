@@ -5,69 +5,92 @@ import { useMemo, useState } from "react";
 import { SITES, SITE_HOSTS } from "@/lib/config";
 import { useHealth } from "@/lib/data";
 import { useFilters } from "@/lib/filters";
-import { splitAll, splitIndex } from "@/lib/indexing";
+import { splitIndex } from "@/lib/indexing";
+import { indexBreakdown, notCounted, reconciles } from "@/lib/numbers";
+import { Section, Why } from "./homekit";
 import { plainState } from "@/lib/issues";
-import { ACCENT, REASON_HELP, REASON_LABEL, reasonOf, tint, type Accent, type Reason } from "@/lib/home";
+import { REASON_HELP, REASON_LABEL, type Reason } from "@/lib/home";
 import { PopBox } from "@/components/Pop";
 import { Icon, Sk } from "@/components/ui";
 import { NotIndexedSheet, useRows, type Focus } from "./NotIndexed";
 
 const fmt = (x: number) => x.toLocaleString("en-US");
 const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
-const rowCls = "flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-white/[.04]";
 
-function Row({ accent, icon, title, sub, value }: { accent: Accent; icon: string; title: string; sub: string; value: string }) {
+/** One line of the breakdown: a label that wraps, a short plain sub-line, the count. Tappable lines open the page list. */
+function Line({ label, sub, value, tone, indent, chevron }: { label: string; sub?: string; value: string; tone?: "warn" | "brand"; indent?: boolean; chevron?: boolean }) {
   return (
-    <>
-      <span style={tint(accent)} className="tint-chip grid h-9 w-9 flex-none place-items-center rounded-xl"><Icon name={icon} className="h-[18px] w-[18px]" /></span>
+    <span className={`flex w-full items-center gap-3 py-2.5 ${indent ? "pl-4" : ""}`}>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14.5px] font-semibold leading-tight">{title}</span>
-        <span className="mt-0.5 block truncate text-[12.5px] leading-tight text-dim">{sub}</span>
+        <span className={`block break-words leading-snug ${indent ? "text-[13.5px] text-ink" : "text-[14.5px] font-semibold text-ink"}`}>{label}</span>
+        {sub && <span className="mt-0.5 block text-[12px] leading-snug text-dim">{sub}</span>}
       </span>
-      <span className="w-14 flex-none text-right font-mono text-[16px] font-semibold tabular-nums">{value}</span>
-      <Icon name="chevron" className="h-4 w-4 flex-none -rotate-90 text-dim" />
-    </>
+      <span className={`flex-none text-right font-mono tabular-nums ${indent ? "text-[14px]" : "text-[16px] font-semibold"} ${tone === "warn" ? "text-warn" : tone === "brand" ? "text-brand" : "text-ink"}`}>{value}</span>
+      <span className="w-4 flex-none">{chevron && <Icon name="chevron" className="h-4 w-4 -rotate-90 text-dim" />}</span>
+    </span>
   );
 }
 
-const H2 = ({ children, extra }: { children: React.ReactNode; extra?: React.ReactNode }) => (
-  <div className="flex items-baseline justify-between gap-3 px-1"><h2 className="m-0 text-[15px] font-semibold tracking-tight">{children}</h2>{extra}</div>
-);
-
-/** Only Google-index numbers: how many sitemap pages are not in Google, which dropped out, and why. Each row opens the Not indexed
-    list already narrowed to that group. Read from the saved nightly index check (health.json), never from Google on page open. */
+/**
+ * Google indexing in one card, and it adds up: in Google + not in Google + left out on purpose = pages in your sitemaps.
+ * Not in Google is split into Google's three reasons; "dropped out" is a part of it (pages that were in Google before), not an
+ * extra bucket. Read from the saved nightly index check (health.json), never from Google on page open.
+ */
 export function IndexingSection() {
   const f = useFilters();
   const h = useHealth().data;
   const rows = useRows(f.site);
   const hosts = f.site === "all" ? SITE_HOSTS : [f.site];
-  const sp = h ? splitAll(hosts.map((x) => h.index?.[x])) : null;
-  const counts = useMemo(() => {
-    const c: Record<Focus, number> = { dropped: 0, crawled: 0, discovered: 0, unknown: 0 };
-    (rows ?? []).forEach((r) => { if (r.flags.dropped) c.dropped++; const k = reasonOf(r.state); if (k) c[k]++; });
-    return c;
-  }, [rows]);
+  const b = h ? indexBreakdown(hosts.map((x) => h.index?.[x])) : null;
+  const dropped = rows ? rows.filter((r) => r.flags.dropped).length : null;
   const at = h?.indexAt ? new Date(h.indexAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-  const v = (x: number) => (rows ? fmt(x) : "–");
   const open = (focus?: Focus) => () => <NotIndexedSheet site={f.site} focus={focus} />;
-  const REASONS: [Reason, Accent, string][] = [["crawled", ACCENT.rose, "search"], ["discovered", ACCENT.amber, "sources"], ["unknown", ACCENT.amber, "help"]];
+  const tap = "block w-full text-left active:bg-white/[.04]";
+  const left = b ? notCounted(b) : 0;
+  const pct = (x: number) => (b && b.sitemap ? `${(100 * x) / b.sitemap}%` : "0%");
   return (
-    <section className="space-y-2.5" aria-label="Google indexing">
-      <H2 extra={<span className="font-mono text-[11px] text-dim">{at ? `Checked ${at}` : ""}</span>}>Google indexing</H2>
-      <div className="card !p-0 divide-y divide-white/[.06] overflow-hidden">
-        <PopBox id="ix-all" title="Not indexed" radius={20} className={rowCls} label={`Not indexed: ${rows?.length ?? 0} pages`} render={open()}>
-          <Row accent={ACCENT.amber} icon="health" title="Not indexed" sub={sp ? `of ${fmt(sp.checked)} sitemap pages${sp.waiting ? ` · ${fmt(sp.waiting)} new, not checked yet` : ""}` : "Loading…"} value={v(rows?.length ?? 0)} />
-        </PopBox>
-        <PopBox id="ix-dropped" title="Dropped out of Google" radius={20} className={rowCls} label={`Dropped out of Google: ${counts.dropped} pages`} render={open("dropped")}>
-          <Row accent={ACCENT.rose} icon="rankings" title="Dropped out of Google" sub="Were in Google, now are not" value={v(counts.dropped)} />
-        </PopBox>
-        {REASONS.map(([k, accent, icon]) => (
-          <PopBox key={k} id={`ix-${k}`} title={REASON_LABEL[k]} radius={20} className={rowCls} label={`${REASON_LABEL[k]}: ${counts[k]} pages`} render={open(k)}>
-            <Row accent={accent} icon={icon} title={REASON_LABEL[k]} sub={REASON_HELP[k]} value={v(counts[k])} />
-          </PopBox>
-        ))}
+    <Section title="Google indexing" note={at ? `Google index check · ${at}` : "Google index check"} id="h-index">
+      <div className="card !py-3">
+        {!b ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : (
+          <>
+            <p className="m-0 text-[14px] leading-snug text-mute"><b className="text-[26px] font-semibold text-ink">{fmt(b.sitemap)}</b> pages in your sitemaps</p>
+            <div className="mt-3 flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`${b.indexed} in Google, ${b.notIndexed} not in Google, ${left} left out on purpose`}>
+              <i className="block h-full bg-brand" style={{ width: pct(b.indexed) }} />
+              <i className="block h-full bg-warn" style={{ width: pct(b.notIndexed) }} />
+              <i className="block h-full bg-white/25" style={{ width: pct(left) }} />
+            </div>
+            <div className="mt-1 divide-y divide-line">
+              <Line label="In Google" sub="Pages Google has in its index" value={fmt(b.indexed)} tone="brand" />
+              <div>
+                <PopBox id="ix-all" title="Not in Google" radius={10} className={tap} label={`Not in Google: ${b.notIndexed} pages`} render={open()}>
+                  <Line label="Not in Google" sub="Google knows or found the page and has not added it" value={fmt(b.notIndexed)} tone="warn" chevron />
+                </PopBox>
+                {(["crawled", "discovered", "unknown"] as Reason[]).map((k) => (
+                  <PopBox key={k} id={`ix-${k}`} title={REASON_LABEL[k]} radius={10} className={tap} label={`${REASON_LABEL[k]}: ${b[k]} pages`} render={open(k)}>
+                    <Line indent label={REASON_LABEL[k]} sub={REASON_HELP[k]} value={fmt(b[k])} chevron />
+                  </PopBox>
+                ))}
+                {b.otherNot > 0 && <Line indent label="Another reason" sub="A missing page, a redirect or a block" value={fmt(b.otherNot)} />}
+                {dropped !== null && dropped > 0 && (
+                  <PopBox id="ix-dropped" title="Dropped out of Google" radius={10} className={tap} label={`Dropped out of Google: ${dropped} pages`} render={open("dropped")}>
+                    <Line indent label="Of these, dropped out" sub="Were in Google before; already counted above" value={fmt(dropped)} chevron />
+                  </PopBox>
+                )}
+              </div>
+              <div>
+                <Line label="Left out, not a problem" sub="Not counted as not in Google" value={fmt(left)} />
+                {b.onPurpose > 0 && <Line indent label="Say noindex on purpose" sub="For example translated copies" value={fmt(b.onPurpose)} />}
+                {b.waiting > 0 && <Line indent label="New, not checked yet" sub="Google has not looked at them yet" value={fmt(b.waiting)} />}
+                {b.failed > 0 && <Line indent label="Check failed" sub="Google did not answer for these pages" value={fmt(b.failed)} />}
+              </div>
+            </div>
+            <p className={`m-0 border-t border-line pt-2.5 font-mono text-[12px] ${reconciles(b) ? "text-dim" : "text-warn"}`}>
+              {fmt(b.indexed)} + {fmt(b.notIndexed)} + {fmt(left)} = {fmt(b.indexed + b.notIndexed + left)}{reconciles(b) ? " pages in sitemaps" : ` (sitemaps list ${fmt(b.sitemap)})`}
+            </p>
+          </>
+        )}
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -116,56 +139,58 @@ function SitePages({ host }: { host: string }) {
   );
 }
 
-/** Every site in one table: pages in Google, pages in the sitemap, and pages not indexed. Tap a site to see which pages are in. */
+/** Every site in one table. Each row adds up: in Google + not in Google + left out = in sitemap. Tap a site to see its pages. */
 export function SiteIndexTable() {
   const f = useFilters();
   const h = useHealth().data;
   const hosts = f.site === "all" ? SITE_HOSTS : [f.site];
   const rows = useMemo(() => hosts.map((host) => {
     const s = h?.index?.[host];
-    return { host, s, sp: s ? splitIndex(s) : null };
+    return { host, s, b: s ? indexBreakdown([s]) : null };
   }).sort((a, b) => (b.s?.inspected ?? -1) - (a.s?.inspected ?? -1)), [h, hosts]);
-  const tot = h ? splitAll(hosts.map((x) => h.index?.[x])) : null;
-  const grid = "grid grid-cols-[minmax(0,1fr)_58px_58px_52px] items-center gap-x-2";
+  const tot = h ? indexBreakdown(hosts.map((x) => h.index?.[x])) : null;
+  const grid = "grid grid-cols-[minmax(0,1fr)_44px_44px_44px_50px] items-center gap-x-1.5";
+  const num = "text-right font-mono text-[13px] tabular-nums";
   return (
-    <section className="space-y-2.5" aria-label="Pages in Google, site by site">
-      <H2 extra={<span className="text-[12px] text-dim">Tap a site to see its pages</span>}>Pages in Google, by site</H2>
+    <Section title="Pages in Google, by site" note="Tap a site to see its pages" id="h-index-sites">
       <div className="card !p-0 overflow-hidden">
-        <div className={`${grid} border-b border-white/[.08] px-4 py-2 text-[11.5px] text-dim`}>
-          <span>Site</span><span className="text-right leading-tight">Indexed</span><span className="text-right leading-tight">In sitemap</span><span className="text-right leading-tight">Not indexed</span>
+        <div className={`${grid} border-b border-line px-3.5 py-2 text-[11.5px] leading-tight text-dim`}>
+          <span>Site</span><span className="text-right">In Google</span><span className="text-right">Not in</span><span className="text-right">Left out</span><span className="text-right">In sitemap</span>
         </div>
         {!h ? (
           <div className="space-y-3 p-4"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div>
         ) : (
           <ul className="m-0 list-none p-0">
-            {rows.map(({ host, s, sp }) => {
+            {rows.map(({ host, s, b }) => {
               const pct = s && s.inspected ? (100 * s.indexed) / s.inspected : 0;
               return (
-                <li key={host} className="border-b border-white/[.04] last:border-0">
-                  <PopBox id={`site-ix-${host}`} title={SITES[host] ?? host} radius={12} className={`${grid} w-full px-4 py-2.5 text-left active:bg-white/[.04]`} label={s ? `${SITES[host]}: ${s.indexed} of ${s.inspected} sitemap pages in Google` : `${SITES[host]}: not checked yet`} render={() => <SitePages host={host} />}>
+                <li key={host} className="border-b border-line last:border-0">
+                  <PopBox id={`site-ix-${host}`} title={SITES[host] ?? host} radius={0} className={`${grid} w-full px-3.5 py-2.5 text-left active:bg-white/[.04]`} label={s ? `${SITES[host]}: ${s.indexed} of ${s.inspected} sitemap pages in Google` : `${SITES[host]}: not checked yet`} render={() => <SitePages host={host} />}>
                     <span className="min-w-0">
-                      <span className="block truncate text-[13.5px] font-medium">{SITES[host] ?? host}</span>
-                      <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/[.06]" aria-hidden="true"><i className="block h-full rounded-full" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%`, background: "#2dd4bf" }} /></span>
+                      <span className="block break-words text-[13.5px] font-medium leading-tight text-ink">{SITES[host] ?? host}</span>
+                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/[.07]" aria-hidden="true"><i className="block h-full rounded-full bg-brand" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%` }} /></span>
                     </span>
-                    <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#5eead4]">{s ? fmt(s.indexed) : "–"}</span>
-                    <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s ? fmt(s.inspected) : "–"}</span>
-                    <span className={`text-right font-mono text-[13px] tabular-nums ${sp?.real ? "text-[#fcd34d]" : "text-mute"}`}>{sp ? fmt(sp.real) : "–"}</span>
+                    <span className={`${num} font-semibold text-brand`}>{b ? fmt(b.indexed) : "–"}</span>
+                    <span className={`${num} ${b?.notIndexed ? "text-warn" : "text-mute"}`}>{b ? fmt(b.notIndexed) : "–"}</span>
+                    <span className={`${num} text-mute`}>{b ? fmt(notCounted(b)) : "–"}</span>
+                    <span className={`${num} text-ink`}>{b ? fmt(b.sitemap) : "–"}</span>
                   </PopBox>
                 </li>
               );
             })}
             {tot && hosts.length > 1 && (
-              <li className={`${grid} border-t border-white/[.08] bg-white/[.02] px-4 py-2.5`}>
-                <span className="text-[13px] font-semibold">All sites</span>
-                <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#5eead4]">{fmt(tot.indexed)}</span>
-                <span className="text-right font-mono text-[13px] tabular-nums text-mute">{fmt(tot.checked)}</span>
-                <span className="text-right font-mono text-[13px] tabular-nums text-[#fcd34d]">{fmt(tot.real)}</span>
+              <li className={`${grid} border-t border-line2 px-3.5 py-2.5`}>
+                <span className="text-[13px] font-semibold text-ink">All sites</span>
+                <span className={`${num} font-semibold text-brand`}>{fmt(tot.indexed)}</span>
+                <span className={`${num} text-warn`}>{fmt(tot.notIndexed)}</span>
+                <span className={`${num} text-mute`}>{fmt(notCounted(tot))}</span>
+                <span className={`${num} font-semibold text-ink`}>{fmt(tot.sitemap)}</span>
               </li>
             )}
           </ul>
         )}
       </div>
-      <p className="m-0 px-1 text-[12px] leading-snug text-dim">In sitemap is every sitemap page the nightly check asked Google about. Not indexed leaves out new pages Google has not checked yet and pages that say noindex on purpose.</p>
-    </section>
+      <Why>Each row adds up: in Google + not in Google + left out = in sitemap. Left out is pages that say noindex on purpose and new pages Google has not checked yet.</Why>
+    </Section>
   );
 }

@@ -73,7 +73,35 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
         </div>
       )}
 
-      {/* one line per row; on a phone the table scrolls sideways and the first column stays in view */}
+      {/* on a phone every row is a small block: the first cell in full (it wraps, never cut off), then each other column as
+          "name value", so no number hides off the right edge */}
+      {small ? (
+        <>
+          {cols.length > 2 && rows.length > 1 && (
+            <label className="mt-2 flex items-center gap-2 text-[12px] text-dim">Sort by
+              <select aria-label={`Sort ${title}`} value={col ?? 0} onChange={(e) => { setCol(+e.target.value); setDir(-1); }}>
+                {cols.map((c, i) => <option key={c + i} value={i}>{c}</option>)}
+              </select>
+            </label>
+          )}
+          <ul className="m-0 mt-2 list-none divide-y divide-line p-0">
+            {vis.map((r, ri) => { const few = !!weak?.(r); return (
+              <li key={ri} className="py-2.5">
+                <div className={`text-[13.5px] leading-snug [overflow-wrap:anywhere] ${few ? "text-dim" : "text-ink"}`}>{few && <span className="mr-1.5 rounded bg-white/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(r[0], fmt[0])}</div>
+                {bar != null && <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-brand/70" style={{ width: `${pctOf(r)}%` }} /></div>}
+                <dl className="m-0 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
+                  {r.slice(1).map((c, k) => (
+                    <div key={k} className="flex min-w-0 items-baseline gap-1.5">
+                      <dt className="text-dim">{cols[k + 1]}</dt>
+                      <dd className={`m-0 [overflow-wrap:anywhere] ${numeric(k + 1) ? "font-mono font-semibold text-ink" : "text-mute"}`}>{fmtCell(c, fmt[k + 1])}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ); })}
+          </ul>
+        </>
+      ) : (
       <div className="mt-3 overflow-x-auto overscroll-x-contain">
         <table className="w-full min-w-max border-collapse text-[13px]">
           <thead>
@@ -112,6 +140,7 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
           </tbody>
         </table>
       </div>
+      )}
       <span id={id} className="sr-only">Click a heading to sort</span>
 
       {(shown.length > vis.length || q) && (

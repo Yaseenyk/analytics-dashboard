@@ -59,7 +59,7 @@ export function EsportsCard({ part = "all" }: { part?: "all" | "signups" | "feed
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[11.5px] font-semibold uppercase tracking-wide text-brand">{x.tag}</span>
                 {x.status && <span className="rounded-full bg-white/[.07] px-2 py-0.5 text-[11.5px] font-semibold text-mute">{x.status}</span>}
-                <span className="min-w-0 truncate text-[12.5px] text-mute">Esports Hub · {x.where}</span>
+                <span className="min-w-0 [overflow-wrap:anywhere] text-[12.5px] text-mute">Esports Hub · {x.where}</span>
                 <span className="ml-auto flex-none text-[12px] text-dim">{when(x.at)}</span>
               </div>
               <p className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-ink">{x.text}</p>

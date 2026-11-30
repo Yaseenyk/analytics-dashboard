@@ -74,8 +74,8 @@ export function GoogleSearchBlock() {
             {v.sites.map((s) => (
               <li key={s.h}>
                 <button type="button" onClick={() => f.setSite(s.h)} className="grid w-full grid-cols-[minmax(0,1fr)_50px_62px_48px_40px] items-center gap-x-2 border-b border-white/[.04] px-4 py-2.5 text-left last:border-0 active:bg-white/[.04]">
-                  <span className="truncate text-[13.5px] font-medium">{SITES[s.h]}</span>
-                  <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-[#93c5fd]">{s.ok ? n(s.clicks) : "–"}</span>
+                  <span className="[overflow-wrap:anywhere] text-[13.5px] font-medium">{SITES[s.h]}</span>
+                  <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-brand">{s.ok ? n(s.clicks) : "–"}</span>
                   <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s.ok ? n(s.impr) : "–"}</span>
                   <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s.ok && s.impr ? `${s.ctr.toFixed(1)}%` : "–"}</span>
                   <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s.ok && s.pos ? s.pos.toFixed(0) : "–"}</span>
