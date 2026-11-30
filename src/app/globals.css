@@ -30,7 +30,7 @@
   --bad-rgb: 251 113 133;
   --warn-rgb: 251 191 36;
   --s1: #0891b2;
-  --s2: #a855f7;
+  --s2: #94a3b8; /* slate, not purple: two-series charts read cyan and grey */
   --s3: #d97706;
   --s4: #db2777;
   --s5: #2563eb;
