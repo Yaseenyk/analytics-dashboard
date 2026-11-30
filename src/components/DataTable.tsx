@@ -87,8 +87,8 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
           <ul className="m-0 mt-2 list-none divide-y divide-line p-0">
             {vis.map((r, ri) => { const few = !!weak?.(r); return (
               <li key={ri} className="py-2.5">
-                <div className={`text-[13.5px] leading-snug [overflow-wrap:anywhere] ${few ? "text-dim" : "text-ink"}`}>{few && <span className="mr-1.5 rounded bg-white/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(r[0], fmt[0])}</div>
-                {bar != null && <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-white/[.06]"><div className="h-full rounded-full bg-brand/70" style={{ width: `${pctOf(r)}%` }} /></div>}
+                <div className={`text-[13.5px] leading-snug [overflow-wrap:anywhere] ${few ? "text-dim" : "text-ink"}`}>{few && <span className="mr-1.5 rounded bg-fg/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(r[0], fmt[0])}</div>
+                {bar != null && <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-fg/[.06]"><div className="h-full rounded-full bg-brand/70" style={{ width: `${pctOf(r)}%` }} /></div>}
                 <dl className="m-0 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
                   {r.slice(1).map((c, k) => (
                     <div key={k} className="flex min-w-0 items-baseline gap-1.5">
@@ -118,13 +118,13 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
           </thead>
           <tbody>
             {vis.map((r, ri) => { const few = !!weak?.(r); return (
-              <tr key={ri} style={{ "--r": ri } as React.CSSProperties} className="row-in border-b border-line transition-colors last:border-0 hover:bg-white/[.04]">
+              <tr key={ri} style={{ "--r": ri } as React.CSSProperties} className="row-in border-b border-line transition-colors last:border-0 hover:bg-fg/[.04]">
                 {r.map((c, j) =>
                   j === 0 ? (
                     <td key={j} className="sticky left-0 z-10 max-w-[170px] bg-card py-2.5 pr-3 md:max-w-0" title={String(c)}>
-                      <div className={`truncate ${few ? "text-dim" : ""}`}>{few && <span className="mr-1.5 rounded bg-white/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(c, fmt[0])}</div>
+                      <div className={`truncate ${few ? "text-dim" : ""}`}>{few && <span className="mr-1.5 rounded bg-fg/[.08] px-1 py-px align-middle text-[9.5px] font-bold uppercase tracking-wide text-dim" title="Too few visits to trust">few</span>}{fmtCell(c, fmt[0])}</div>
                       {bar != null && (
-                        <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-white/[.06]">
+                        <div aria-hidden="true" className="mt-1.5 h-[3px] overflow-hidden rounded-full bg-fg/[.06]">
                           <div className="bar-grow h-full rounded-full bg-brand/70" style={{ width: `${pctOf(r)}%`, animationDelay: `${Math.min(ri, 12) * 28 + 200}ms` }} />
                         </div>
                       )}

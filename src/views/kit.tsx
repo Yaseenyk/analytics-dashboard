@@ -91,7 +91,7 @@ export function WaitingGate({ children }: { children: ReactNode }) {
         <h2 className="h2">Google is still processing your new tags</h2>
         <p className="sub max-w-md">Visitor reports for this page appear about a day after a tag goes live. They fill in on their own, and the page checks Google every time you open it.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <a className="pill on" href="/live/">See who is online now</a>
+          <a className="pill on" href="/watch/#visits">See who is online now</a>
           <a className="pill" href="/search/">Search Console</a>
         </div>
       </div>

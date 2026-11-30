@@ -45,7 +45,7 @@ export function IndexingSection() {
   const dropped = rows ? rows.filter((r) => r.flags.dropped).length : null;
   const at = h?.indexAt ? new Date(h.indexAt).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", hour12: true, minute: "2-digit" }) : "";
   const open = (focus?: Focus) => () => <NotIndexedSheet site={f.site} focus={focus} />;
-  const tap = "block w-full text-left active:bg-white/[.04]";
+  const tap = "block w-full text-left active:bg-fg/[.04]";
   const left = b ? notCounted(b) : 0;
   const pct = (x: number) => (b && b.sitemap ? `${(100 * x) / b.sitemap}%` : "0%");
   return (
@@ -57,7 +57,7 @@ export function IndexingSection() {
             <div className="mt-3 flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`${b.indexed} in Google, ${b.notIndexed} not in Google, ${left} left out on purpose`}>
               <i className="block h-full bg-brand" style={{ width: pct(b.indexed) }} />
               <i className="block h-full bg-warn" style={{ width: pct(b.notIndexed) }} />
-              <i className="block h-full bg-white/25" style={{ width: pct(left) }} />
+              <i className="block h-full bg-fg/25" style={{ width: pct(left) }} />
             </div>
             <div className="mt-1 divide-y divide-line">
               <Line label="In Google" sub="Pages Google has in its index" value={fmt(b.indexed)} tone="brand" />
@@ -95,7 +95,7 @@ export function IndexingSection() {
 }
 
 /** One site's pages: the ones in Google, or the ones that are not, with Google's reason. */
-function SitePages({ host }: { host: string }) {
+export function SitePages({ host }: { host: string }) {
   const h = useHealth().data;
   const s = h?.index?.[host];
   const [tab, setTab] = useState<"in" | "out">("in");
@@ -107,7 +107,7 @@ function SitePages({ host }: { host: string }) {
   const t = q.trim().toLowerCase();
   const shownIn = inList.filter((u) => !t || u.toLowerCase().includes(t));
   const shownOut = outList.filter((u) => !t || u[0].toLowerCase().includes(t) || u[1].toLowerCase().includes(t));
-  const chip = (on: boolean) => `min-h-10 flex-1 rounded-xl px-3 text-[13.5px] font-semibold ${on ? "bg-brand/15 text-brand" : "bg-white/[.06] text-mute"}`;
+  const chip = (on: boolean) => `min-h-10 flex-1 rounded-xl px-3 text-[13.5px] font-semibold ${on ? "bg-brand/15 text-brand" : "bg-fg/[.06] text-mute"}`;
   return (
     <div>
       <p className="m-0 text-[15px] leading-relaxed text-mute"><b className="text-[28px] text-ink">{fmt(s.indexed)}</b> of {fmt(s.inspected)} sitemap pages are in Google. {fmt(sp.real)} are not indexed{sp.waiting ? `, ${fmt(sp.waiting)} are new and not checked yet` : ""}{sp.onPurpose ? `, ${fmt(sp.onPurpose)} say noindex on purpose` : ""}.</p>
@@ -120,14 +120,14 @@ function SitePages({ host }: { host: string }) {
         inList.length ? (
           <ul className="m-0 mt-3 list-none p-0">
             {shownIn.map((u) => (
-              <li key={u} className="border-t border-white/[.06] py-2.5 first:border-t-0"><a href={u} target="_blank" rel="noreferrer" className="block break-all font-mono text-[12.5px] text-ink">{path(u)}</a></li>
+              <li key={u} className="border-t border-fg/[.06] py-2.5 first:border-t-0"><a href={u} target="_blank" rel="noreferrer" className="block break-all font-mono text-[12.5px] text-ink">{path(u)}</a></li>
             ))}
           </ul>
         ) : <p className="m-0 mt-3 text-[13.5px] text-dim">The list of indexed pages was not saved by the last check. The counts above are still exact.</p>
       ) : (
         <ul className="m-0 mt-3 list-none p-0">
           {shownOut.map(([u, state, crawled]) => (
-            <li key={u} className="border-t border-white/[.06] py-2.5 first:border-t-0">
+            <li key={u} className="border-t border-fg/[.06] py-2.5 first:border-t-0">
               <a href={u} target="_blank" rel="noreferrer" className="block break-all font-mono text-[12.5px] text-ink">{path(u)}</a>
               <span className="mt-0.5 block text-[12px] text-dim">{plainState(state)}{crawled ? ` · crawled ${crawled}` : ""}</span>
             </li>
@@ -165,10 +165,10 @@ export function SiteIndexTable() {
               const pct = s && s.inspected ? (100 * s.indexed) / s.inspected : 0;
               return (
                 <li key={host} className="border-b border-line last:border-0">
-                  <PopBox id={`site-ix-${host}`} title={SITES[host] ?? host} radius={0} className={`${grid} w-full px-3.5 py-2.5 text-left active:bg-white/[.04]`} label={s ? `${SITES[host]}: ${s.indexed} of ${s.inspected} sitemap pages in Google` : `${SITES[host]}: not checked yet`} render={() => <SitePages host={host} />}>
+                  <PopBox id={`site-ix-${host}`} title={SITES[host] ?? host} radius={0} className={`${grid} w-full px-3.5 py-2.5 text-left active:bg-fg/[.04]`} label={s ? `${SITES[host]}: ${s.indexed} of ${s.inspected} sitemap pages in Google` : `${SITES[host]}: not checked yet`} render={() => <SitePages host={host} />}>
                     <span className="min-w-0">
                       <span className="block break-words text-[13.5px] font-medium leading-tight text-ink">{SITES[host] ?? host}</span>
-                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-white/[.07]" aria-hidden="true"><i className="block h-full rounded-full bg-brand" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%` }} /></span>
+                      <span className="mt-1 block h-1 overflow-hidden rounded-full bg-fg/[.07]" aria-hidden="true"><i className="block h-full rounded-full bg-brand" style={{ width: `${s?.indexed ? Math.max(3, pct) : 0}%` }} /></span>
                     </span>
                     <span className={`${num} font-semibold text-brand`}>{b ? fmt(b.indexed) : "–"}</span>
                     <span className={`${num} ${b?.notIndexed ? "text-warn" : "text-mute"}`}>{b ? fmt(b.notIndexed) : "–"}</span>

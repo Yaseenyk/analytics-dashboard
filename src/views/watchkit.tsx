@@ -42,7 +42,7 @@ export function say(c: { kind: string; label: string; href: string }): { icon: s
 
 export function Badge({ s }: { s: Status }) {
   return (
-    <span title={STATUS_HELP[s]} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/[.06] px-2 py-0.5 text-[11.5px] font-semibold">
+    <span title={STATUS_HELP[s]} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-fg/[.06] px-2 py-0.5 text-[11.5px] font-semibold">
       <i className="h-2 w-2 rounded-full" style={{ background: COLOR[s] }} />
       {STATUS_ONE[s]}
     </span>
@@ -60,7 +60,7 @@ export function Rows({ rows, empty = "Nothing yet." }: { rows: { name: string; v
             <span className="min-w-0 [overflow-wrap:anywhere]" title={r.name}>{r.name}</span>
             <span className="shrink-0 whitespace-nowrap font-mono text-[13px]"><b>{n(r.v)}</b>{r.note && <span className="ml-2 inline-block min-w-[2.5rem] text-right text-dim">{r.note}</span>}</span>
           </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/5"><i className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(4, (100 * r.v) / max)}%` }} /></div>
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-fg/5"><i className="block h-full rounded-full bg-brand" style={{ width: `${Math.max(4, (100 * r.v) / max)}%` }} /></div>
         </li>
       ))}
     </ul>

@@ -51,7 +51,7 @@ export default function Help() {
         <ul className="mt-2 space-y-2">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} target="_blank" rel="noreferrer" className="block rounded-xl border border-line bg-white/[.02] p-3.5 active:bg-card2">
+              <a href={l.href} target="_blank" rel="noreferrer" className="block rounded-xl border border-line bg-fg/[.02] p-3.5 active:bg-card2">
                 <span className="font-semibold text-brand">{l.label} ↗</span>
                 <span className="block text-[13px] text-mute">{l.note}</span>
               </a>

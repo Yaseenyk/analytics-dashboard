@@ -168,11 +168,12 @@ describe("words and navigation", () => {
     for (const [k, t] of Object.entries(GLOSSARY)) { expect(t.name.length, k).toBeGreaterThan(1); expect(t.plain.length, k).toBeGreaterThan(30); }
     expect(termOf("nope")).toBeNull();
   });
-  it("every page belongs to a group, the bar has four places, and nothing is lost", () => {
-    expect(GROUPS.map((g) => g.id)).toEqual(["home", "watch", "search", "more"]);
-    TABS.forEach((t) => expect(GROUPS.map((g) => g.id), t.id).toContain(t.group));
+  it("every page belongs to a place, the bar has four places, and nothing is lost", () => {
+    // 30 Nov 2026: the bar is Home, Visitors, Google, Inbox; the rest sit in the All pages sheet (group "more")
+    expect(GROUPS.map((g) => g.id)).toEqual(["home", "watch", "search", "inbox"]);
+    TABS.forEach((t) => expect([...GROUPS.map((g) => g.id), "more"], t.id).toContain(t.group));
     GROUPS.forEach((g) => expect(tabsOf(g.id).length, g.id).toBeGreaterThan(0));
-    expect(TABS.map((t) => t.href)).toEqual(expect.arrayContaining(["/", "/watch/", "/pages/", "/audience/", "/leads/", "/live/", "/search/", "/clarity/", "/rankings/", "/ads/", "/fix/", "/jobs/", "/tools/", "/help/"]));
+    expect(TABS.map((t) => t.href)).toEqual(expect.arrayContaining(["/", "/watch/", "/pages/", "/leads/", "/forms/", "/feedback/", "/search/", "/fix/", "/changes/", "/jobs/", "/tools/", "/help/"]));
     TABS.forEach((t) => expect(t.what.length, t.id).toBeGreaterThan(20));
   });
 });

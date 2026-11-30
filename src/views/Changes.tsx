@@ -80,7 +80,7 @@ export default function Changes() {
           <Card title="The story behind each one" note="What we did, what we hoped for, and what the numbers say.">
             <ul className="m-0 mt-3 list-none space-y-3 p-0">
               {readings.slice().reverse().map((r) => (
-                <li key={r.change.id} className="rounded-xl bg-white/[.03] px-3 py-3">
+                <li key={r.change.id} className="rounded-xl bg-fg/[.03] px-3 py-3">
                   <div className="flex items-baseline justify-between gap-3">
                     <b className="min-w-0 text-[14px]">{r.change.title}</b>
                     <span className={`shrink-0 text-[12.5px] font-semibold ${TONE[r.verdict]}`}>{VERDICT[r.verdict]}</span>

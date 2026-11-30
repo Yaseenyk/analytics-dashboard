@@ -13,10 +13,10 @@ const TONE: Record<string, string> = {
   pending: "border-warn/40 bg-warn/10 text-warn",
   open: "border-warn/40 bg-warn/10 text-warn",
   won: "border-brand/40 bg-brand/20 text-ink",
-  lost: "border-line2 bg-white/[.04] text-mute",
+  lost: "border-line2 bg-fg/[.04] text-mute",
   spam: "border-bad/40 bg-bad/10 text-bad",
 };
-export const toneOf = (status: string) => TONE[status.toLowerCase()] ?? "border-line2 bg-white/[.04] text-mute";
+export const toneOf = (status: string) => TONE[status.toLowerCase()] ?? "border-line2 bg-fg/[.04] text-mute";
 
 export function StatusChip({ status }: { status: string }) {
   if (!status) return null;

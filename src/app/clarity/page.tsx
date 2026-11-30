@@ -1,5 +1,6 @@
-import View from "@/views/ClarityPage";
+import Moved from "@/views/Moved";
 
+// Folded into the main pages on 30 Nov 2026 (owner: keep only what I need to see); old bookmarks forward.
 export default function Page() {
-  return <View />;
+  return <Moved to="/watch/#detail" what="Visitors" />;
 }

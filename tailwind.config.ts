@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Flat navy, one cyan accent, amber for warnings, rose for problems (see globals.css).
+// Colours are CSS variables (globals.css): dark on :root, light under html.light.
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
@@ -9,6 +9,7 @@ const config: Config = {
         bg: "rgb(var(--bg-rgb) / <alpha-value>)",
         card: "rgb(var(--card-rgb) / <alpha-value>)",
         card2: "rgb(var(--card2-rgb) / <alpha-value>)",
+        fg: "rgb(var(--fg-rgb) / <alpha-value>)",
         line: "var(--line)",
         line2: "var(--line2)",
         ink: "var(--text)",

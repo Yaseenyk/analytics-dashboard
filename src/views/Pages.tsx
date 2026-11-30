@@ -69,7 +69,7 @@ function Story({ titles }: { titles: Map<string, string> }) {
         <Card title="The top page on each site" note="Most viewed page per site in this range, most visited site first.">
           <ul className="m-0 mt-2 list-none p-0">
             {v.perSite.map((r) => (
-              <li key={r.k[0]} className="border-t border-white/[.06] py-2.5 first:border-t-0">
+              <li key={r.k[0]} className="border-t border-fg/[.06] py-2.5 first:border-t-0">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="min-w-0"><span className="block text-[12px] font-semibold text-brand">{site(r.k[0])}</span><span className="block [overflow-wrap:anywhere] text-[14px] text-ink">{nameOf(titles, r.k[0], r.k[1])}</span></span>
                   <span className="flex-none text-right font-mono text-[13px] text-mute">{n(r.m[0])} views<span className="block text-[11.5px] text-dim">{n(r.m[1])} people</span></span>

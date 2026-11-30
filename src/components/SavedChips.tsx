@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { ensure, useGA, useGSC, useLive } from "@/lib/data";
 import { useFilters } from "@/lib/filters";
 import { GA_NEEDS, GSC_TABS } from "@/lib/sections";
-import { Icon } from "@/components/ui";
 
 /** Screens that show the live visitor count (it comes from Google Analytics' realtime report). */
 const LIVE_TABS = new Set(["live"]); // Home reads online now from our tracker, not this Google report
@@ -21,7 +20,7 @@ const dotOf = (saved: number | null, fastMs: number) => (!saved ? "bg-bad" : Dat
  * one button for each thing and nothing else on the screen refreshes. A refresh asks Google only for what this screen shows,
  * for the site you picked, and the answer is saved so it is still there next time.
  */
-export default function SavedChips({ tab }: { tab: string }) {
+export function useRefresh(tab: string) {
   const f = useFilters();
   const needs = GA_NEEDS[tab];
   const wantsGsc = GSC_TABS.has(tab);
@@ -69,10 +68,16 @@ export default function SavedChips({ tab }: { tab: string }) {
     setBusy("");
   };
 
+  const oldest = sources.length && sources.every((x) => x.at) ? Math.min(...sources.map((x) => x.at as number)) : null;
+  return { sources, busy, refreshAll, oldest, site: f.site };
+}
+
+/** Where this screen's Google numbers come from and how old the saved copy is. The Refresh button lives in the header now. */
+export default function SavedChips({ tab }: { tab: string }) {
+  const { sources, busy, oldest } = useRefresh(tab);
   if (!sources.length) {
     return null;
   }
-  const oldest = sources.every((x) => x.at) ? Math.min(...sources.map((x) => x.at as number)) : null;
   return (
     <section aria-label="Data" className="mt-2 flex min-h-[36px] items-center gap-3">
       <ul className="m-0 flex min-w-0 flex-1 list-none flex-wrap items-center gap-x-3 gap-y-1 p-0">
@@ -83,16 +88,6 @@ export default function SavedChips({ tab }: { tab: string }) {
         ))}
         <li className="text-[12px] text-dim">{busy ? "Asking Google…" : oldest ? `· ${age(oldest)}` : "· not saved yet"}</li>
       </ul>
-      <button
-        type="button"
-        onClick={refreshAll}
-        disabled={!!busy}
-        aria-label={`Refresh ${sources.map((x) => x.name).join(", ")}${f.site === "all" ? "" : ` for ${f.site}`}`}
-        className="inline-flex h-9 flex-none items-center gap-1.5 rounded-lg border border-line bg-card px-3 text-[13px] font-medium text-ink hover:border-line2 hover:text-ink disabled:opacity-60"
-      >
-        <Icon name="refresh" className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />
-        {busy ? "Wait" : "Refresh"}
-      </button>
     </section>
   );
 }

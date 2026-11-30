@@ -259,7 +259,7 @@ export function ShareKit() {
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="rounded-[10px] bg-brand px-4 py-2 font-semibold text-black hover:opacity-90" onClick={() => copy("msg", message)}>{copied === "msg" ? "Copied" : "Copy message"}</button>
-          <button type="button" className="rounded-[10px] bg-card2 px-4 py-2 text-ink hover:bg-white/[.08]" onClick={() => copy("link", link)}>{copied === "link" ? "Copied" : "Copy link only"}</button>
+          <button type="button" className="rounded-[10px] bg-card2 px-4 py-2 text-ink hover:bg-fg/[.08]" onClick={() => copy("link", link)}>{copied === "link" ? "Copied" : "Copy link only"}</button>
         </div>
         {chan === "x" && <p className="sub">Posts on X are cut to 280 characters, so the message is trimmed to fit.</p>}
         {chan === "discord-nolink" && <p className="sub">This one is written as a personal note from you, so it uses the page title and description but not the Headline and Message boxes above. Edit it after pasting if you want to change the wording.</p>}

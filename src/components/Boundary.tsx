@@ -20,7 +20,7 @@ export default class Boundary extends Component<{ label: string; children: React
       <section role="alert" className="card !p-4">
         <h2 className="m-0 text-[15px] font-semibold text-ink">{this.props.label} hit a problem</h2>
         <p className="sub !mt-2 break-words">{describeError(this.state.error)}</p>
-        <button type="button" onClick={() => this.setState({ error: null })} className="mt-2 min-h-9 rounded-full bg-white/[.05] px-3 text-[13px] font-semibold text-mute">Try again</button>
+        <button type="button" onClick={() => this.setState({ error: null })} className="mt-2 min-h-9 rounded-full bg-fg/[.05] px-3 text-[13px] font-semibold text-mute">Try again</button>
       </section>
     );
   }

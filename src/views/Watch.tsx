@@ -62,7 +62,7 @@ export function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: stri
   return (
     <div className="border-t border-line px-3 py-3">
       <p className="m-0 mb-3 text-[12.5px] text-dim">This visitor’s steps in this browser tab, in order. {data.hits.length} page{data.hits.length === 1 ? "" : "s"}.</p>
-      <button type="button" disabled={busy} onClick={mark} className="mb-3 min-h-9 rounded-lg bg-white/[.07] px-3 text-[12.5px] font-semibold text-ink disabled:opacity-50">
+      <button type="button" disabled={busy} onClick={mark} className="mb-3 min-h-9 rounded-lg bg-fg/[.07] px-3 text-[12.5px] font-semibold text-ink disabled:opacity-50">
         {row.me ? "Not me: count this visit again" : "This was me: leave it out of the numbers"}
       </button>
       <ol className="m-0 list-none p-0">
@@ -82,7 +82,7 @@ export function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: stri
                   {cl.map((c) => {
                     const t = say(c);
                     return (
-                      <li key={c.n} className={`rounded-lg px-2.5 py-1.5 text-[13px] ${t.tone === "strong" ? "bg-brand/10 text-ink" : "bg-white/[.03] text-mute"}`}>
+                      <li key={c.n} className={`rounded-lg px-2.5 py-1.5 text-[13px] ${t.tone === "strong" ? "bg-brand/10 text-ink" : "bg-fg/[.03] text-mute"}`}>
                         <span aria-hidden="true" className="mr-1.5">{t.icon}</span>{t.text}
                         <span className="ml-1.5 whitespace-nowrap text-[11.5px] text-dim">{offset(c.ts, h.ts)}{c.sec ? ` · ${c.sec}` : ""}</span>
                         {c.z ? <span className="ml-1.5 text-[11.5px] font-semibold text-bad">clicked many times quickly</span> : null}
@@ -120,7 +120,7 @@ function ClickMapCard({ keyStr, pages, days }: { keyStr: string; pages: Summary[
   const guides = [0, 25, 50, 75].map((g) => ({ g, px: Math.round((maxY * g) / 100 / 100) * 100 }));
   return (
     <Card title="Where people tap on a page" note="Pick a page. The list shows what was tapped most. The strip shows where on the page, top to bottom.">
-      <select aria-label="Choose a page" value={pick} onChange={(e) => setPick(e.target.value)} className="mt-3 min-h-11 w-full rounded-xl bg-white/[.05] px-3 text-[14px]">
+      <select aria-label="Choose a page" value={pick} onChange={(e) => setPick(e.target.value)} className="mt-3 min-h-11 w-full rounded-xl bg-fg/[.05] px-3 text-[14px]">
         <option value="">Choose a page</option>
         {pages.map((x) => <option key={`${x.site}|${x.path}`} value={`${x.site}|${x.path}`}>{site(x.site)} {x.path} ({x.n} visits)</option>)}
       </select>
@@ -132,7 +132,7 @@ function ClickMapCard({ keyStr, pages, days }: { keyStr: string; pages: Summary[
           {data.clicks.length > 0 && (
             <>
               <h3 className="m-0 mb-2 mt-5 text-[12.5px] font-semibold uppercase tracking-wider text-dim">Position on the page</h3>
-              <div className="relative h-56 overflow-hidden rounded-lg bg-white/[.03]" role="img" aria-label="Tap positions from the top of the page to the bottom">
+              <div className="relative h-56 overflow-hidden rounded-lg bg-fg/[.03]" role="img" aria-label="Tap positions from the top of the page to the bottom">
                 {guides.map(({ g, px }) => (
                   <div key={g} aria-hidden="true" className="absolute inset-x-0 border-t border-dashed border-line" style={{ top: `${g}%` }}>
                     <span className="absolute left-1.5 top-0.5 font-mono text-[10px] text-dim">{g === 0 ? "top of page" : `${px} px down`}</span>
@@ -158,15 +158,15 @@ export function Unlock({ keyStr, setKey, onDevices }: { keyStr: string; setKey: 
     return (
       <p className="sub flex flex-wrap items-center gap-2">
         Private views are unlocked on this phone.
-        <button type="button" onClick={() => setKey("")} className="min-h-9 rounded-full bg-white/[.05] px-3 text-[13px] font-semibold text-mute">Lock again</button>
-        {onDevices && <button type="button" onClick={onDevices} className="min-h-9 rounded-full bg-white/[.05] px-3 text-[13px] font-semibold text-mute">My devices</button>}
+        <button type="button" onClick={() => setKey("")} className="min-h-9 rounded-full bg-fg/[.05] px-3 text-[13px] font-semibold text-mute">Lock again</button>
+        {onDevices && <button type="button" onClick={onDevices} className="min-h-9 rounded-full bg-fg/[.05] px-3 text-[13px] font-semibold text-mute">My devices</button>}
       </p>
     );
   }
   return (
     <Card title="See each visitor, one by one" note="The totals above are open. To see one person at a time (which page, what they tapped, what they downloaded) enter your Watch key. It is a 32-character code, and it stays only in this browser.">
       <form className="mt-3 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (v.trim()) setKey(v.trim()); }}>
-        <input type="password" autoComplete="off" aria-label="Watch key" value={v} onChange={(e) => setV(e.target.value)} placeholder="Paste your Watch key" className="min-h-11 min-w-0 flex-1 rounded-xl bg-white/[.05] px-3 text-[14px]" />
+        <input type="password" autoComplete="off" aria-label="Watch key" value={v} onChange={(e) => setV(e.target.value)} placeholder="Paste your Watch key" className="min-h-11 min-w-0 flex-1 rounded-xl bg-fg/[.05] px-3 text-[14px]" />
         <button type="submit" className="min-h-11 rounded-xl bg-brand/15 px-5 text-[14px] font-semibold text-brand">Unlock</button>
       </form>
     </Card>
@@ -182,8 +182,8 @@ function MyDevices({ mine, onMark, onUnmark, onHide }: { mine: Summary["mine"]; 
     <Card title="Leave out my own visits" note="Do this once on each phone and computer you use. The page runs through your 13 sites, which takes about 20 seconds, and comes back here. From then on, visits from that device are left out of every number. This box hides itself once you tap Mark; the My devices button brings it back.">
       <div className="mt-3 flex flex-wrap gap-2">
         <a href={`${PULSE_API}/me?v=on&step=0`} onClick={onMark} className={`${link} bg-brand/15 text-brand`}>Mark this device as mine</a>
-        <a href={`${PULSE_API}/me?v=off&step=0`} onClick={onUnmark} className={`${link} bg-white/[.05] text-mute`}>Unmark this device</a>
-        <button type="button" onClick={onHide} className={`${link} bg-white/[.05] text-mute`}>Hide this box</button>
+        <a href={`${PULSE_API}/me?v=off&step=0`} onClick={onUnmark} className={`${link} bg-fg/[.05] text-mute`}>Unmark this device</a>
+        <button type="button" onClick={onHide} className={`${link} bg-fg/[.05] text-mute`}>Hide this box</button>
       </div>
       <p className="sub">
         {mine?.visits ? `${n(mine.visits)} of your own visits (${n(mine.hits)} pages) are left out in this period.` : "No visits from a marked device in this period yet."}{" "}
@@ -293,12 +293,12 @@ export default function Watch() {
       {err && !sum && <p className="m-0 rounded-xl border border-warn/40 px-4 py-3 text-[13.5px] text-ink">Cannot reach our tracker right now. The numbers appear when it answers.</p>}
       {meFlash && <p role="status" className="m-0 rounded-xl border border-line px-4 py-3 text-[13.5px] text-ink">{meFlash === "on" ? "Done. This device is now left out on all 13 sites." : "Done. This device counts as a normal visitor again."}</p>}
 
-      <WatchSources sum={sum} days={days} />
+      <div id="from"><WatchSources sum={sum} days={days} /></div>
 
-      <section className="space-y-2.5" aria-label="Real people">
+      <section id="people" className="space-y-2.5" aria-label="Real people">
         {t ? <PeopleCard t={t} days={days} /> : <Sk w="100%" h={150} />}
         <Grid cols={2}>
-          <Tile href="/live/" icon="live" title="Online now" value={now ? n(now.people) : null} sub="Real people this minute" src="Our tracker · live" />
+          <Tile href="/watch/#visits" icon="live" title="Online now" value={now ? n(now.people) : null} sub="Real people this minute" src="Our tracker · live" />
           <Tile icon="check" title="Reached a goal" value={reached === null ? null : n(reached)} sub={t ? `Real people who completed any goal, out of ${n(t.people)}` : "Real people who completed any goal"} src={tr} />
         </Grid>
         <details className="group px-1 [&_summary::-webkit-details-marker]:hidden">
@@ -311,14 +311,14 @@ export default function Watch() {
         </details>
       </section>
 
-      <Boundary label="Every visit"><EveryVisit keyStr={keyStr} setKey={setKey} /></Boundary>
+      <div id="visits"><Boundary label="Every visit"><EveryVisit keyStr={keyStr} setKey={setKey} /></Boundary></div>
 
       <AlertsCard ins={ins} />
 
       {sum && !has && <Card title="No visits yet"><p className="sub mt-2">No visits in this period yet.</p></Card>}
 
-      <div>
-        <p className="m-0 mb-1 px-1 text-[12px] font-semibold uppercase tracking-wider text-dim">More detail</p>
+      <div id="detail">
+        <p className="label m-0 mb-1 px-1 text-dim">More detail</p>
         {has && goals && (
           <Fold title="Goals" note="Each goal type, by site, by page, and where those people came from">
             <GoalsCard g={goals} all={all} people={t!.people} />

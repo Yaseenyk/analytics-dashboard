@@ -194,10 +194,10 @@ export function BingSearch() {
 export default function Search() {
   return (
     <>
-      <GoogleSearch />
-      <Links />
-      <AllPages />
-      <section id="bing" className="scroll-mt-40 space-y-4 border-t border-line pt-5" aria-labelledby="bing-h">
+      <div id="google"><GoogleSearch /></div>
+      <div id="links"><Links /></div>
+      <div id="pages"><AllPages /></div>
+      <section id="bing" className="space-y-4 border-t border-line pt-5" aria-labelledby="bing-h">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-1">
           <h2 id="bing-h" className="m-0 text-[17px] font-semibold tracking-tight text-ink">Bing</h2>
           <span className="text-[12px] text-dim">Bing Webmaster Tools</span>

@@ -11,7 +11,7 @@ export default function ScreenError({ error, reset }: { error: Error; reset: () 
       <p className="sub">The rest of the dashboard is fine. Try again, or reload the page.</p>
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={reset} className="min-h-10 rounded-full bg-brand/15 px-4 text-[13.5px] font-semibold text-brand">Try again</button>
-        <button type="button" onClick={() => window.location.reload()} className="min-h-10 rounded-full bg-white/[.05] px-4 text-[13.5px] font-semibold text-mute">Reload</button>
+        <button type="button" onClick={() => window.location.reload()} className="min-h-10 rounded-full bg-fg/[.05] px-4 text-[13.5px] font-semibold text-mute">Reload</button>
       </div>
     </div>
   );

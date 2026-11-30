@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui";
 
 const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 const ago = (iso: string) => { const d = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400000)); return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
-const btn = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-white/[.07] px-4 text-[13.5px] font-semibold text-ink active:scale-[.98]";
+const btn = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-fg/[.07] px-4 text-[13.5px] font-semibold text-ink active:scale-[.98]";
 const btnMain = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-4 text-[13.5px] font-semibold text-brand active:scale-[.98]";
 const LEVEL: Record<Issue["level"], string> = { bad: "bg-bad", warn: "bg-warn", info: "bg-brand", good: "bg-good" };
 
@@ -67,7 +67,7 @@ export function IssueSheet({ issue }: { issue: Issue }) {
             {pages.map((p) => {
               const r = review[p.url];
               return (
-                <li key={p.url} className="border-t border-white/[.06] py-4 first:border-t-0">
+                <li key={p.url} className="border-t border-fg/[.06] py-4 first:border-t-0">
                   <a href={p.url} target="_blank" rel="noreferrer" className="break-all font-mono text-[12.5px] text-ink" title={p.url}>{path(p.url)}</a>
                   <p className="m-0 mt-0.5 text-[12px] text-dim">{SITES[p.host] ?? p.host}{p.note ? ` · ${p.note}` : ""}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">

@@ -19,7 +19,7 @@ function Sheet({ k, onClose }: { k: string; onClose: () => void }) {
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={t.name}>
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/70" onClick={onClose} />
       <div className="absolute inset-x-0 bottom-0 mx-auto max-w-xl rounded-t-3xl border-t border-line2 bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:rounded-3xl sm:border">
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/15 sm:hidden" />
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-fg/15 sm:hidden" />
         <div className="flex items-start justify-between gap-3">
           <h2 className="m-0 text-[18px] font-bold leading-tight">{t.name}</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="grid h-8 w-8 flex-none place-items-center rounded-full bg-card2 text-mute">✕</button>
@@ -55,7 +55,7 @@ export function HelpDot({ k, label }: { k: string; label?: string }) {
   if (!t) return null;
   return (
     <>
-      <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(true); }} aria-label={label ?? `What does ${t.name} mean?`} className="inline-grid h-5 w-5 flex-none place-items-center rounded-full bg-white/10 text-[11px] font-semibold text-mute active:text-brand">?</button>
+      <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(true); }} aria-label={label ?? `What does ${t.name} mean?`} className="inline-grid h-5 w-5 flex-none place-items-center rounded-full bg-fg/10 text-[11px] font-semibold text-mute active:text-brand">?</button>
       {open && <Sheet k={k} onClose={() => setOpen(false)} />}
     </>
   );

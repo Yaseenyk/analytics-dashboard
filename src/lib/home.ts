@@ -7,16 +7,16 @@ import { isFailed, isOnPurpose, isWaiting } from "./indexing";
  * `ink` is the light shade used for small text (above WCAG AA on the card), `line` the stroke colour.
  */
 export interface Accent { rgb: string; ink: string; line: string }
-const CYAN: Accent = { rgb: "34 211 238", ink: "#67e8f9", line: "#22d3ee" };
+const CYAN: Accent = { rgb: "var(--brand-rgb)", ink: "var(--brand-ink)", line: "var(--brand)" };
 export const ACCENT = {
   cyan: CYAN,
   teal: CYAN,
   blue: CYAN,
   indigo: CYAN,
   violet: CYAN,
-  amber: { rgb: "251 191 36", ink: "#fcd34d", line: "#fbbf24" },
-  rose: { rgb: "251 113 133", ink: "#fda4af", line: "#fb7185" },
-  neutral: { rgb: "148 163 184", ink: "#cbd5e1", line: "#94a3b8" },
+  amber: { rgb: "var(--warn-rgb)", ink: "var(--warn-ink)", line: "var(--warn)" },
+  rose: { rgb: "var(--bad-rgb)", ink: "var(--bad-ink)", line: "var(--bad)" },
+  neutral: { rgb: "148 163 184", ink: "var(--mute)", line: "#94a3b8" },
 } satisfies Record<string, Accent>;
 
 /** Inline style for a `.tint` box: the CSS reads --a (tint) and --ai (label colour). */

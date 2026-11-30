@@ -29,7 +29,7 @@ const change = (cur: number, prev: number) => (prev ? `${cur >= prev ? "+" : ""}
 /** One headline number: a row on phones (number left, meaning right), a column from the sm breakpoint. */
 function Stat({ value, label, note }: { value: string | number; label: string; note: string }) {
   return (
-    <div className="flex items-center gap-4 border-t border-white/10 py-3 first:border-t-0 sm:block sm:border-t-0 sm:py-0">
+    <div className="flex items-center gap-4 border-t border-fg/10 py-3 first:border-t-0 sm:block sm:border-t-0 sm:py-0">
       <dt className="min-w-0">
         <span className="block text-[14px] font-semibold text-ink sm:text-[13px] sm:font-normal sm:text-mute">{label}</span>
         <span className="block text-[12.5px] leading-snug text-dim sm:hidden">{note}</span>

@@ -80,13 +80,13 @@ export function PageIndexing() {
             </thead>
             <tbody>
               {calc.notIn.map((r) => (
-                <tr key={r.reason} onClick={() => setPick(r.reason)} className={`cursor-pointer border-b border-line transition-colors hover:bg-white/[.04] ${sel === r.reason ? "bg-[#4285f4]/10" : ""}`}>
+                <tr key={r.reason} onClick={() => setPick(r.reason)} className={`cursor-pointer border-b border-line transition-colors hover:bg-fg/[.04] ${sel === r.reason ? "bg-[#4285f4]/10" : ""}`}>
                   <td className="px-4 py-2.5 font-medium">{r.reason}</td>
                   <td className="px-3 py-2.5 text-mute">{SOURCE_WEBSITE.test(r.reason) ? "Website" : "Google systems"}</td>
                   <td className="px-4 py-2.5 text-right font-mono">{r.urls.length}</td>
                 </tr>
               ))}
-              <tr onClick={() => setPick("__indexed")} className={`cursor-pointer transition-colors hover:bg-white/[.04] ${sel === "__indexed" ? "bg-[#4285f4]/10" : ""}`}>
+              <tr onClick={() => setPick("__indexed")} className={`cursor-pointer transition-colors hover:bg-fg/[.04] ${sel === "__indexed" ? "bg-[#4285f4]/10" : ""}`}>
                 <td className="px-4 py-2.5 font-medium" style={{ color: IN_COLOR }}>Indexed</td>
                 <td className="px-3 py-2.5 text-mute">Google</td>
                 <td className="px-4 py-2.5 text-right font-mono">{calc.indexed.length}</td>

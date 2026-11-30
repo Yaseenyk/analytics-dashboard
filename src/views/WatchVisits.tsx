@@ -74,7 +74,7 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
       {head}
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" role="switch" aria-checked={bots} onClick={() => setBots(!bots)} className={chip(bots)}>
-          <span className={`relative h-[16px] w-[28px] rounded-full ${bots ? "bg-brand" : "bg-white/20"}`}><i className={`absolute top-[2px] h-[12px] w-[12px] rounded-full bg-bg transition-all ${bots ? "left-[14px]" : "left-[2px]"}`} /></span>
+          <span className={`relative h-[16px] w-[28px] rounded-full ${bots ? "bg-brand" : "bg-fg/20"}`}><i className={`absolute top-[2px] h-[12px] w-[12px] rounded-full bg-bg transition-all ${bots ? "left-[14px]" : "left-[2px]"}`} /></span>
           Show bots
         </button>
         <button type="button" onClick={() => setBump((b) => b + 1)} className={chip(false)}><Icon name="refresh" className="h-4 w-4" />Refresh</button>

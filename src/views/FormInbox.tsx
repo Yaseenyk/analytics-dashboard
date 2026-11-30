@@ -73,11 +73,11 @@ function Detail({ l, keyStr, onChange }: { l: Lead; keyStr: string; onChange: ()
   ];
   return (
     <div className="space-y-4 px-1 pb-4 pt-1">
-      {l.message ? <p className="whitespace-pre-wrap rounded-xl bg-white/[.04] p-3.5 text-[14px] leading-relaxed text-ink">{l.message}</p> : <p className="text-[13px] text-dim">No message, only contact details.</p>}
+      {l.message ? <p className="whitespace-pre-wrap rounded-xl bg-fg/[.04] p-3.5 text-[14px] leading-relaxed text-ink">{l.message}</p> : <p className="text-[13px] text-dim">No message, only contact details.</p>}
       <div className="flex flex-wrap gap-2">
         {l.email && <a className={`${btn} bg-brand/15 text-brand hover:bg-brand/25`} href={`mailto:${l.email}?subject=${encodeURIComponent("Re: your message")}`}>Reply by email</a>}
         {wa.length >= 10 && <a className={`${btn} bg-brand/15 text-brand hover:bg-brand/25`} href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-        {l.phone && <a className={`${btn} bg-white/[.06] text-ink hover:bg-white/[.1]`} href={`tel:${l.phone.replace(/\s/g, "")}`}>Call</a>}
+        {l.phone && <a className={`${btn} bg-fg/[.06] text-ink hover:bg-fg/[.1]`} href={`tel:${l.phone.replace(/\s/g, "")}`}>Call</a>}
       </div>
       {(l.email || l.phone) && (
         <p className="text-[13px] text-mute [overflow-wrap:anywhere]">{[l.email, l.phone].filter(Boolean).join(" · ")}</p>
@@ -102,8 +102,8 @@ function Detail({ l, keyStr, onChange }: { l: Lead; keyStr: string; onChange: ()
         </div>
       </div>
       <form className="flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); save({ note: text }); }}>
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Private note: what you replied, next step" aria-label="Private note" className="min-h-10 min-w-0 flex-1 rounded-xl bg-white/[.05] px-3 text-[13.5px] outline-none ring-brand/40 focus:ring-2" />
-        <button type="submit" disabled={busy || text === l.note} className={`${btn} bg-white/[.06] text-ink disabled:opacity-40`}>Save note</button>
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Private note: what you replied, next step" aria-label="Private note" className="min-h-10 min-w-0 flex-1 rounded-xl bg-fg/[.05] px-3 text-[13.5px] outline-none ring-brand/40 focus:ring-2" />
+        <button type="submit" disabled={busy || text === l.note} className={`${btn} bg-fg/[.06] text-ink disabled:opacity-40`}>Save note</button>
       </form>
     </div>
   );
@@ -114,7 +114,7 @@ function Item({ l, keyStr, open, onToggle, onChange, all }: { l: Lead; keyStr: s
   const who = l.name || l.email || l.phone || "No name given";
   const preview = l.message || Object.values(l.extra || {}).join(" · ") || l.email || l.phone;
   return (
-    <li className={`transition-colors ${open ? "bg-white/[.03]" : "hover:bg-white/[.02]"}`}>
+    <li className={`transition-colors ${open ? "bg-fg/[.03]" : "hover:bg-fg/[.02]"}`}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 px-1 py-3 text-left">
         <span className="min-w-0 flex-1">
           <span className="flex items-start justify-between gap-3">
@@ -174,9 +174,9 @@ export function FormInbox() {
           ))}
         </div>
         {!data ? (
-          <div className="mt-3 space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-white/[.03]" />)}</div>
+          <div className="mt-3 space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-fg/[.03]" />)}</div>
         ) : rows.length ? (
-          <ul className="mt-2 divide-y divide-white/[.06]">
+          <ul className="mt-2 divide-y divide-fg/[.06]">
             {rows.map((l) => <Item key={l.id} l={l} keyStr={keyStr} all={all} open={openId === l.id} onToggle={() => setOpenId(openId === l.id ? "" : l.id)} onChange={() => setBump((b) => b + 1)} />)}
           </ul>
         ) : (

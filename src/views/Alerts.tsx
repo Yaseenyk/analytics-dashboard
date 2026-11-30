@@ -88,7 +88,7 @@ function List({ list, onOpen }: { list: AlertItem[]; onOpen: (a: AlertItem) => v
   }, [shown]);
   if (!list.length) return <p className="m-0 text-[15px] text-mute">Nothing to report. Warnings about old numbers, bot-like traffic, dropped pages and failed jobs show up here.</p>;
   const tabBtn = (id: "all" | "new", label: string) => (
-    <button type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${tab === id ? "bg-white/[.09] text-ink" : "text-mute hover:text-ink"}`}>{label}</button>
+    <button type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors ${tab === id ? "bg-fg/[.09] text-ink" : "text-mute hover:text-ink"}`}>{label}</button>
   );
   return (
     <div>
@@ -132,16 +132,16 @@ function Sheet({ list, close }: { list: AlertItem[]; close: () => void }) {
 }
 
 /** The bell: a badge counting notifications you have not opened. Opening one marks just that one as read. */
-export function NotificationBell() {
+export function NotificationBell({ className = "relative grid h-9 w-9 place-items-center border border-line bg-card text-mute hover:text-ink", radius = 8 }: { className?: string; radius?: number } = {}) {
   const e = useAlerts();
   const read = useRead();
   const ga = useGA("28d").data, gsc = useGSC("28d").data;
   const list = useMemo(() => [...localAlerts(ga, gsc), ...(e.data ?? [])].sort((x, y) => Date.parse(y.at) - Date.parse(x.at)), [ga, gsc, e.data]);
   const unread = list.filter((a) => isUnread(a, read)).length;
   return (
-    <PopBox id="notes" title="Notifications" radius={8} className="relative grid h-9 w-9 place-items-center border border-line bg-card text-mute hover:text-ink" label={unread ? `Notifications, ${unread} unread` : "Notifications"} render={(close) => <Sheet list={list} close={close} />}>
+    <PopBox id="notes" title="Notifications" radius={radius} className={className} label={unread ? `Notifications, ${unread} unread` : "Notifications"} render={(close) => <Sheet list={list} close={close} />}>
       <Icon name="bell" className="h-[17px] w-[17px]" />
-      {unread > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-bad px-1 text-[10.5px] font-bold leading-none text-white ring-2 ring-bg">{unread > 9 ? "9+" : unread}</span>}
+      {unread > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#4ade80] px-1 text-[10.5px] font-extrabold leading-none text-[#052e16] ring-2 ring-[#0c0a24]">{unread > 9 ? "9+" : unread}</span>}
     </PopBox>
   );
 }

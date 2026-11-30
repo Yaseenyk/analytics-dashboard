@@ -9,7 +9,7 @@ import { Card, Empty, Sk, SkCard } from "@/components/ui";
 
 const day = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "");
 const Bar = ({ v, max }: { v: number; max: number }) => (
-  <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+  <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-fg/5" aria-hidden="true">
     <i className="block h-full rounded-full bg-brand" style={{ width: `${v ? Math.max(3, (100 * v) / max) : 0}%` }} />
   </span>
 );
@@ -27,7 +27,7 @@ function BarList({ title, rows }: { title: string; rows: [string, number][] }) {
       <h3 className="text-[12.5px] font-semibold text-mute">{title}</h3>
       <ul className="m-0 mt-1 list-none p-0">
         {rows.map(([k, v]) => (
-          <li key={k} className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-2 border-b border-white/[.04] py-1.5 last:border-0">
+          <li key={k} className="grid grid-cols-[minmax(0,1fr)_44px] items-center gap-x-2 border-b border-fg/[.04] py-1.5 last:border-0">
             <span className="min-w-0"><span className="block [overflow-wrap:anywhere] text-[13px]">{k}</span><Bar v={v} max={max} /></span>
             <span className="text-right font-mono text-[13px] tabular-nums">{n(v)}</span>
           </li>
@@ -66,13 +66,13 @@ export default function Links() {
           <Stat v={t.compared ? `+${n(t.fresh)}` : "–"} t="New" />
           <Stat v={t.compared ? `−${n(t.lost)}` : "–"} t="Lost" />
         </div>
-        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_48px_48px_40px] gap-x-2 border-b border-white/[.06] pb-1.5 text-[11.5px] text-dim">
+        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_48px_48px_40px] gap-x-2 border-b border-fg/[.06] pb-1.5 text-[11.5px] text-dim">
           <span>Site · linking domains</span><span className="text-right">Domains</span><span className="text-right">Links</span><span className="text-right">New</span>
         </div>
         <ul className="m-0 list-none p-0">
           {rows.map((r) => (
             <li key={r.h}>
-              <button type="button" onClick={() => f.setSite(r.h)} className="grid w-full grid-cols-[minmax(0,1fr)_48px_48px_40px] items-center gap-x-2 border-b border-white/[.04] py-2 text-left last:border-0 active:bg-white/[.04]">
+              <button type="button" onClick={() => f.setSite(r.h)} className="grid w-full grid-cols-[minmax(0,1fr)_48px_48px_40px] items-center gap-x-2 border-b border-fg/[.04] py-2 text-left last:border-0 active:bg-fg/[.04]">
                 <span className="min-w-0">
                   <span className="block [overflow-wrap:anywhere] text-[13.5px] font-medium">{r.name}{r.partial ? <span className="text-dim" title="Bing had more pages than one daily run reads"> +</span> : null}</span>
                   {r.state === "ok" ? <Bar v={r.domains} max={max} /> : <span className="mt-0.5 block text-[11.5px] leading-snug text-dim" title={r.why}>{STATE_TEXT[r.state]}</span>}
@@ -99,7 +99,7 @@ export default function Links() {
             {fresh.slice(0, 30).map((x) => {
               const href = safeHref(x.from);
               return (
-                <li key={x.h + x.domain} className="border-b border-white/[.04] py-2 last:border-0">
+                <li key={x.h + x.domain} className="border-b border-fg/[.04] py-2 last:border-0">
                   <div className="flex min-w-0 items-baseline gap-1.5 text-[13.5px]">
                     {href ? <a className="[overflow-wrap:anywhere] font-medium text-brand underline-offset-2 hover:underline" href={href} target="_blank" rel="noopener noreferrer nofollow">{x.domain} ↗</a> : <span className="[overflow-wrap:anywhere] font-medium">{x.domain}</span>}
                     <span className="flex-none text-dim">→</span>
@@ -118,7 +118,7 @@ export default function Links() {
         {lost.length > 0 && (
           <ul className="m-0 mt-2 list-none p-0">
             {lost.slice(0, 30).map((x) => (
-              <li key={x.h + x.domain} className="flex min-w-0 items-baseline justify-between gap-2 border-b border-white/[.04] py-2 text-[13.5px] last:border-0">
+              <li key={x.h + x.domain} className="flex min-w-0 items-baseline justify-between gap-2 border-b border-fg/[.04] py-2 text-[13.5px] last:border-0">
                 <span className="[overflow-wrap:anywhere] text-bad">{x.domain}</span>
                 {f.site === "all" && <span className="flex-none text-[11.5px] text-dim">{x.name}</span>}
               </li>

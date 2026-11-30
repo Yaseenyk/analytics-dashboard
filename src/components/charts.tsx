@@ -158,7 +158,7 @@ export function Rank({ title, items, max = 7, empty = "Nothing here yet.", note 
             <div key={i[0]} style={{ "--r": ix } as React.CSSProperties} className="row-in grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
               <span className="[overflow-wrap:anywhere] text-[13px]" title={i[0]}>{i[0]}</span>
               <span className="font-mono text-[12px] text-mute">{i[2] ?? n(i[1])}</span>
-              <div className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/5">
+              <div className="col-span-2 h-1.5 overflow-hidden rounded-full bg-fg/5">
                 <div className="bar-grow h-full rounded-full" style={{ width: `${Math.max(2, (100 * i[1]) / top)}%`, background: BRAND, animationDelay: `${ix * 60 + 150}ms` }} />
               </div>
             </div>

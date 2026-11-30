@@ -82,7 +82,7 @@ export function Delta({ cur, prev, invert, show }: { cur: number; prev: number; 
   const p = (100 * (cur - prev)) / prev;
   const flat = Math.abs(p) < 1;
   const good = invert ? p < 0 : p > 0;
-  const tone = flat ? "bg-white/5 text-dim" : good ? "bg-good/10 text-good" : "bg-bad/10 text-bad";
+  const tone = flat ? "bg-fg/5 text-dim" : good ? "bg-good/10 text-good" : "bg-bad/10 text-bad";
   return (
     <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ${tone}`}>
       {p > 0 ? "▲ " : p < 0 ? "▼ " : ""}

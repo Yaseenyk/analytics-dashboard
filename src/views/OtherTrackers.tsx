@@ -46,8 +46,8 @@ export default function OtherTrackers() {
         <Tile icon="audience" title="People (Google Analytics)" value={v(m.people)} sub={m.visits !== null ? `${n(m.visits)} visits` : "Every device counted"} src={gaTag} />
         <Tile icon="leads" title="Key events (Google Analytics)" value={v(m.leads)} sub="WhatsApp, email, phone and form events it saw" src={gaTag} />
         <Tile icon="pages" title="Top page (Google Analytics)" value={ga ? (m.top ? `${n(m.top.views)} views` : "–") : null} sub={m.top ? m.top.path : "Most viewed page"} src={gaTag} />
-        <Tile href="/live/" icon="live" title="Online now (Google Analytics)" value={live ? n(m.online ?? 0) : null} sub={`Last 30 minutes, bots included · ${liveAge(live?.generatedAt)}`} src="Google Analytics · realtime" />
-        <Tile href="/clarity/" icon="live" title="Sessions recorded (Clarity)" value={clarity ? (m.clarity === null ? "–" : n(m.clarity)) : null} sub="How people scroll, click and get stuck" src="Microsoft Clarity · last 3 days" />
+        <Tile href="/watch/#visits" icon="live" title="Online now (Google Analytics)" value={live ? n(m.online ?? 0) : null} sub={`Last 30 minutes, bots included · ${liveAge(live?.generatedAt)}`} src="Google Analytics · realtime" />
+        <Tile icon="live" title="Sessions recorded (Clarity)" value={clarity ? (m.clarity === null ? "–" : n(m.clarity)) : null} sub="How people scroll, click and get stuck" src="Microsoft Clarity · last 3 days" />
         <Tile href="/pages/" icon="pages" title="All top pages" value="Open" sub="Every page by views, from Google Analytics" src={gaTag} />
       </Grid>
       <div className="px-1 pt-2">

@@ -2,46 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Flat navy, after the owner's portfolio style (30 Nov 2026): one flat page colour, cards one step lighter with one hairline
-   colour, one accent (cyan). Amber only for warnings, rose only for real problems and bots. No glow, grid or gradients.
-   Text on the card: --text 14.8:1, --mute 9.0:1, --dim 6.0:1 (all above WCAG AA). */
+/* "Arcade" (owner's pick, 30 Nov 2026): Chakra Petch, an indigo night sky, neon green with indigo. Before that, "Night sky" (owner's brief, 30 Nov 2026: like the SpotAI app, but our own). The top of every page is a dark sky band with a
+   teal-to-violet glow in both modes; below it the page is ink (dark) or paper (light). Cyan is the accent, violet only shares the
+   gradient on the one selected thing (the active section orb, the refresh button). Amber warns, rose is a real problem.
+   Light mode is set by the class "light" on <html> (saved in localStorage, else the system setting). */
 :root {
   color-scheme: dark;
-  --bg: #0a1220;
-  --card: #101a2c;
-  --card2: #16233a;
-  --line: rgba(148, 163, 184, 0.16);
-  --line2: rgba(148, 163, 184, 0.3);
-  --text: #e8eef7;
-  --mute: #b3bfd0;
-  --dim: #8e9cb2;
-  --brand: #22d3ee;
-  --purple: #22d3ee;
-  --good: #22d3ee;
-  --bad: #fb7185;
-  --warn: #fbbf24;
-  /* chart series: validated for colour-blind separation on black, always assigned in this order */
-  --bg-rgb: 10 18 32;
-  --card-rgb: 16 26 44;
-  --card2-rgb: 22 35 58;
-  --brand-rgb: 34 211 238;
-  --purple-rgb: 34 211 238;
-  --good-rgb: 34 211 238;
-  --bad-rgb: 251 113 133;
-  --warn-rgb: 251 191 36;
-  --s1: #0891b2;
-  --s2: #94a3b8; /* slate, not purple: two-series charts read cyan and grey */
-  --s3: #d97706;
-  --s4: #db2777;
-  --s5: #2563eb;
-  --s6: #16a34a;
-  --s7: #71717a;
-  --s8: #14b8a6;
-  --s9: #65a30d;
-  --s10: #a16207;
-  --s11: #ef4444;
-  --s12: #4f46e5;
-  --s13: #ea580c;
+  --bg: #08071a; --card: #131130; --card2: #1c1a3e;
+  --line: rgba(165, 160, 230, 0.14); --line2: rgba(165, 160, 230, 0.28);
+  --text: #eeeeff; --mute: #b4b2d6; --dim: #8f8cb8;
+  --brand: #4ade80; --purple: #818cf8; --good: #4ade80; --bad: #fb7185; --warn: #fbbf24;
+  --brand-ink: #86efac; --warn-ink: #fcd34d; --bad-ink: #fda4af; --purple-ink: #a5b4fc;
+  --bg-rgb: 8 7 26; --card-rgb: 19 17 48; --card2-rgb: 28 26 62; --fg-rgb: 255 255 255;
+  --brand-rgb: 74 222 128; --purple-rgb: 129 140 248; --good-rgb: 74 222 128; --bad-rgb: 251 113 133; --warn-rgb: 251 191 36;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --bar: rgba(19, 17, 48, 0.88);
+  --grad: linear-gradient(135deg, #4ade80 0%, #6366f1 100%);
+  --s1: #16a34a; --s2: #94a3b8; --s3: #d97706; --s4: #db2777; --s5: #6366f1; --s6: #0891b2; --s7: #71717a;
+  --s8: #14b8a6; --s9: #65a30d; --s10: #a16207; --s11: #ef4444; --s12: #4f46e5; --s13: #ea580c;
+}
+html.light {
+  color-scheme: light;
+  --bg: #f3f3fb; --card: #ffffff; --card2: #ebeaf8;
+  --line: rgba(19, 17, 46, 0.08); --line2: rgba(19, 17, 46, 0.16);
+  --text: #13112e; --mute: #4a4870; --dim: #5c5a7d;
+  --brand: #15803d; --purple: #4f46e5; --good: #15803d; --bad: #e11d48; --warn: #b45309;
+  --brand-ink: #166534; --warn-ink: #92400e; --bad-ink: #be123c; --purple-ink: #4338ca;
+  --bg-rgb: 243 243 251; --card-rgb: 255 255 255; --card2-rgb: 235 234 248; --fg-rgb: 19 17 46;
+  --brand-rgb: 21 128 61; --purple-rgb: 79 70 229; --good-rgb: 21 128 61; --bad-rgb: 225 29 72; --warn-rgb: 180 83 9;
+  --shadow: 0 8px 24px -14px rgba(19, 17, 46, 0.22);
+  --bar: rgba(255, 255, 255, 0.9);
 }
 
 @layer base {
@@ -52,21 +42,21 @@
     min-height: 100vh;
     -webkit-tap-highlight-color: transparent;
   }
-  ::selection { background: rgb(var(--brand-rgb) / .35); color: #fff; }
+  ::selection { background: rgb(var(--brand-rgb) / .3); }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--fg-rgb) / .12); border-radius: 4px; }
   button { touch-action: manipulation; }
   :focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 6px; }
   summary:focus-visible, button:focus-visible, select:focus-visible { outline: none; }
-  summary:focus-visible { background: rgba(255, 255, 255, 0.04); }
+  summary:focus-visible { background: rgb(var(--fg-rgb) / .04); }
   select {
-    @apply appearance-none rounded-[10px] bg-card2 py-[7px] pl-3 pr-7 text-ink hover:bg-white/[.08];
+    @apply appearance-none rounded-[10px] bg-card2 py-[7px] pl-3 pr-7 text-ink hover:bg-fg/[.08];
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 9px center;
   }
-  select option { background: #16233a; color: #e8eef7; }
+  select option { background: var(--card2); color: var(--text); }
   input[type="text"], input:not([type]) {
     @apply rounded-[10px] border border-line bg-card2 px-3 py-[7px] text-ink placeholder:text-dim;
   }
@@ -75,17 +65,18 @@
 @layer components {
   .card {
     @apply min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5;
+    box-shadow: var(--shadow);
   }
   .h2 { @apply m-0 text-[14px] font-semibold tracking-tight; }
   .sub { @apply mt-1 text-[12.5px] leading-relaxed text-dim; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-dim; }
   .pill {
-    @apply cursor-pointer whitespace-nowrap rounded-lg border border-line bg-transparent px-3 py-1.5 text-mute hover:bg-white/[.04] hover:text-ink;
+    @apply cursor-pointer whitespace-nowrap rounded-lg border border-line bg-transparent px-3 py-1.5 text-mute hover:bg-fg/[.04] hover:text-ink;
   }
   .pill.on { @apply border-brand/30 bg-brand/10 font-medium text-brand; }
   .pill { @apply transition-colors duration-150; }
   .sk {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    background: linear-gradient(90deg, rgb(var(--fg-rgb) / .04), rgb(var(--fg-rgb) / .1), rgb(var(--fg-rgb) / .04));
     background-size: 200% 100%;
     animation: skmove 1.4s linear infinite;
     border-radius: 8px;
@@ -166,22 +157,60 @@ body { overflow-x: clip; max-width: 100%; }
 .card { background-color: var(--card); }
 
 /* One corner radius for every box, whatever the view asked for. */
-.rounded-2xl, .rounded-3xl { border-radius: 12px; }
-.rounded-xl { border-radius: 10px; }
+.rounded-2xl, .rounded-3xl { border-radius: 20px; }
+.rounded-xl { border-radius: 16px; }
 
 /* ---- .tint is kept for older views but is now the plain card: same surface, same hairline, no coloured top line or wash.
    Labels are muted text; only the small icon chip carries the one accent. ---- */
-.tint { background: var(--card) !important; border: 1px solid var(--line) !important; box-shadow: none; }
+.tint { background: var(--card) !important; border: 1px solid var(--line) !important; box-shadow: var(--shadow); }
 .tint-ink { color: var(--mute); }
 .tint-chip { background: rgb(var(--brand-rgb) / .1); color: var(--brand); }
 .tint:active { background: var(--card2) !important; }
 
-/* ---- top bar, after the SpotAI site's header: clear over the page top, solid with a hairline once you scroll ---- */
-.topbar { transition: background-color .3s ease, box-shadow .3s ease; padding-top: env(safe-area-inset-top, 0px); }
-.topbar { background: var(--bg); }
-.topbar.is-solid { background: var(--bg); box-shadow: inset 0 -1px 0 var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.burger span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .3s cubic-bezier(.22,1,.36,1); }
-.burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-.burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-.topmenu-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px var(--line2), 0 30px 60px -20px rgba(0, 0, 0, .9); }
-.topbar.no-line { box-shadow: none; }
+
+/* ---- night sky shell (30 Nov 2026) ------------------------------------------------------------------------------------- */
+.sky {
+  color: #f5f7fa;
+  background:
+    radial-gradient(120% 95% at 0% 0%, rgba(34, 197, 94, 0.32), transparent 55%),
+    radial-gradient(90% 95% at 100% 8%, rgba(99, 102, 241, 0.6), transparent 60%),
+    #0c0a24;
+  border-radius: 0 0 50% 50% / 0 0 48px 48px;
+}
+@media (min-width: 1024px) { .sky { border-radius: 0 0 50% 50% / 0 0 56px 56px; } }
+.orb { background: var(--card); color: var(--purple-ink); box-shadow: 0 0 0 4px var(--bg), var(--shadow); }
+html:not(.light) .orb:not(.orb-on) { background: #161438; }
+.orb.orb-on { background: var(--grad); color: #0c0a24; box-shadow: 0 0 0 4px var(--bg), 0 10px 24px -8px rgba(99, 102, 241, 0.6); }
+.filters { background: transparent; transition: background-color .2s ease, box-shadow .2s ease; }
+.filters.is-stuck { background: rgb(var(--bg-rgb) / .9); box-shadow: inset 0 -1px 0 var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.dock-pill {
+  background: var(--bar);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  -webkit-mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
+  mask: radial-gradient(circle 38px at 50% -4px, transparent 37px, #000 38px);
+}
+[id="now"], [id="google"], [id="inbox"], [id="from"], [id="indexed"], [id="people"], [id="visits"], [id="detail"], [id="links"], [id="pages"], [id="bing"] { scroll-margin-top: 110px; }
+.beat-run { stroke-dasharray: .12 .88; animation: beat 3.2s linear infinite; }
+@keyframes beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* small labels in the app's style: mono, spaced capitals */
+.label { font-family: var(--font-inter), system-ui, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+/* the one card per part with the gradient edge (cyan to violet), like the app's main card */
+.hero-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgb(var(--card-rgb)) 0%, rgb(var(--card-rgb)) 55%, rgb(var(--purple-rgb) / .1) 100%) padding-box,
+    linear-gradient(135deg, rgb(74 222 128 / .6), rgb(99 102 241 / .6)) border-box;
+  box-shadow: var(--shadow);
+}
+html:not(.light) .hero-card {
+  background:
+    linear-gradient(160deg, #0f2a26 0%, #131130 48%, #1f1c5c 100%) padding-box,
+    linear-gradient(135deg, rgb(74 222 128 / .6), rgb(99 102 241 / .6)) border-box;
+}
+
+/* Chakra Petch is squared: its boldest is 700, and it reads best without tight letter-spacing */
+.font-black { font-weight: 700; letter-spacing: 0 !important; }
+h1 { letter-spacing: 0 !important; }

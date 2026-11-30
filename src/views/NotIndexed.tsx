@@ -12,12 +12,12 @@ import { REASON_LABEL, reasonOf, type Reason } from "@/lib/home";
 import { Icon } from "@/components/ui";
 
 interface Row { url: string; host: string; state: string; crawled: string | null; pri: PriorityInfo; impr: number; flags: LedgerFlags; firstSeen: string | null }
-const PRI_STYLE: Record<Priority, string> = { high: "bg-bad/15 text-bad", medium: "bg-warn/15 text-warn", low: "bg-white/[.07] text-mute" };
+const PRI_STYLE: Record<Priority, string> = { high: "bg-bad/15 text-bad", medium: "bg-warn/15 text-warn", low: "bg-fg/[.07] text-mute" };
 const norm = (u: string) => u.replace(/\/+$/, "");
 const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 const ago = (iso: string) => { const d = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86400000)); return d === 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
 const shortDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString([], { day: "numeric", month: "short" }) : "–");
-const btn = "inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white/[.07] px-3 text-[12.5px] font-semibold text-ink active:scale-[.98]";
+const btn = "inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-fg/[.07] px-3 text-[12.5px] font-semibold text-ink active:scale-[.98]";
 const btnMain = "inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-brand/15 px-3 text-[12.5px] font-semibold text-brand active:scale-[.98]";
 const th = "whitespace-nowrap border-b border-line px-3 py-2 text-left text-[11.5px] font-medium text-dim";
 const td = "whitespace-nowrap px-3 py-2.5 text-[12.5px] text-mute";
@@ -92,7 +92,7 @@ export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: 
   const focusBar = focus && (
     <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-brand/10 px-3.5 py-2.5">
       <span className="min-w-0 text-[13.5px] text-ink">Showing: <b>{FOCUS_LABEL[focus]}</b></span>
-      <button type="button" onClick={() => setFocus(undefined)} className="min-h-9 flex-none rounded-lg bg-white/[.08] px-3 text-[12.5px] font-semibold text-ink">Show all</button>
+      <button type="button" onClick={() => setFocus(undefined)} className="min-h-9 flex-none rounded-lg bg-fg/[.08] px-3 text-[12.5px] font-semibold text-ink">Show all</button>
     </div>
   );
   if (!rows) return <p className="m-0 text-[15px] text-mute">Loading the list…</p>;
@@ -129,7 +129,7 @@ export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: 
                   const on = host === s.host;
                   const d = s.trend?.delta ?? null;
                   return (
-                    <tr key={s.host} onClick={() => setHost(on ? "all" : s.host)} aria-selected={on} className={`cursor-pointer border-b border-line ${on ? "bg-brand/10" : "hover:bg-white/[.04]"}`}>
+                    <tr key={s.host} onClick={() => setHost(on ? "all" : s.host)} aria-selected={on} className={`cursor-pointer border-b border-line ${on ? "bg-brand/10" : "hover:bg-fg/[.04]"}`}>
                       <td className={`sticky left-0 z-10 whitespace-nowrap py-2.5 pr-3 text-[12.5px] font-semibold ${on ? "text-brand" : "text-ink"} bg-card`}><span aria-hidden="true" className="mr-1.5 text-[10px] text-brand">{on ? "▼" : "▶"}</span>{SITES[s.host] ?? s.host}</td>
                       <td className={`${td} text-right font-mono text-ink`}>{s.out}</td>
                       <td className={`${td} text-right font-mono`}>{s.high}</td>
@@ -151,7 +151,7 @@ export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: 
       </div>
       <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Priority">
         {(["all", "high", "medium", "low"] as const).map((l) => (
-          <button key={l} type="button" aria-pressed={pri === l} onClick={() => setPri(l)} className={`min-h-9 shrink-0 rounded-lg px-3 text-[13px] font-semibold ${pri === l ? "bg-brand/15 text-brand" : "bg-white/[.07] text-mute"}`}>
+          <button key={l} type="button" aria-pressed={pri === l} onClick={() => setPri(l)} className={`min-h-9 shrink-0 rounded-lg px-3 text-[13px] font-semibold ${pri === l ? "bg-brand/15 text-brand" : "bg-fg/[.07] text-mute"}`}>
             {l === "all" ? `All ${scoped.length}` : `${l[0].toUpperCase()}${l.slice(1)} ${count(l)}`}
           </button>
         ))}

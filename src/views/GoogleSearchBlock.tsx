@@ -67,13 +67,13 @@ export function GoogleSearchBlock() {
       </div>
       {v && v.sites.length > 1 && (
         <div className="card !p-0 overflow-hidden">
-          <div className="grid grid-cols-[minmax(0,1fr)_50px_62px_48px_40px] gap-x-2 border-b border-white/[.08] px-4 py-2 text-[11.5px] text-dim">
+          <div className="grid grid-cols-[minmax(0,1fr)_50px_62px_48px_40px] gap-x-2 border-b border-fg/[.08] px-4 py-2 text-[11.5px] text-dim">
             <span>Site</span><span className="text-right">Clicks</span><span className="text-right">Shown</span><span className="text-right">CTR</span><span className="text-right">Pos.</span>
           </div>
           <ul className="m-0 list-none p-0">
             {v.sites.map((s) => (
               <li key={s.h}>
-                <button type="button" onClick={() => f.setSite(s.h)} className="grid w-full grid-cols-[minmax(0,1fr)_50px_62px_48px_40px] items-center gap-x-2 border-b border-white/[.04] px-4 py-2.5 text-left last:border-0 active:bg-white/[.04]">
+                <button type="button" onClick={() => f.setSite(s.h)} className="grid w-full grid-cols-[minmax(0,1fr)_50px_62px_48px_40px] items-center gap-x-2 border-b border-fg/[.04] px-4 py-2.5 text-left last:border-0 active:bg-fg/[.04]">
                   <span className="[overflow-wrap:anywhere] text-[13.5px] font-medium">{SITES[s.h]}</span>
                   <span className="text-right font-mono text-[13px] font-semibold tabular-nums text-brand">{s.ok ? n(s.clicks) : "–"}</span>
                   <span className="text-right font-mono text-[13px] tabular-nums text-mute">{s.ok ? n(s.impr) : "–"}</span>
@@ -83,7 +83,7 @@ export function GoogleSearchBlock() {
               </li>
             ))}
           </ul>
-          <p className="m-0 border-t border-white/[.06] px-4 py-2 text-[12px] text-dim">Tap a site to see only its numbers.</p>
+          <p className="m-0 border-t border-fg/[.06] px-4 py-2 text-[12px] text-dim">Tap a site to see only its numbers.</p>
         </div>
       )}
     </section>

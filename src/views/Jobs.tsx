@@ -149,7 +149,7 @@ function useRuns(job: Job) {
 function state(r: Run) {
   if (r.status !== "completed") return { label: r.status === "queued" ? "Queued" : "Running", tone: "text-brand bg-brand/10", dot: "bg-brand animate-pulse" };
   if (r.conclusion === "success") return { label: "Succeeded", tone: "text-good bg-good/10", dot: "bg-good" };
-  if (r.conclusion === "cancelled") return { label: "Cancelled", tone: "text-mute bg-white/5", dot: "bg-dim" };
+  if (r.conclusion === "cancelled") return { label: "Cancelled", tone: "text-mute bg-fg/5", dot: "bg-dim" };
   return { label: "Failed", tone: "text-bad bg-bad/10", dot: "bg-bad" };
 }
 
@@ -200,7 +200,7 @@ function JobCard({ job }: { job: Job }) {
         <dt className="text-dim">Recent</dt>
         <dd className="flex items-center gap-1.5" aria-label="Recent runs, newest first">
           {(runs ?? []).map((r) => (
-            <a key={r.id} href={r.html_url} target="_blank" rel="noopener noreferrer" title={`${state(r).label}, ${ago(r.created_at)}`} className={`h-3 w-3 rounded-full ${state(r).dot.replace("animate-pulse", "")} hover:ring-2 hover:ring-white/30`} />
+            <a key={r.id} href={r.html_url} target="_blank" rel="noopener noreferrer" title={`${state(r).label}, ${ago(r.created_at)}`} className={`h-3 w-3 rounded-full ${state(r).dot.replace("animate-pulse", "")} hover:ring-2 hover:ring-fg/30`} />
           ))}
           {runs && !runs.length && <span className="text-dim">none</span>}
         </dd>
@@ -294,7 +294,7 @@ function WorkerJobCard({ job }: { job: Job }) {
         <dd className="text-mute">{st?.lastFinished ? `${ago(st.lastFinished)}` : "not yet"}</dd>
       </dl>
       {running && st && st.total > 0 && (
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[.06]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-fg/[.06]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-full rounded-full bg-brand bar-grow transition-all" style={{ width: `${pct}%` }} />
         </div>
       )}
@@ -375,7 +375,7 @@ function ReindexCard({ job }: { job: Job }) {
   };
   const last = runs?.[0];
   const lastOk = runs?.find((r) => r.ok);
-  const tone = !last ? "bg-white/5 text-mute" : last.ok ? "bg-good/10 text-good" : "bg-bad/10 text-bad";
+  const tone = !last ? "bg-fg/5 text-mute" : last.ok ? "bg-good/10 text-good" : "bg-bad/10 text-bad";
   const list = (title: string, items: { url: string; title: string }[]) =>
     items.length ? (
       <div className="mt-2">
@@ -469,7 +469,7 @@ function ExternalJobCard({ job }: { job: Job }) {
         <dd className="text-mute">{job.schedule}</dd>
         <dt className="text-dim">Status</dt>
         <dd>
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11.5px] font-semibold text-mute">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-fg/5 px-2 py-0.5 font-mono text-[11.5px] font-semibold text-mute">
             <i className="h-1.5 w-1.5 rounded-full bg-dim" />
             Not reported
           </span>
@@ -508,9 +508,9 @@ function Summary() {
       ) : (
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {chip("succeeded last time", ok.length, "bg-good/10 text-good")}
-          {chip("failed last time", bad.length, bad.length ? "bg-bad/10 text-bad" : "bg-white/5 text-mute")}
-          {chip("running now", running.length, running.length ? "bg-brand/10 text-brand" : "bg-white/5 text-mute")}
-          {none.length > 0 && chip("never run", none.length, "bg-white/5 text-mute")}
+          {chip("failed last time", bad.length, bad.length ? "bg-bad/10 text-bad" : "bg-fg/5 text-mute")}
+          {chip("running now", running.length, running.length ? "bg-brand/10 text-brand" : "bg-fg/5 text-mute")}
+          {none.length > 0 && chip("never run", none.length, "bg-fg/5 text-mute")}
         </div>
       )}
       {bad.length > 0 && <p className="sub">Failed last time: {bad.map((j) => j.title).join(", ")}. A failed deploy is often GitHub being slow; open the card to see the run.</p>}

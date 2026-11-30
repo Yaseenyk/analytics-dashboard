@@ -8,7 +8,7 @@ import type { Experiment } from "@/lib/types";
 import { Card, SkTable } from "@/components/ui";
 
 const STATUS: Record<Experiment["status"], string> = { report: "Report only", proposed: "Pull request open", live: "Live, measuring", done: "Judged", declined: "Declined" };
-const VERDICT: Record<string, string> = { better: "bg-good/10 text-good", worse: "bg-bad/10 text-bad", same: "bg-white/5 text-mute", inconclusive: "bg-white/5 text-dim" };
+const VERDICT: Record<string, string> = { better: "bg-good/10 text-good", worse: "bg-bad/10 text-bad", same: "bg-fg/5 text-mute", inconclusive: "bg-fg/5 text-dim" };
 const TYPE: Record<string, string> = { title: "Title", description: "Description", section: "New section", faq: "FAQ entry", internal_link: "Internal link", none: "No change" };
 const path = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";
 
@@ -20,7 +20,7 @@ function Row({ e }: { e: Experiment }) {
         <span className="font-mono text-[11.5px] text-dim">{e.created}</span>
         <span className="text-[12.5px] text-mute">{SITES[e.host] || e.host}</span>
         <span className="min-w-0 flex-1 [overflow-wrap:anywhere] font-mono text-[12.5px]" title={e.page}>{path(e.page)}</span>
-        <span className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] text-mute">{TYPE[e.type] || e.type}</span>
+        <span className="rounded-md bg-fg/5 px-2 py-0.5 font-mono text-[11px] text-mute">{TYPE[e.type] || e.type}</span>
         {e.verdict ? <span className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${VERDICT[e.verdict]}`}>{e.verdict}{e.delta ? ` · ${e.delta.pos > 0 ? "▲" : e.delta.pos < 0 ? "▼" : ""}${Math.abs(e.delta.pos)} pos` : ""}</span> : <span className="font-mono text-[11px] text-dim">{STATUS[e.status]}</span>}
       </button>
       {open && (
@@ -62,7 +62,7 @@ interface Pr {
 }
 const PASS_KEY = "merge-passphrase";
 const siteOfRepo = (repo: string) => ({ "Yaseenyk/portfolio": "Portfolio", "Yaseenyk/streamer-os-website": "streamerOS", "Yaseenyk/fitrank-website": "FitRank", "Yaseenyk/campus-site": "DefendIt", "Yaseenyk/spotai-website": "SpotAI", "Yaseenyk/solar-site": "Solar Guide", "Yaseenyk/exams": "Exam Dates" })[repo] || repo;
-const CHECK: Record<Pr["checks"], [string, string]> = { success: ["Checks passed", "bg-good/10 text-good"], pending: ["Checks running", "bg-white/5 text-mute"], failure: ["Checks failed", "bg-bad/10 text-bad"], none: ["No checks yet", "bg-white/5 text-dim"] };
+const CHECK: Record<Pr["checks"], [string, string]> = { success: ["Checks passed", "bg-good/10 text-good"], pending: ["Checks running", "bg-fg/5 text-mute"], failure: ["Checks failed", "bg-bad/10 text-bad"], none: ["No checks yet", "bg-fg/5 text-dim"] };
 const agoDays = (iso: string) => Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 864e5));
 
 /** The optimizer's open pull requests, with Merge and Decline. Merging asks once for your passphrase, kept in this browser. */
@@ -179,11 +179,11 @@ export function OptimizerCard() {
   return (
     <Card title="Content optimizer" note={`Last run ${calc.run.date}: ${calc.run.proposed} proposal(s), ${calc.run.judged} judged, about $${calc.run.costUsd.toFixed(2)}. ${modeNote} Each change is one experiment: judged against Search Console after 28 days, reverted if worse, and the verdict feeds the next proposals.`}>
       <div className="mt-2 flex flex-wrap gap-2 font-mono text-[12px]">
-        <span className="rounded-md bg-white/5 px-2.5 py-1 text-mute">{calc.open} open PR{calc.open === 1 ? "" : "s"}</span>
-        <span className="rounded-md bg-white/5 px-2.5 py-1 text-mute">{calc.live} measuring</span>
+        <span className="rounded-md bg-fg/5 px-2.5 py-1 text-mute">{calc.open} open PR{calc.open === 1 ? "" : "s"}</span>
+        <span className="rounded-md bg-fg/5 px-2.5 py-1 text-mute">{calc.live} measuring</span>
         <span className="rounded-md bg-good/10 px-2.5 py-1 text-good">{calc.wins} better</span>
-        <span className={`rounded-md px-2.5 py-1 ${calc.losses ? "bg-bad/10 text-bad" : "bg-white/5 text-mute"}`}>{calc.losses} worse</span>
-        {calc.done > 0 && <span className="rounded-md bg-white/5 px-2.5 py-1 text-mute">win rate {Math.round((100 * calc.wins) / calc.done)}%</span>}
+        <span className={`rounded-md px-2.5 py-1 ${calc.losses ? "bg-bad/10 text-bad" : "bg-fg/5 text-mute"}`}>{calc.losses} worse</span>
+        {calc.done > 0 && <span className="rounded-md bg-fg/5 px-2.5 py-1 text-mute">win rate {Math.round((100 * calc.wins) / calc.done)}%</span>}
       </div>
       <PullRequests />
       {calc.list.length === 0 ? <p className="sub">Nothing proposed for this site yet.</p> : <ul className="mt-3">{calc.list.slice(0, 40).map((x) => <Row key={x.id} e={x} />)}</ul>}
