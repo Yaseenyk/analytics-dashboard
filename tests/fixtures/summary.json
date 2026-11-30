@@ -1,0 +1,443 @@
+{
+ "generatedAt": "2026-11-30T14:11:08.645Z",
+ "days": 28,
+ "site": "all",
+ "who": "real",
+ "status": [
+  {
+   "status": "bot",
+   "people": 40,
+   "sessions": 48,
+   "hits": 50,
+   "active": 0,
+   "scroll": 4
+  },
+  {
+   "status": "real",
+   "people": 172,
+   "sessions": 204,
+   "hits": 329,
+   "active": 35.1,
+   "scroll": 44
+  },
+  {
+   "status": "unclear",
+   "people": 237,
+   "sessions": 237,
+   "hits": 238,
+   "active": 0.2,
+   "scroll": 2
+  }
+ ],
+ "bySite": [
+  {
+   "site": "calc.streamerosai.com",
+   "status": "bot",
+   "n": 2
+  },
+  {
+   "site": "calc.streamerosai.com",
+   "status": "real",
+   "n": 1
+  },
+  {
+   "site": "campus.streamerosai.com",
+   "status": "bot",
+   "n": 8
+  },
+  {
+   "site": "campus.streamerosai.com",
+   "status": "real",
+   "n": 6
+  },
+  {
+   "site": "campus.streamerosai.com",
+   "status": "unclear",
+   "n": 11
+  },
+  {
+   "site": "esports.streamerosai.com",
+   "status": "bot",
+   "n": 1
+  },
+  {
+   "site": "esports.streamerosai.com",
+   "status": "real",
+   "n": 51
+  },
+  {
+   "site": "esports.streamerosai.com",
+   "status": "unclear",
+   "n": 2
+  },
+  {
+   "site": "exams.streamerosai.com",
+   "status": "bot",
+   "n": 2
+  },
+  {
+   "site": "exams.streamerosai.com",
+   "status": "unclear",
+   "n": 3
+  },
+  {
+   "site": "fitrank.streamerosai.com",
+   "status": "bot",
+   "n": 2
+  },
+  {
+   "site": "fitrank.streamerosai.com",
+   "status": "real",
+   "n": 6
+  },
+  {
+   "site": "fitrank.streamerosai.com",
+   "status": "unclear",
+   "n": 1
+  },
+  {
+   "site": "images.streamerosai.com",
+   "status": "unclear",
+   "n": 2
+  },
+  {
+   "site": "sable.streamerosai.com",
+   "status": "real",
+   "n": 4
+  },
+  {
+   "site": "sable.streamerosai.com",
+   "status": "unclear",
+   "n": 1
+  },
+  {
+   "site": "solar.streamerosai.com",
+   "status": "bot",
+   "n": 5
+  },
+  {
+   "site": "solar.streamerosai.com",
+   "status": "real",
+   "n": 5
+  },
+  {
+   "site": "solar.streamerosai.com",
+   "status": "unclear",
+   "n": 8
+  },
+  {
+   "site": "spotai.streamerosai.com",
+   "status": "real",
+   "n": 2
+  },
+  {
+   "site": "spotai.streamerosai.com",
+   "status": "unclear",
+   "n": 1
+  },
+  {
+   "site": "streamerosai.com",
+   "status": "bot",
+   "n": 20
+  },
+  {
+   "site": "streamerosai.com",
+   "status": "real",
+   "n": 70
+  },
+  {
+   "site": "streamerosai.com",
+   "status": "unclear",
+   "n": 34
+  },
+  {
+   "site": "tools.streamerosai.com",
+   "status": "unclear",
+   "n": 1
+  },
+  {
+   "site": "yk.streamerosai.com",
+   "status": "bot",
+   "n": 2
+  },
+  {
+   "site": "yk.streamerosai.com",
+   "status": "real",
+   "n": 34
+  },
+  {
+   "site": "yk.streamerosai.com",
+   "status": "unclear",
+   "n": 174
+  }
+ ],
+ "kinds": [
+  {
+   "ref_kind": "direct",
+   "n": 227
+  },
+  {
+   "ref_kind": "internal",
+   "n": 118
+  },
+  {
+   "ref_kind": "search",
+   "n": 87
+  },
+  {
+   "ref_kind": "other",
+   "n": 60
+  },
+  {
+   "ref_kind": "own",
+   "n": 49
+  },
+  {
+   "ref_kind": "social",
+   "n": 18
+  },
+  {
+   "ref_kind": "ai",
+   "n": 3
+  }
+ ],
+ "hosts": [
+  {
+   "ref_kind": "search",
+   "ref_host": "google.com",
+   "n": 75
+  },
+  {
+   "ref_kind": "other",
+   "ref_host": "chatgpt.com",
+   "n": 59
+  },
+  {
+   "ref_kind": "own",
+   "ref_host": "yaseenkhatib.streamerosai.com",
+   "n": 46
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "esports.streamerosai.com",
+   "n": 40
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "streamerosai.com",
+   "n": 27
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "yk.streamerosai.com",
+   "n": 24
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "sable.streamerosai.com",
+   "n": 20
+  },
+  {
+   "ref_kind": "search",
+   "ref_host": "bing.com",
+   "n": 10
+  },
+  {
+   "ref_kind": "social",
+   "ref_host": "linkedin",
+   "n": 8
+  },
+  {
+   "ref_kind": "social",
+   "ref_host": "devto",
+   "n": 7
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "campus.streamerosai.com",
+   "n": 5
+  },
+  {
+   "ref_kind": "ai",
+   "ref_host": "chatgpt.com",
+   "n": 3
+  },
+  {
+   "ref_kind": "own",
+   "ref_host": "yk.streamerosai.com",
+   "n": 3
+  },
+  {
+   "ref_kind": "internal",
+   "ref_host": "spotai.streamerosai.com",
+   "n": 2
+  },
+  {
+   "ref_kind": "social",
+   "ref_host": "linkedin.com",
+   "n": 2
+  }
+ ],
+ "daily": [
+  {
+   "day": "2026-11-16",
+   "status": "real",
+   "n": 6
+  },
+  {
+   "day": "2026-11-16",
+   "status": "unclear",
+   "n": 7
+  },
+  {
+   "day": "2026-11-17",
+   "status": "real",
+   "n": 8
+  },
+  {
+   "day": "2026-11-17",
+   "status": "unclear",
+   "n": 2
+  },
+  {
+   "day": "2026-11-18",
+   "status": "real",
+   "n": 21
+  },
+  {
+   "day": "2026-11-18",
+   "status": "unclear",
+   "n": 2
+  },
+  {
+   "day": "2026-11-19",
+   "status": "real",
+   "n": 19
+  },
+  {
+   "day": "2026-11-19",
+   "status": "unclear",
+   "n": 4
+  },
+  {
+   "day": "2026-11-20",
+   "status": "real",
+   "n": 14
+  },
+  {
+   "day": "2026-11-20",
+   "status": "unclear",
+   "n": 14
+  },
+  {
+   "day": "2026-11-21",
+   "status": "real",
+   "n": 12
+  },
+  {
+   "day": "2026-11-21",
+   "status": "unclear",
+   "n": 29
+  },
+  {
+   "day": "2026-11-22",
+   "status": "real",
+   "n": 10
+  },
+  {
+   "day": "2026-11-22",
+   "status": "unclear",
+   "n": 35
+  },
+  {
+   "day": "2026-11-23",
+   "status": "real",
+   "n": 4
+  },
+  {
+   "day": "2026-11-23",
+   "status": "unclear",
+   "n": 65
+  },
+  {
+   "day": "2026-11-24",
+   "status": "real",
+   "n": 7
+  },
+  {
+   "day": "2026-11-24",
+   "status": "unclear",
+   "n": 21
+  },
+  {
+   "day": "2026-11-25",
+   "status": "real",
+   "n": 8
+  },
+  {
+   "day": "2026-11-25",
+   "status": "unclear",
+   "n": 13
+  },
+  {
+   "day": "2026-11-26",
+   "status": "real",
+   "n": 15
+  },
+  {
+   "day": "2026-11-26",
+   "status": "unclear",
+   "n": 9
+  },
+  {
+   "day": "2026-11-27",
+   "status": "real",
+   "n": 18
+  },
+  {
+   "day": "2026-11-27",
+   "status": "unclear",
+   "n": 8
+  },
+  {
+   "day": "2026-11-28",
+   "status": "real",
+   "n": 14
+  },
+  {
+   "day": "2026-11-28",
+   "status": "unclear",
+   "n": 10
+  },
+  {
+   "day": "2026-11-29",
+   "status": "bot",
+   "n": 14
+  },
+  {
+   "day": "2026-11-29",
+   "status": "real",
+   "n": 9
+  },
+  {
+   "day": "2026-11-29",
+   "status": "unclear",
+   "n": 12
+  },
+  {
+   "day": "2026-11-30",
+   "status": "bot",
+   "n": 26
+  },
+  {
+   "day": "2026-11-30",
+   "status": "real",
+   "n": 8
+  },
+  {
+   "day": "2026-11-30",
+   "status": "unclear",
+   "n": 7
+  }
+ ]
+}

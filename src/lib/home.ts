@@ -2,17 +2,18 @@ import type { CSSProperties } from "react";
 import { isFailed, isOnPurpose, isWaiting } from "./indexing";
 
 /**
- * One small palette taken from the page itself: the brand cyan, its neighbours teal, blue, indigo and a cool violet, plus amber for
- * warnings and rose for problems. Boxes keep the plain card surface; the accent only colours the top line, icon, label and
- * sparkline. `ink` is the light shade used for small text (above WCAG AA on the dark card), `line` the stroke colour.
+ * One accent only (owner's taste, 30 Nov 2026: "dark, but clean", one cyan). The old names stay so every view keeps compiling, but
+ * cyan, teal, blue, indigo and violet are now all the same cyan; amber is only for warnings and rose only for real problems.
+ * `ink` is the light shade used for small text (above WCAG AA on the card), `line` the stroke colour.
  */
 export interface Accent { rgb: string; ink: string; line: string }
+const CYAN: Accent = { rgb: "34 211 238", ink: "#67e8f9", line: "#22d3ee" };
 export const ACCENT = {
-  cyan: { rgb: "34 211 238", ink: "#67e8f9", line: "#22d3ee" },
-  teal: { rgb: "45 212 191", ink: "#5eead4", line: "#2dd4bf" },
-  blue: { rgb: "96 165 250", ink: "#93c5fd", line: "#60a5fa" },
-  indigo: { rgb: "129 140 248", ink: "#a5b4fc", line: "#818cf8" },
-  violet: { rgb: "167 139 250", ink: "#c4b5fd", line: "#a78bfa" },
+  cyan: CYAN,
+  teal: CYAN,
+  blue: CYAN,
+  indigo: CYAN,
+  violet: CYAN,
   amber: { rgb: "251 191 36", ink: "#fcd34d", line: "#fbbf24" },
   rose: { rgb: "251 113 133", ink: "#fda4af", line: "#fb7185" },
   neutral: { rgb: "148 163 184", ink: "#cbd5e1", line: "#94a3b8" },
@@ -59,26 +60,39 @@ export function reasonOf(state: string): Reason | null {
 
 export type SourceKey = "chatgpt" | "google" | "bing" | "ai" | "search" | "direct" | "social" | "own" | "other";
 export interface SourceGroup { key: SourceKey; n: number; hosts: { host: string; n: number }[] }
+
+/** AI assistants by host name. ChatGPT tags its links with utm_source=chatgpt.com and sends no referrer, so the tracker files
+    those visits under "other" with the host chatgpt.com: the host, not the kind, decides. */
+export const CHATGPT_HOST = /chatgpt|openai/i;
+export const AI_HOST = /chatgpt|openai|perplexity|gemini\.google|bard\.google|claude\.ai|copilot|deepseek|grok|meta\.ai|(^|\.)you\.com|phind|poe\.com/i;
+const KIND_GROUP: Record<string, SourceKey | null> = { ai: "ai", search: "search", direct: "direct", social: "social", own: "own", other: "other", email: "other", paid: "other", internal: null };
+
+/** Which box a referrer host belongs in. AI hosts win over their kind; Google and Bing are split out of search. */
+export function groupOf(kind: string, host: string): SourceKey | null {
+  const base = kind in KIND_GROUP ? KIND_GROUP[kind] : "other";
+  if (base === null || base === "own") return base; // moves inside a site, and links from the owner's other sites, stay as they are
+  if (CHATGPT_HOST.test(host)) return "chatgpt";
+  if (AI_HOST.test(host)) return "ai";
+  if (base === "search" && /google/i.test(host)) return "google";
+  if (base === "search" && /bing/i.test(host)) return "bing";
+  return base;
+}
+
 /**
- * Where visitors came from, from the tracker's summary: arrivals per referrer kind, with ChatGPT, Google and Bing split out of
- * their kinds by host. The host split uses the summary's top 15 referrer hosts, so a tiny source can stay inside its kind.
+ * Where visitors came from, from the tracker's summary: arrivals (pages opened from outside the site) per box. Moves inside a site
+ * are left out. The host split uses the summary's top 15 referrer hosts, so a tiny source can stay inside its kind.
+ * The boxes always add up to every arrival: sum of n = sum of kinds without "internal".
  */
 export function sourceGroups(kinds: { ref_kind: string; n: number }[], hosts: { ref_kind: string; ref_host: string; n: number }[]): SourceGroup[] {
-  const kind = (k: string) => kinds.filter((x) => x.ref_kind === k).reduce((a, x) => a + x.n, 0);
-  const pick = (k: string, re: RegExp) => hosts.filter((h) => h.ref_kind === k && re.test(h.ref_host)).map((h) => ({ host: h.ref_host, n: h.n }));
-  const sum = (l: { n: number }[]) => l.reduce((a, x) => a + x.n, 0);
-  const gpt = pick("ai", /chatgpt|openai/i), google = pick("search", /google/i), bing = pick("search", /bing/i);
-  const rest = (k: string, out: RegExp | null) => hosts.filter((h) => h.ref_kind === k && !(out && out.test(h.ref_host))).map((h) => ({ host: h.ref_host, n: h.n }));
-  const groups: SourceGroup[] = [
-    { key: "chatgpt", n: sum(gpt), hosts: gpt },
-    { key: "google", n: sum(google), hosts: google },
-    { key: "bing", n: sum(bing), hosts: bing },
-    { key: "ai", n: Math.max(0, kind("ai") - sum(gpt)), hosts: rest("ai", /chatgpt|openai/i) },
-    { key: "search", n: Math.max(0, kind("search") - sum(google) - sum(bing)), hosts: rest("search", /google|bing/i) },
-    { key: "direct", n: kind("direct"), hosts: [] },
-    { key: "social", n: kind("social"), hosts: rest("social", null) },
-    { key: "own", n: kind("own"), hosts: rest("own", null) },
-    { key: "other", n: kind("other") + kind("email") + kind("paid"), hosts: [...rest("other", null), ...rest("email", null), ...rest("paid", null)] },
-  ];
-  return groups;
+  const order: SourceKey[] = ["chatgpt", "google", "bing", "ai", "search", "direct", "social", "own", "other"];
+  const out = new Map<SourceKey, SourceGroup>(order.map((k) => [k, { key: k, n: 0, hosts: [] }]));
+  kinds.forEach((k) => { const g = k.ref_kind in KIND_GROUP ? KIND_GROUP[k.ref_kind] : "other"; if (g) out.get(g)!.n += k.n; });
+  hosts.forEach((h) => {
+    const from = h.ref_kind in KIND_GROUP ? KIND_GROUP[h.ref_kind] : "other";
+    const to = groupOf(h.ref_kind, h.ref_host);
+    if (!from || !to) return;
+    if (to !== from) { const f = out.get(from)!; const moved = Math.min(f.n, h.n); f.n -= moved; out.get(to)!.n += moved; }
+    out.get(to)!.hosts.push({ host: h.ref_host, n: h.n });
+  });
+  return order.map((k) => out.get(k)!);
 }

@@ -1,0 +1,328 @@
+{
+ "generatedAt": "2026-11-30T03:17:15.335Z",
+ "indexAt": "2026-11-30T03:17:15.335Z",
+ "index": {
+  "yk.streamerosai.com": {
+   "property": "https://yk.streamerosai.com/",
+   "inspected": 81,
+   "indexed": 80,
+   "notIndexed": 1,
+   "byState": {
+    "Discovered - currently not indexed": 1,
+    "Submitted and indexed": 80
+   },
+   "urls": [
+    [
+     "https://yk.streamerosai.com/blog/mern-stack-developer-vs-full-stack-developer/",
+     "Discovered - currently not indexed",
+     null
+    ]
+   ],
+   "sitemapNow": 81,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "campus.streamerosai.com": {
+   "property": "https://campus.streamerosai.com/",
+   "inspected": 75,
+   "indexed": 75,
+   "notIndexed": 0,
+   "byState": {
+    "Submitted and indexed": 75
+   },
+   "urls": [],
+   "sitemapNow": 75,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "streamerosai.com": {
+   "property": "https://streamerosai.com/",
+   "inspected": 92,
+   "indexed": 80,
+   "notIndexed": 12,
+   "byState": {
+    "URL is unknown to Google": 7,
+    "Discovered - currently not indexed": 3,
+    "Crawled - currently not indexed": 2,
+    "Submitted and indexed": 80
+   },
+   "urls": [
+    [
+     "https://streamerosai.com/chat-sentiment",
+     "URL is unknown to Google",
+     null
+    ],
+    [
+     "https://streamerosai.com/vs/streamerfriend",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 92,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "fitrank.streamerosai.com": {
+   "property": "https://fitrank.streamerosai.com/",
+   "inspected": 60,
+   "indexed": 59,
+   "notIndexed": 1,
+   "byState": {
+    "URL is unknown to Google": 1,
+    "Submitted and indexed": 59
+   },
+   "urls": [
+    [
+     "https://fitrank.streamerosai.com/tools/employee-skill-matrix-template/",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 60,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "spotai.streamerosai.com": {
+   "property": "https://spotai.streamerosai.com/",
+   "inspected": 174,
+   "indexed": 68,
+   "notIndexed": 106,
+   "byState": {
+    "Crawled - currently not indexed": 32,
+    "Excluded by ‘noindex’ tag": 39,
+    "Discovered - currently not indexed": 18,
+    "URL is unknown to Google": 10,
+    "New page: Google has not checked it yet": 7,
+    "Submitted and indexed": 68
+   },
+   "urls": [
+    [
+     "https://spotai.streamerosai.com/",
+     "Crawled - currently not indexed",
+     "2026-11-23"
+    ],
+    [
+     "https://spotai.streamerosai.com/about/",
+     "Crawled - currently not indexed",
+     "2026-11-25"
+    ]
+   ],
+   "sitemapNow": 174,
+   "newUnchecked": 7,
+   "droppedFromSitemap": 0
+  },
+  "tools.streamerosai.com": {
+   "property": "https://tools.streamerosai.com/",
+   "inspected": 16,
+   "indexed": 14,
+   "notIndexed": 2,
+   "byState": {
+    "URL is unknown to Google": 2,
+    "Submitted and indexed": 14
+   },
+   "urls": [
+    [
+     "https://tools.streamerosai.com/base64-decode/",
+     "URL is unknown to Google",
+     null
+    ],
+    [
+     "https://tools.streamerosai.com/privacy/",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 16,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "solar.streamerosai.com": {
+   "property": "https://solar.streamerosai.com/",
+   "inspected": 172,
+   "indexed": 8,
+   "notIndexed": 164,
+   "byState": {
+    "Crawled - currently not indexed": 59,
+    "Excluded by ‘noindex’ tag": 97,
+    "URL is unknown to Google": 3,
+    "Discovered - currently not indexed": 5,
+    "Submitted and indexed": 8
+   },
+   "urls": [
+    [
+     "https://solar.streamerosai.com/about/",
+     "Crawled - currently not indexed",
+     "2026-11-17"
+    ],
+    [
+     "https://solar.streamerosai.com/contact/",
+     "Crawled - currently not indexed",
+     "2026-11-23"
+    ]
+   ],
+   "sitemapNow": 172,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "calc.streamerosai.com": {
+   "property": "https://calc.streamerosai.com/",
+   "inspected": 29,
+   "indexed": 6,
+   "notIndexed": 23,
+   "byState": {
+    "Crawled - currently not indexed": 7,
+    "URL is unknown to Google": 7,
+    "Discovered - currently not indexed": 9,
+    "Submitted and indexed": 6
+   },
+   "urls": [
+    [
+     "https://calc.streamerosai.com/hourly-paycheck-calculator/",
+     "Crawled - currently not indexed",
+     "2026-11-15"
+    ],
+    [
+     "https://calc.streamerosai.com/pay-raise-calculator/",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 29,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "images.streamerosai.com": {
+   "property": "https://images.streamerosai.com/",
+   "inspected": 19,
+   "indexed": 11,
+   "notIndexed": 8,
+   "byState": {
+    "Discovered - currently not indexed": 2,
+    "URL is unknown to Google": 6,
+    "Submitted and indexed": 11
+   },
+   "urls": [
+    [
+     "https://images.streamerosai.com/jpeg-compressor/",
+     "Discovered - currently not indexed",
+     null
+    ],
+    [
+     "https://images.streamerosai.com/png-to-jpg/",
+     "Discovered - currently not indexed",
+     null
+    ]
+   ],
+   "sitemapNow": 19,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "math.streamerosai.com": {
+   "property": "https://math.streamerosai.com/",
+   "inspected": 23,
+   "indexed": 9,
+   "notIndexed": 14,
+   "byState": {
+    "Crawled - currently not indexed": 12,
+    "Discovered - currently not indexed": 2,
+    "Submitted and indexed": 9
+   },
+   "urls": [
+    [
+     "https://math.streamerosai.com/",
+     "Crawled - currently not indexed",
+     "2026-11-12"
+    ],
+    [
+     "https://math.streamerosai.com/percentage-calculator/",
+     "Crawled - currently not indexed",
+     "2026-11-20"
+    ]
+   ],
+   "sitemapNow": 23,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "exams.streamerosai.com": {
+   "property": "https://exams.streamerosai.com/",
+   "inspected": 28,
+   "indexed": 11,
+   "notIndexed": 17,
+   "byState": {
+    "Crawled - currently not indexed": 15,
+    "Discovered - currently not indexed": 1,
+    "Excluded by ‘noindex’ tag": 1,
+    "Submitted and indexed": 11
+   },
+   "urls": [
+    [
+     "https://exams.streamerosai.com/",
+     "Crawled - currently not indexed",
+     "2026-11-23"
+    ],
+    [
+     "https://exams.streamerosai.com/about/",
+     "Crawled - currently not indexed",
+     "2026-11-21"
+    ]
+   ],
+   "sitemapNow": 28,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "esports.streamerosai.com": {
+   "property": "https://esports.streamerosai.com/",
+   "inspected": 89,
+   "indexed": 17,
+   "notIndexed": 72,
+   "byState": {
+    "Crawled - currently not indexed": 39,
+    "URL is unknown to Google": 9,
+    "Discovered - currently not indexed": 24,
+    "Submitted and indexed": 17
+   },
+   "urls": [
+    [
+     "https://esports.streamerosai.com/",
+     "Crawled - currently not indexed",
+     "2026-11-29"
+    ],
+    [
+     "https://esports.streamerosai.com/tools/",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 89,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  },
+  "sable.streamerosai.com": {
+   "property": "https://sable.streamerosai.com/",
+   "inspected": 18,
+   "indexed": 14,
+   "notIndexed": 4,
+   "byState": {
+    "Discovered - currently not indexed": 2,
+    "URL is unknown to Google": 2,
+    "Submitted and indexed": 14
+   },
+   "urls": [
+    [
+     "https://sable.streamerosai.com/features/add-money/",
+     "Discovered - currently not indexed",
+     null
+    ],
+    [
+     "https://sable.streamerosai.com/features/accounts/",
+     "URL is unknown to Google",
+     null
+    ]
+   ],
+   "sitemapNow": 18,
+   "newUnchecked": 0,
+   "droppedFromSitemap": 0
+  }
+ },
+ "reconciledAt": "2026-11-30T14:10:21.982Z"
+}

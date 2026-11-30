@@ -1,0 +1,38 @@
+{
+ "generatedAt": "2026-11-30T10:00:00.000Z",
+ "days": 28,
+ "site": "",
+ "rows": [],
+ "bySite": [
+  {
+   "site": "yk.streamerosai.com",
+   "n": 3,
+   "won": 0
+  },
+  {
+   "site": "streamerosai.com",
+   "n": 1,
+   "won": 0
+  }
+ ],
+ "byForm": [
+  {
+   "site": "yk.streamerosai.com",
+   "form": "contact",
+   "n": 3
+  },
+  {
+   "site": "streamerosai.com",
+   "form": "feedback",
+   "n": 1
+  }
+ ],
+ "bySource": [],
+ "daily": [],
+ "byStatus": [
+  {
+   "status": "new",
+   "n": 4
+  }
+ ]
+}

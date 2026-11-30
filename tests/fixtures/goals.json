@@ -1,0 +1,172 @@
+{
+ "generatedAt": "2026-11-30T14:11:09.640Z",
+ "days": 28,
+ "types": [
+  {
+   "goal": "whatsapp",
+   "n": 0,
+   "people": 0,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "email",
+   "n": 0,
+   "people": 0,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "phone",
+   "n": 0,
+   "people": 0,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "form",
+   "n": 16,
+   "people": 5,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "named",
+   "n": 0,
+   "people": 0,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "download",
+   "n": 8,
+   "people": 8,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "store",
+   "n": 0,
+   "people": 0,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "product",
+   "n": 11,
+   "people": 11,
+   "prevN": 0,
+   "prevPeople": 0
+  },
+  {
+   "goal": "github",
+   "n": 1,
+   "people": 1,
+   "prevN": 0,
+   "prevPeople": 0
+  }
+ ],
+ "sites": [
+  {
+   "site": "yk.streamerosai.com",
+   "people": 208,
+   "converters": 9,
+   "goals": 12,
+   "byGoal": {
+    "download": 6,
+    "form": 2,
+    "github": 1,
+    "product": 3
+   }
+  },
+  {
+   "site": "streamerosai.com",
+   "people": 104,
+   "converters": 10,
+   "goals": 12,
+   "byGoal": {
+    "download": 1,
+    "form": 3,
+    "product": 8
+   }
+  },
+  {
+   "site": "esports.streamerosai.com",
+   "people": 53,
+   "converters": 1,
+   "goals": 11,
+   "byGoal": {
+    "form": 11
+   }
+  },
+  {
+   "site": "spotai.streamerosai.com",
+   "people": 3,
+   "converters": 1,
+   "goals": 1,
+   "byGoal": {
+    "download": 1
+   }
+  },
+  {
+   "site": "campus.streamerosai.com",
+   "people": 17,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "solar.streamerosai.com",
+   "people": 13,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "fitrank.streamerosai.com",
+   "people": 7,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "sable.streamerosai.com",
+   "people": 5,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "exams.streamerosai.com",
+   "people": 3,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "images.streamerosai.com",
+   "people": 2,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "calc.streamerosai.com",
+   "people": 1,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  },
+  {
+   "site": "tools.streamerosai.com",
+   "people": 1,
+   "converters": 0,
+   "goals": 0,
+   "byGoal": {}
+  }
+ ],
+ "daily": [],
+ "pages": [],
+ "sources": [],
+ "recent": []
+}
