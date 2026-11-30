@@ -143,7 +143,8 @@ function Header() {
 }
 
 const NAV_SECTIONS: [string, string[]][] = [
-  ["Reports", ["home", "watch", "changes", "visitors", "sources", "pages", "audience", "leads", "live"]],
+  ["Reports", ["home", "watch", "changes", "visitors", "sources", "pages", "audience", "live"]],
+  ["Leads and messages", ["leads", "forms", "feedback"]],
   ["Search and ads", ["search", "bing", "clarity", "rankings", "ads"]],
   ["Manage", ["fix", "jobs", "tools", "help"]],
 ];
@@ -234,7 +235,7 @@ function TopBar() {
                 {inMore && under}
               </button>
               {menu && (
-                <div className="topmenu-panel absolute right-[-16px] top-[calc(100%+18px)] grid w-[760px] grid-cols-3 gap-2 rounded-2xl bg-[#171b22] p-2.5 before:absolute before:inset-x-0 before:-top-[18px] before:h-[18px] before:content-['']">
+                <div className="topmenu-panel absolute right-[-16px] top-[calc(100%+18px)] grid w-[min(960px,calc(100vw-48px))] grid-cols-4 gap-2 rounded-2xl bg-[#171b22] p-2.5 before:absolute before:inset-x-0 before:-top-[18px] before:h-[18px] before:content-['']">
                   <MenuColumns onPick={() => setMenu(false)} />
                 </div>
               )}

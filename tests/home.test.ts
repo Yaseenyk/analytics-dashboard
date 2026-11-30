@@ -34,3 +34,15 @@ describe("index reasons", () => {
     expect(reasonOf("Submitted and indexed")).toBeNull();
   });
 });
+
+import { sourceGroups } from "../src/lib/home";
+describe("where visitors came from", () => {
+  it("splits ChatGPT, Google and Bing out of their kinds and keeps the rest in the kind", () => {
+    const g = sourceGroups(
+      [{ ref_kind: "ai", n: 5 }, { ref_kind: "search", n: 20 }, { ref_kind: "direct", n: 9 }, { ref_kind: "internal", n: 99 }, { ref_kind: "email", n: 1 }, { ref_kind: "other", n: 2 }],
+      [{ ref_kind: "ai", ref_host: "chatgpt.com", n: 3 }, { ref_kind: "ai", ref_host: "perplexity.ai", n: 2 }, { ref_kind: "search", ref_host: "www.google.com", n: 15 }, { ref_kind: "search", ref_host: "www.bing.com", n: 4 }],
+    );
+    const by = Object.fromEntries(g.map((x) => [x.key, x.n]));
+    expect(by).toMatchObject({ chatgpt: 3, ai: 2, google: 15, bing: 4, search: 1, direct: 9, other: 3 });
+  });
+});

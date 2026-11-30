@@ -14,6 +14,6 @@ export const GA_NEEDS: Record<string, string[]> = {
   ads: ["adsCampaigns"],
 };
 /** Screens that read Search Console. */
-export const GSC_TABS = new Set(["home", "visitors", "search", "rankings"]);
+export const GSC_TABS = new Set(["home", "visitors", "search", "rankings", "changes"]);
 
 export const scopeFor = (tab: string, site: string): Scope => ({ ga: GA_NEEDS[tab], site });

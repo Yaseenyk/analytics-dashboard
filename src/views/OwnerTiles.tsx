@@ -90,10 +90,10 @@ export default function OwnerTiles({ sum, goals }: { sum: Summary | null; goals:
           big={ai.pulseN !== null ? n(ai.pulseN) : ai.gaN !== null ? n(ai.gaN) : <Wait />}
           small={ai.pulseN !== null ? `${ai.names.length ? ai.names.join(", ") : "ChatGPT, Gemini, Perplexity…"}${ai.gaN !== null ? ` · Google Analytics ${n(ai.gaN)}` : ""}` : "Links clicked in ChatGPT, Gemini, Perplexity…"}
           note="People who clicked a link inside an AI answer. Searches inside ChatGPT itself cannot be seen." />
-        <Tile href="/leads/" accent={ACCENT.sky} icon="leads" title="Forms submitted"
+        <Tile href="/forms/" accent={ACCENT.sky} icon="leads" title="Forms submitted"
           big={formsInbox !== null ? n(formsInbox) : formsTracker !== null ? n(formsTracker) : <Wait />}
           small={formsInbox !== null ? `Saved in your form inbox, all sites${gaLeads !== null ? ` · GA ${n(gaLeads)}` : ""}` : locked ? `Sends the tracker saw · ${lockNote} for the inbox` : "Loading the inbox…"} />
-        <Tile href="/leads/" accent={ACCENT.yellow} icon="help" title="Feedback sent"
+        <Tile href="/feedback/" accent={ACCENT.yellow} icon="help" title="Feedback sent"
           big={locked ? <Muted>Locked</Muted> : feedback === null ? <Wait /> : `${n(feedback)}${capped ? "+" : ""}`}
           small={locked ? lockNote : esOn ? `Esports app ${n(esFeedback)}${capped ? "+" : ""} · esports contact ${n(esContacts)}${feedbackForms ? ` · forms ${n(feedbackForms)}` : ""}` : feedbackForms ? `Feedback forms ${n(feedbackForms)}` : "Only Esports Hub collects feedback"} />
         <Tile href="/watch/" accent={ACCENT.indigo} icon="pages" title="streamerOS downloads"

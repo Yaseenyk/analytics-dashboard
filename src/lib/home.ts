@@ -61,3 +61,29 @@ export function reasonOf(state: string): Reason | null {
   if (/unknown/i.test(state)) return "unknown";
   return null;
 }
+
+export type SourceKey = "chatgpt" | "google" | "bing" | "ai" | "search" | "direct" | "social" | "own" | "other";
+export interface SourceGroup { key: SourceKey; n: number; hosts: { host: string; n: number }[] }
+/**
+ * Where visitors came from, from the tracker's summary: arrivals per referrer kind, with ChatGPT, Google and Bing split out of
+ * their kinds by host. The host split uses the summary's top 15 referrer hosts, so a tiny source can stay inside its kind.
+ */
+export function sourceGroups(kinds: { ref_kind: string; n: number }[], hosts: { ref_kind: string; ref_host: string; n: number }[]): SourceGroup[] {
+  const kind = (k: string) => kinds.filter((x) => x.ref_kind === k).reduce((a, x) => a + x.n, 0);
+  const pick = (k: string, re: RegExp) => hosts.filter((h) => h.ref_kind === k && re.test(h.ref_host)).map((h) => ({ host: h.ref_host, n: h.n }));
+  const sum = (l: { n: number }[]) => l.reduce((a, x) => a + x.n, 0);
+  const gpt = pick("ai", /chatgpt|openai/i), google = pick("search", /google/i), bing = pick("search", /bing/i);
+  const rest = (k: string, out: RegExp | null) => hosts.filter((h) => h.ref_kind === k && !(out && out.test(h.ref_host))).map((h) => ({ host: h.ref_host, n: h.n }));
+  const groups: SourceGroup[] = [
+    { key: "chatgpt", n: sum(gpt), hosts: gpt },
+    { key: "google", n: sum(google), hosts: google },
+    { key: "bing", n: sum(bing), hosts: bing },
+    { key: "ai", n: Math.max(0, kind("ai") - sum(gpt)), hosts: rest("ai", /chatgpt|openai/i) },
+    { key: "search", n: Math.max(0, kind("search") - sum(google) - sum(bing)), hosts: rest("search", /google|bing/i) },
+    { key: "direct", n: kind("direct"), hosts: [] },
+    { key: "social", n: kind("social"), hosts: rest("social", null) },
+    { key: "own", n: kind("own"), hosts: rest("own", null) },
+    { key: "other", n: kind("other") + kind("email") + kind("paid"), hosts: [...rest("other", null), ...rest("email", null), ...rest("paid", null)] },
+  ];
+  return groups;
+}

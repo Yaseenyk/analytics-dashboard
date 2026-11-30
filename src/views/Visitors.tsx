@@ -1,30 +1,35 @@
 "use client";
 
+import { SiteIndexTable } from "./HomeIndex";
 import Link from "next/link";
 import { useMemo } from "react";
-import { COLORS, SITES, SITE_HOSTS, STREAMS, gscProperty } from "@/lib/config";
+import { SITES, SITE_HOSTS, STREAMS, gscProperty } from "@/lib/config";
 import { useBing, useClarity, useGA, useGSC, useLive } from "@/lib/data";
 import { bingTotals, group, gscTotals, hasGA, n, rep, sum } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
 import { liveAge, peopleByHost } from "@/lib/today";
 import { Icon } from "@/components/ui";
+import { ACCENT, tint, type Accent } from "@/lib/home";
 
 const LOOK: Record<string, [string, number]> = { "/sources/": ["audience", 0], "/search/": ["search", 3], "/bing/": ["search", 4], "/clarity/": ["live", 5], "/pages/": ["pages", 1], "/leads/": ["leads", 2], "/audience/": ["audience", 6], "/live/": ["live", 7] };
 
+const BOX_ACCENT: Accent[] = [ACCENT.violet, ACCENT.blue, ACCENT.pink, ACCENT.orange, ACCENT.sky, ACCENT.emerald, ACCENT.amber, ACCENT.green];
 function Box({ href, title, tag, value, note }: { href: string; title: string; tag: string; value: string; note: string }) {
   const [icon, c] = LOOK[href] ?? ["pages", 0];
-  const color = COLORS[c % COLORS.length];
+  const a = BOX_ACCENT[c % BOX_ACCENT.length];
   return (
-    <Link href={href} className="card flex flex-col !border-transparent !p-4 active:bg-card2">
-      <span className="flex items-center justify-between gap-2">
-        <span className="grid h-9 w-9 flex-none place-items-center rounded-xl" style={{ background: `color-mix(in srgb, ${color} 18%, transparent)`, color }}><Icon name={icon} className="h-[18px] w-[18px]" /></span>
-        <Icon name="chevron" className="h-4 w-4 flex-none -rotate-90 text-dim" />
-      </span>
-      <span className="mt-3 font-mono text-[10px] uppercase tracking-wider text-dim">{tag}</span>
-      <span className="mt-0.5 text-[13.5px] font-semibold">{title}</span>
-      <span className="mt-1.5 text-[24px] font-bold leading-tight tracking-tight">{value}</span>
-      <span className="mt-0.5 text-[12px] leading-snug text-dim">{note}</span>
-    </Link>
+    <div style={tint(a)} className="min-w-0">
+      <Link href={href} className="tint card flex h-full flex-col !p-4">
+        <span className="flex items-center justify-between gap-2">
+          <span className="tint-chip grid h-9 w-9 flex-none place-items-center rounded-xl"><Icon name={icon} className="h-[18px] w-[18px]" /></span>
+          <Icon name="chevron" className="h-4 w-4 flex-none -rotate-90 text-dim" />
+        </span>
+        <span className="tint-ink mt-3 font-mono text-[10px] uppercase tracking-wider">{tag}</span>
+        <span className="mt-0.5 text-[13.5px] font-semibold">{title}</span>
+        <span className="mt-1.5 text-[24px] font-bold leading-tight tracking-tight">{value}</span>
+        <span className="mt-0.5 text-[12px] leading-snug text-dim">{note}</span>
+      </Link>
+    </div>
   );
 }
 
@@ -59,6 +64,7 @@ export default function Visitors() {
 
   return (
     <>
+      <SiteIndexTable />
       <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
         <Box href="/sources/" tag="Google Analytics" title="People" value={dash(m.people)} note={m.visits === null ? "Where they came from" : `${n(m.visits)} visits. Tap for sources`} />
         <Box href="/search/" tag="Search Console" title="Google clicks" value={m.gsc ? n(m.gsc.clicks) : "–"} note={m.gsc ? `${n(m.gsc.impr)} times shown in Google` : "Searches and pages"} />
@@ -69,6 +75,7 @@ export default function Visitors() {
         <Box href="/audience/" tag="Google Analytics" title="Countries" value="Map" note="Where visitors are, and how they behave" />
         <Box href="/live/" tag="Google Analytics" title="Online now" value={dash(m.online)} note={`People on the sites, ${liveAge(live?.generatedAt)}`} />
       </div>
+
 
       <section aria-labelledby="each-h">
         <div className="mb-2 flex items-baseline justify-between gap-2 px-1">

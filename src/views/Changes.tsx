@@ -6,6 +6,8 @@ import { useChanges, useGSC, useHistory, useOptimizer } from "@/lib/data";
 import { readChanges, type Reading, type Verdict } from "@/lib/changes";
 import { Card, Sk } from "@/components/ui";
 import { DataTable } from "@/components/DataTable";
+import { useFilters } from "@/lib/filters";
+import { GoogleSearchBlock } from "./GoogleSearchBlock";
 
 const VERDICT: Record<Verdict, string> = { helped: "✓ Helped", hurt: "✗ Hurt", "no-effect": "– No clear effect", "too-early": "… Too early" };
 const TONE: Record<Verdict, string> = { helped: "text-good", hurt: "text-bad", "no-effect": "text-ink", "too-early": "text-dim" };
@@ -28,20 +30,19 @@ export default function Changes() {
   const hist = useHistory().data;
   const opt = useOptimizer().data;
 
-  const readings = useMemo<Reading[] | null>(() => (log && gsc ? readChanges(log, gsc, hist ?? []) : null), [log, gsc, hist]);
+  const f = useFilters();
+  const all = useMemo<Reading[] | null>(() => (log && gsc ? readChanges(log, gsc, hist ?? []) : null), [log, gsc, hist]);
+  // with one site picked, only the changes that touched it
+  const readings = useMemo(() => (all && f.site !== "all" ? all.filter((r) => r.change.hosts.includes(f.site)) : all), [all, f.site]);
   const count = (v: Verdict) => (readings ?? []).filter((r) => r.verdict === v).length;
-  const frozen = !!log?.freezeUntil && new Date().toISOString().slice(0, 10) < log.freezeUntil;
   const experiments = (opt?.experiments ?? []).filter((e) => e.status === "live" || e.status === "done" || e.status === "proposed");
 
-  if (!log) return <div className="space-y-4"><Sk w="100%" h={84} /><Sk w="100%" h={160} /></div>;
+  if (!log) return <div className="space-y-4"><GoogleSearchBlock /><Sk w="100%" h={84} /><Sk w="100%" h={160} /></div>;
 
   return (
     <div className="space-y-4">
-      {log.freezeUntil && (
-        <Card title={frozen ? `Frozen until ${shortDate(log.freezeUntil)}` : "Freeze is over"}>
-          <p className="sub mt-2">{log.freezeNote}</p>
-        </Card>
-      )}
+      <GoogleSearchBlock />
+      <h2 className="m-0 px-1 pt-2 text-[15px] font-semibold tracking-tight">What our changes did{f.site === "all" ? "" : ` · ${SITES[f.site]}`}</h2>
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
         {tile("Helped", count("helped"), "pages in Google or impressions up", count("helped") ? "text-good" : "")}

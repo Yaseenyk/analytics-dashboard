@@ -1,5 +1,6 @@
 "use client";
 
+import { WatchSources } from "./WatchSources";
 import Boundary from "@/components/Boundary";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { SITE_HOSTS } from "@/lib/config";
@@ -277,10 +278,10 @@ const vs = (cur: number, prev: number) => {
   return d === 0 ? "same as before" : `${d > 0 ? "▲" : "▼"} ${Math.abs(d)} vs before`;
 };
 const tile = (label: string, value: string, sub: string, color: string, tone: "up" | "down" | "" = "") => (
-  <div key={label} className="card flex flex-col !p-3.5">
-    <div className="flex items-center gap-1.5 text-[12.5px] text-mute"><i className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} /><span className="truncate">{label}</span></div>
-    <div className="mt-2 text-[28px] font-semibold leading-none tracking-tight">{value}</div>
-    <div className={`mt-2 truncate text-[12px] leading-4 ${tone === "up" ? "text-good" : tone === "down" ? "text-bad" : "text-dim"}`}>{sub}</div>
+  <div key={label} className="card flex flex-col !px-3 !py-2.5">
+    <div className="flex items-center gap-1.5 text-[11.5px] text-mute"><i className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} /><span className="truncate">{label}</span></div>
+    <div className="mt-1 text-[19px] font-semibold leading-none tracking-tight">{value}</div>
+    <div className={`mt-1 truncate text-[11px] leading-4 ${tone === "up" ? "text-good" : tone === "down" ? "text-bad" : "text-dim"}`}>{sub}</div>
   </div>
 );
 const tone = (cur: number, prev: number) => (cur > prev ? "up" : cur < prev ? "down" : "");
@@ -347,7 +348,8 @@ export default function Watch() {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
+      {!err && <WatchSources sum={sum} days={days} />}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {sum ? (
           <>
             {tile("Real people", n(counts.real + counts.unclear), `${n(counts.real)} interacted`, COLOR.real, c ? tone(c.real, c.prevReal) : "")}
@@ -358,7 +360,7 @@ export default function Watch() {
         ) : err ? (
           <p className="sub col-span-2">Cannot reach the tracker right now.</p>
         ) : (
-          <><Sk w="100%" h={84} /><Sk w="100%" h={84} /><Sk w="100%" h={84} /><Sk w="100%" h={84} /></>
+          <><Sk w="100%" h={62} /><Sk w="100%" h={62} /><Sk w="100%" h={62} /><Sk w="100%" h={62} /></>
         )}
       </div>
       <details className="group px-1 [&_summary::-webkit-details-marker]:hidden">
