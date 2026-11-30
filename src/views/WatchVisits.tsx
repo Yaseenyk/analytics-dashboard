@@ -47,7 +47,8 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
   const params = useMemo(() => ({ limit, site: f.site === "all" ? undefined : f.site, who: bots ? undefined : "people", r: bump || undefined }), [limit, f.site, bots, bump]);
   const { data, err, detail } = usePulse<FeedRow[]>("/v/feed", params, { key: keyStr, enabled: !!keyStr });
   const since = Date.now() - days * 864e5;
-  const inRange = data ? data.filter((r) => r.last >= since) : null;
+  // newest first by the time the visit started, which is the time each card shows (the tracker sends them by last activity)
+  const inRange = data ? data.filter((r) => r.last >= since).sort((a, b) => b.ts - a.ts) : null;
   const rows = inRange ? inRange.slice(0, shown) : null;
   const more = !!inRange && (inRange.length > shown || (data!.length >= limit && inRange.length === data!.length && limit < 200));
 
