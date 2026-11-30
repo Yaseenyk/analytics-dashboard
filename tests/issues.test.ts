@@ -169,10 +169,10 @@ describe("words and navigation", () => {
     expect(termOf("nope")).toBeNull();
   });
   it("every page belongs to a group, the bar has four places, and nothing is lost", () => {
-    expect(GROUPS.map((g) => g.id)).toEqual(["home", "visitors", "todo", "more"]);
+    expect(GROUPS.map((g) => g.id)).toEqual(["home", "watch", "search", "more"]);
     TABS.forEach((t) => expect(GROUPS.map((g) => g.id), t.id).toContain(t.group));
     GROUPS.forEach((g) => expect(tabsOf(g.id).length, g.id).toBeGreaterThan(0));
-    expect(TABS.map((t) => t.href)).toEqual(expect.arrayContaining(["/", "/visitors/", "/sources/", "/pages/", "/audience/", "/leads/", "/live/", "/search/", "/bing/", "/clarity/", "/rankings/", "/ads/", "/fix/", "/jobs/", "/tools/", "/help/"]));
+    expect(TABS.map((t) => t.href)).toEqual(expect.arrayContaining(["/", "/watch/", "/pages/", "/audience/", "/leads/", "/live/", "/search/", "/clarity/", "/rankings/", "/ads/", "/fix/", "/jobs/", "/tools/", "/help/"]));
     TABS.forEach((t) => expect(t.what.length, t.id).toBeGreaterThan(20));
   });
 });

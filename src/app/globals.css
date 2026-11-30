@@ -184,3 +184,4 @@ body { overflow-x: clip; max-width: 100%; }
 .burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
 .burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
 .topmenu-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px var(--line2), 0 30px 60px -20px rgba(0, 0, 0, .9); }
+.topbar.no-line { box-shadow: none; }

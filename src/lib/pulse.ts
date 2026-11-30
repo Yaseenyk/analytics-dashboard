@@ -15,7 +15,7 @@ const KEY_STORE = "pulse-key";
 export type Status = "real" | "unclear" | "bot";
 // "unclear" is a real person who did not interact: no interaction is not evidence of a bot (owner's decision, 24 Nov 2026).
 export const STATUS_LABEL: Record<Status, string> = { real: "Real, interacted", unclear: "Real, no interaction", bot: "Known bots" };
-export const STATUS_ONE: Record<Status, string> = { real: "Real", unclear: "Real · no interaction", bot: "Bot" };
+export const STATUS_ONE: Record<Status, string> = { real: "Interacted", unclear: "Only looked", bot: "Bot" };
 export const STATUS_HELP: Record<Status, string> = {
   real: "A person scrolled, clicked, tapped or typed on the page.",
   unclear: "A visitor with no sign of being a bot who did not tap, scroll or type: they left quickly or only looked. Counted as a person.",

@@ -7,7 +7,7 @@ import { GA_NEEDS, GSC_TABS } from "@/lib/sections";
 import { Icon } from "@/components/ui";
 
 /** Screens that show the live visitor count (it comes from Google Analytics' realtime report). */
-const LIVE_TABS = new Set(["home", "live"]);
+const LIVE_TABS = new Set(["live"]); // Home reads online now from our tracker, not this Google report
 
 const age = (ms: number) => {
   const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
@@ -74,7 +74,7 @@ export default function SavedChips({ tab }: { tab: string }) {
   }
   const oldest = sources.every((x) => x.at) ? Math.min(...sources.map((x) => x.at as number)) : null;
   return (
-    <section aria-label="Data" className="mt-4 flex min-h-[44px] items-center gap-3 rounded-xl border border-line bg-card px-3 py-1.5">
+    <section aria-label="Data" className="mt-2 flex min-h-[36px] items-center gap-3">
       <ul className="m-0 flex min-w-0 flex-1 list-none flex-wrap items-center gap-x-3 gap-y-1 p-0">
         {sources.map((x) => (
           <li key={x.k} className="flex items-center gap-1.5 text-[12px] text-mute" title={x.at ? `${x.name}: saved ${age(x.at)}` : `${x.name}: not saved yet`}>
@@ -88,7 +88,7 @@ export default function SavedChips({ tab }: { tab: string }) {
         onClick={refreshAll}
         disabled={!!busy}
         aria-label={`Refresh ${sources.map((x) => x.name).join(", ")}${f.site === "all" ? "" : ` for ${f.site}`}`}
-        className="inline-flex h-8 flex-none items-center gap-1.5 rounded-md border border-line px-2.5 text-[12.5px] font-medium text-mute hover:border-line2 hover:text-ink disabled:opacity-60"
+        className="inline-flex h-9 flex-none items-center gap-1.5 rounded-lg border border-line bg-card px-3 text-[13px] font-medium text-ink hover:border-line2 hover:text-ink disabled:opacity-60"
       >
         <Icon name="refresh" className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} />
         {busy ? "Wait" : "Refresh"}

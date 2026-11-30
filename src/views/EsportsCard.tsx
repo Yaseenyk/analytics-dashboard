@@ -3,10 +3,12 @@
 import { useMemo, type ReactNode } from "react";
 import { usePulse, useKey } from "@/lib/pulse";
 import { useFilters } from "@/lib/filters";
-import { Card, Empty, Kpi } from "@/components/ui";
+import { Empty, Kpi } from "@/components/ui";
 import { DataTable } from "@/components/DataTable";
 import { cols2, grid4 } from "./kit";
 import { SectionHead } from "./FormInbox";
+import { Section } from "./homekit";
+import { SubmissionCard, istTime } from "./inboxkit";
 
 interface EsportsFile {
   days: number;
@@ -19,7 +21,7 @@ interface EsportsFile {
 }
 const DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };
 const note = (t: ReactNode) => <p className="mt-1 text-[12px] leading-snug text-dim">{t}</p>;
-const when = (d: Date) => d.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+const when = (d: Date) => istTime(d);
 
 /**
  * Esports Hub: sign-ups and what people send from inside the app, read from the app's own database. Same key as the
@@ -51,28 +53,20 @@ export function EsportsCard({ part = "all" }: { part?: "all" | "signups" | "feed
     />
   );
   const feedbackCard = (
-    <Card title="Feedback from the Esports Hub app" note="The report button and contact form inside Esports Hub save here, never to email. Newest first.">
+    <Section title="Feedback from the Esports Hub app" note="Esports database · newest first" id="es-feedback">
+      <p className="m-0 px-1 text-[12.5px] leading-snug text-dim">The report button and contact form inside Esports Hub save here, never to email.</p>
       {items.length ? (
-        <ul className="mt-2 divide-y divide-white/[.06]">
+        <ul className="m-0 list-none space-y-2.5 p-0">
           {items.map((x) => (
-            <li key={x.tag + x.id} className="py-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[11.5px] font-semibold uppercase tracking-wide text-brand">{x.tag}</span>
-                {x.status && <span className="rounded-full bg-white/[.07] px-2 py-0.5 text-[11.5px] font-semibold text-mute">{x.status}</span>}
-                <span className="min-w-0 [overflow-wrap:anywhere] text-[12.5px] text-mute">Esports Hub · {x.where}</span>
-                <span className="ml-auto flex-none text-[12px] text-dim">{when(x.at)}</span>
-              </div>
-              <p className="mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-ink">{x.text}</p>
-              <p className="mt-1 text-[12.5px] text-dim">
-                {x.email ? <a className="text-brand underline" href={`mailto:${x.email}`}>{x.email}</a> : x.contact ? `Contact: ${x.contact}` : "No contact left, so it cannot be answered."}
-              </p>
-            </li>
+            <SubmissionCard key={x.tag + x.id} title={<span className="capitalize">{x.tag}</span>} sub={`Esports Hub · ${x.where}`} status={x.status} at={x.at}
+              message={x.text}
+              contact={x.email ? <a className="text-brand underline" href={`mailto:${x.email}`}>{x.email}</a> : x.contact ? `Contact: ${x.contact}` : "No contact left, so it cannot be answered."} />
           ))}
         </ul>
       ) : (
         <Empty msg={data ? "No feedback in this period." : err ? "Could not reach the esports numbers. Reload to try again." : "Loading…"} />
       )}
-    </Card>
+    </Section>
   );
   if (part === "feedback") return feedbackCard;
   return (

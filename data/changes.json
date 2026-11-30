@@ -767,6 +767,17 @@
       ],
       "detail": "Owner said the phone view was messy, names were cut off, data was wrong and colours did not match. Home is now four blocks: Today (online now, visited today), the period (people, visits, AI visits from our tracker; Google clicks from Search Console), your actions (reached a goal, forms from the inbox, feedback, esports sign-ups, downloads, WhatsApp) and one Google indexing card that adds up (in Google + not in Google + left out on purpose = sitemap pages; dropped-out pages shown as part of not in Google), plus the per-site table with a Left out column. Google Analytics no longer feeds any Home tile; its numbers stay on All visitor numbers with a line saying why they are higher. Every tile names its source and range. ChatGPT visits tagged utm_source=chatgpt.com (filed as other) now count as ChatGPT, so the AI tile shows 62, not 3. Reached a goal has one meaning and one number on Home and Watch (Watch Took action removed). Needs a look tile removed. Watch shows sources, real people = interacted + only looked + bots, online now, reached a goal and the newest 5 alerts; everything else is folded and only loads when opened. Tables on a phone stack each row instead of hiding columns off-screen; titles wrap instead of ending in an ellipsis. Style: flat navy background, no glow, grid, rings or coloured top lines; cyan accent, amber warnings, rose problems and bots. Logic in src/lib/numbers.ts with tests/numbers.test.ts on real saved files.",
       "expect": "The owner reads every number once, with no two screens disagreeing; the phone Watch page is about three screens tall."
+    },
+    {
+      "id": "2026-11-30-dashboard-menu-merge-sticky",
+      "date": "2026-11-30",
+      "title": "Dashboard: Home leads with Search Console, sticky filters and Refresh, Watch holds all tracker data, Overview/Sources/Bing merged, phone-friendly Forms, Feedback and Leads",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Home: no title; order is Google Search Console (clicks, impressions, click rate, position with compare arrows, top 5 searches and pages), Our tracker (online now, visited today, people, visits, AI visits, reached a goal, then forms, feedback, sign-ups, downloads, WhatsApp), Not indexed in Google (reconciled card), Pages in Google by site. The filter row, data status and Refresh are one sticky block under the top bar. The horizontal sub-tab row is gone (every page is in the top menu and the phone menu). Menu order: Home, Watch, Search, then Leads, Forms, Feedback, To do, Top pages and the rest, What worked last; phone bar Home, Watch, Search, More. Watch: Every visit (newest 10, Show more, bots hidden by default, India time, tap for steps; key needed as before; no polling) after the real people card, which links to it; an Every source site table in Pages and sources; a folded Other trackers section with the Google Analytics and Clarity numbers and the Google Analytics source tables. Overview (/visitors/) and Sources (/sources/) removed and now open Watch; Bing is a section of Search (/bing/ opens it). Forms, Feedback and Leads: one card per submission with a status chip (cyan new, teal replied, amber pending, rose spam), India time, wrapped messages, wrapping filters, a stacked unlock box on phones.",
+      "expect": "The owner finds Google search first on Home, all tracker data in one place (Watch), and can read forms on a phone."
     }
   ]
 }

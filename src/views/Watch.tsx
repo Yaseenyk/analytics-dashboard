@@ -14,6 +14,8 @@ import { Card, Icon, Sk } from "@/components/ui";
 import { reachedGoal, trackerTotals, type TrackerTotals } from "@/lib/numbers";
 import { splitPeople } from "@/lib/home";
 import { Fold, Grid, Tile } from "./homekit";
+import { EveryVisit } from "./WatchVisits";
+import OtherTrackers from "./OtherTrackers";
 import { AlertsCard, Broken, CrossCheck, Flow, Landing, PagesDeep, SourceQuality, When } from "./WatchDeep";
 import { GoalsCard } from "./WatchGoals";
 import { Badge, CLICK_LABEL, COLOR, KIND_LABEL, ORDER, Rows, ago, offset, say, secs, site, when } from "./watchkit";
@@ -46,7 +48,7 @@ function Daily({ rows }: { rows: Summary["daily"] }) {
   );
 }
 
-function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: string; onMarked: () => void }) {
+export function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: string; onMarked: () => void }) {
   const params = useMemo(() => ({ sid: row.sid }), [row.sid]);
   const { data, err } = usePulse<Journey>("/v/journey", params, { key: keyStr });
   const [busy, setBusy] = useState(false);
@@ -96,90 +98,6 @@ function Journeys({ row, keyStr, onMarked }: { row: FeedRow; keyStr: string; onM
         })}
       </ol>
     </div>
-  );
-}
-
-type Who = Status | "people" | "all" | "me";
-const WHO: { id: Who; label: string }[] = [
-  { id: "people", label: "People" },
-  { id: "real", label: "Real people" },
-  { id: "unclear", label: "Real · no interaction" },
-  { id: "bot", label: "Bots" },
-  { id: "all", label: "Everyone" },
-  { id: "me", label: "Mine" },
-];
-
-function Feed({ keyStr, siteFilter, bots }: { keyStr: string; siteFilter: string; bots: number }) {
-  const [who, setWho] = useState<Who>("people");
-  const [onlyAct, setOnlyAct] = useState(false);
-  const [open, setOpen] = useState("");
-  const [bump, setBump] = useState(0); // asks for the list again straight after a visit is marked
-  const params = useMemo(() => ({ limit: 60, site: siteFilter === "all" ? undefined : siteFilter, who: who === "all" ? undefined : who, r: bump || undefined }), [siteFilter, who, bump]);
-  const { data, err, detail } = usePulse<FeedRow[]>("/v/feed", params, { key: keyStr, poll: 30000 });
-  const rows = data && onlyAct ? data.filter((r) => (r.ndl ?? 0) + (r.nout ?? 0) > 0) : data;
-  const chip = (on: boolean) => `min-h-10 shrink-0 rounded-full px-4 text-[13px] font-semibold ${on ? "bg-brand/15 text-brand" : "bg-white/[.05] text-mute"}`;
-  const th = "whitespace-nowrap border-b border-line px-3 py-2 text-left text-[11.5px] font-medium text-dim";
-  const td = "whitespace-nowrap px-3 py-2.5 text-[12.5px] text-mute";
-  const heads = ["Who", "Why", "Site", "First page", "Pages", "Came from", "Country", "Network", "Device", "On screen", "Active", "Read", "Taps", "Downloads", "Exits"];
-  return (
-    <Card title="Visits one by one" note="One line per visit, newest first, however many pages it opened. Slide the table sideways for more. Tap a line to see that person’s steps.">
-      <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter visits">
-        {WHO.map((s) => (
-          <button key={s.id} type="button" aria-pressed={who === s.id} onClick={() => setWho(s.id)} className={chip(who === s.id)}>{s.label}</button>
-        ))}
-        <button type="button" aria-pressed={onlyAct} onClick={() => setOnlyAct(!onlyAct)} className={chip(onlyAct)}>Downloads and exits only</button>
-      </div>
-      {who === "people" && <p className="m-0 mt-2 text-[12.5px] text-dim">Bots are left out of this list{bots ? ` (${n(bots)} in this period)` : ""}. Tap Bots to see them, and the Why column says how each visit got its label.</p>}
-      {who === "me" && <p className="m-0 mt-2 text-[12.5px] text-dim">Visits from your own devices. They are in no other number on this dashboard.</p>}
-      {err === "key" && <p className="sub mt-3 text-bad">That key was not accepted.</p>}
-      {err === "server" && <p className="sub mt-3 text-bad">The visits could not be loaded{detail ? ` (${detail})` : ""}. Press Refresh to try again.</p>}
-      {err === "offline" && <p className="sub mt-3 text-bad">Could not reach the tracker{detail ? ` (${detail})` : ""}. Check the connection and press Refresh.</p>}
-      {!data && !err && <Sk w={300} h={14} className="mt-4" />}
-      {rows && rows.length === 0 && <p className="sub mt-3">No visits like this yet.</p>}
-      {rows && rows.length > 0 && (
-        <div className="mt-3 overflow-x-auto overscroll-x-contain">
-          <table className="w-full min-w-max border-collapse">
-            <thead>
-              <tr>
-                <th className={`${th} sticky left-0 z-10 bg-card pl-0`} scope="col">When</th>
-                {heads.map((h) => <th key={h} className={th} scope="col">{h}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <Fragment key={r.id}>
-                  <tr onClick={() => setOpen(open === r.id ? "" : r.id)} className="cursor-pointer border-b border-line hover:bg-white/[.04]" aria-expanded={open === r.id}>
-                    <td className="sticky left-0 z-10 whitespace-nowrap bg-card py-2.5 pr-3 text-[12.5px]" title={when(r.last)}>
-                      <span aria-hidden="true" className="mr-1.5 text-[10px] text-brand">{open === r.id ? "▼" : "▶"}</span>{ago(r.last)}
-                    </td>
-                    <td className="px-3 py-2.5"><Badge s={r.status} /></td>
-                    <td className={td}>{r.why ? WHY_LABEL[r.why] : "–"}</td>
-                    <td className={td}>{site(r.site)}</td>
-                    <td className={`${td} text-ink`}>{r.path}</td>
-                    <td className={td}>{r.pages ?? 1}</td>
-                    <td className={td}>{KIND_LABEL[r.ref_kind] ?? r.ref_kind}{r.ref_host ? ` (${r.ref_host})` : ""}</td>
-                    <td className={td}>{regionName(r.country)}</td>
-                    <td className={td}>{r.org || "–"}</td>
-                    <td className={td}>{r.device}, {r.browser}, {r.os}</td>
-                    <td className={td}>{secs(r.seen ?? 0)}</td>
-                    <td className={td}>{secs(r.active)}</td>
-                    <td className={td}>{r.scroll}%</td>
-                    <td className={td}>{r.nclicks}</td>
-                    <td className={`${td} ${r.ndl ? "font-semibold text-brand" : ""}`}>{r.ndl ?? 0}</td>
-                    <td className={`${td} ${r.nout ? "font-semibold text-brand" : ""}`}>{r.nout ?? 0}</td>
-                  </tr>
-                  {open === r.id && (
-                    <tr className="border-b border-line">
-                      <td colSpan={heads.length + 1} className="p-0"><div className="sticky left-0 w-[min(100vw-56px,680px)] max-w-full"><Journeys row={r} keyStr={keyStr} onMarked={() => { setOpen(""); setBump((b) => b + 1); }} /></div></td>
-                    </tr>
-                  )}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </Card>
   );
 }
 
@@ -234,7 +152,7 @@ function ClickMapCard({ keyStr, pages, days }: { keyStr: string; pages: Summary[
   );
 }
 
-function Unlock({ keyStr, setKey, onDevices }: { keyStr: string; setKey: (k: string) => void; onDevices?: () => void }) {
+export function Unlock({ keyStr, setKey, onDevices }: { keyStr: string; setKey: (k: string) => void; onDevices?: () => void }) {
   const [v, setV] = useState("");
   if (keyStr) {
     return (
@@ -269,7 +187,7 @@ function MyDevices({ mine, onMark, onUnmark, onHide }: { mine: Summary["mine"]; 
       </div>
       <p className="sub">
         {mine?.visits ? `${n(mine.visits)} of your own visits (${n(mine.hits)} pages) are left out in this period.` : "No visits from a marked device in this period yet."}{" "}
-        If the page stops on one of your sites and does not come back, that browser still holds an older copy of the tracker script: try again in an hour. For a visit that already happened, open it in “Visits one by one” at the top and tap “This was me”.
+        If the page stops on one of your sites and does not come back, that browser still holds an older copy of the tracker script: try again in an hour. For a visit that already happened, open it in Every visit and tap “This was me”.
       </p>
     </Card>
   );
@@ -302,13 +220,16 @@ function PeopleCard({ t, days }: { t: TrackerTotals; days: number }) {
           </li>
         ))}
       </ul>
+      <button type="button" onClick={() => document.getElementById("every-visit")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-3 inline-flex min-h-10 items-center gap-1 text-[13px] font-semibold text-brand">
+        See every visit<Icon name="chevron" className="h-4 w-4 -rotate-90" />
+      </button>
     </section>
   );
 }
 
 /**
- * Watch, kept short for a phone (owner's brief, 30 Nov 2026): where people came from, real people and bots, online now and who
- * reached a goal, and the newest five things that happened. Everything else is folded away and only built (and asked for) when
+ * Watch, the one place for all our tracker's data (owner's brief, 30 Nov 2026): where people came from, real people and bots,
+ * online now and who reached a goal, every visit (newest 10, then more), and the newest five things that happened. Everything else is folded away and only built (and asked for) when
  * opened. Numbers come from src/lib/numbers.ts, the same as Home.
  */
 export default function Watch() {
@@ -390,6 +311,8 @@ export default function Watch() {
         </details>
       </section>
 
+      <Boundary label="Every visit"><EveryVisit keyStr={keyStr} setKey={setKey} /></Boundary>
+
       <AlertsCard ins={ins} />
 
       {sum && !has && <Card title="No visits yet"><p className="sub mt-2">No visits in this period yet.</p></Card>}
@@ -428,8 +351,18 @@ export default function Watch() {
           </Fold>
         )}
         {has && ins && (
-          <Fold title="Pages and sources" note="Which sources bring people who act, landing pages, where people go next and leave, busy hours">
+          <Fold title="Pages and sources" note="Which sources bring people who act, every source site, landing pages, where people go next and leave, busy hours">
             <SourceQuality ins={ins} />
+            <DataTable
+              title="Every source site"
+              note="Arrivals by real people from each website or app the browser named, top 15. Moves inside a site are left out."
+              cols={["Source", "Type", "Arrivals"]}
+              fmt={[0, 0, "n"]}
+              bar={2}
+              max={15}
+              empty="No named sources in this period."
+              rows={sum!.hosts.filter((h) => h.ref_kind !== "internal").map((h) => [h.ref_host, KIND_LABEL[h.ref_kind] ?? h.ref_kind, h.n])}
+            />
             <Landing ins={ins} />
             <CrossCheck ins={ins} />
             <PagesDeep ins={ins} all={all} />
@@ -469,13 +402,13 @@ export default function Watch() {
           </Fold>
         )}
         {keyStr && (
-          <Fold title="Visits one by one" note="Each visit with its steps. Private: needs your key.">
-            <Boundary label="Visits one by one"><Feed keyStr={keyStr} siteFilter={f.site} bots={t?.bots ?? 0} /></Boundary>
+          <Fold title="Your key and devices" note="Lock this phone again, or leave your own devices out of every number">
+            <Unlock keyStr={keyStr} setKey={setKey} onDevices={marked ? () => setMarked(false) : undefined} />
+            {!marked && <Boundary label="My devices"><MyDevices mine={sum?.mine} onMark={() => setMarked(true)} onUnmark={() => setMarked(false)} onHide={() => setMarked(true)} /></Boundary>}
           </Fold>
         )}
-        <Fold title={keyStr ? "Your key and devices" : "Unlock private views"} note={keyStr ? "Lock this phone again, or leave your own devices out" : "See each visitor one by one with your Watch key"}>
-          <Unlock keyStr={keyStr} setKey={setKey} onDevices={marked ? () => setMarked(false) : undefined} />
-          {keyStr && !marked && <Boundary label="My devices"><MyDevices mine={sum?.mine} onMark={() => setMarked(true)} onUnmark={() => setMarked(false)} onHide={() => setMarked(true)} /></Boundary>}
+        <Fold title="Other trackers: Google Analytics and Clarity" note="Their own counts, kept apart from ours, and why they are higher">
+          <OtherTrackers />
         </Fold>
       </div>
     </div>

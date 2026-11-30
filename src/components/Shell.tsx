@@ -62,23 +62,6 @@ function Choices({ value, options, onPick }: { value: string; options: [string, 
   );
 }
 
-/** "Updated 5 min ago", always visible (on a phone it used to be hidden). Tapping it fetches fresh numbers. */
-/** The other screens in the same group, one tap apart, so related things are not hidden behind a menu. */
-function Sections() {
-  const tab = useTab();
-  const list = tabsOf(tab.group);
-  if (list.length < 2) return null;
-  return (
-    <nav aria-label="In this section" className="-mx-5 mt-4 flex gap-1 lg:hidden overflow-x-auto border-b border-line px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
-      {list.map((t) => (
-        <Link key={t.id} href={t.href} aria-current={t.id === tab.id ? "page" : undefined} className={`-mb-px flex-none whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors ${t.id === tab.id ? "border-brand text-ink" : "border-transparent text-mute hover:text-ink"}`}>
-          {t.short === "Pages" ? "Top pages" : t.short}
-        </Link>
-      ))}
-    </nav>
-  );
-}
-
 function Header() {
   const tab = useTab();
   const f = useFilters();
@@ -86,6 +69,17 @@ function Header() {
   const ranges = meta.data?.ranges ?? DEFAULT_RANGES;
   const r = ranges.find((x) => x.id === f.range) ?? ranges[1];
   const [span, setSpan] = useState("");
+  const chips = !!(GA_NEEDS[tab.id] || GSC_TABS.has(tab.id) || tab.id === "live");
+  // the sticky filter block draws its hairline only once the page has scrolled under it
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const main = document.querySelector("main");
+    const on = () => setStuck((main?.scrollTop ?? 0) > 24 || window.scrollY > 24);
+    on();
+    main?.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { main?.removeEventListener("scroll", on); window.removeEventListener("scroll", on); };
+  }, []);
   useEffect(() => {
     const end = new Date();
     const start = new Date(end.getTime() - (r.days - 1) * 864e5);
@@ -95,11 +89,16 @@ function Header() {
 
   return (
     <>
-      <div className="pt-2">
-      <h1 key={tab.id} className="m-0 text-[22px] font-semibold leading-tight tracking-tight">{tab.title}</h1>
-      <div className="mt-1 text-[13px] leading-snug text-dim">{tab.what}</div>
+      {tab.id === "home" ? <h1 className="sr-only">{tab.title}</h1> : (
+        <div className="pt-2">
+          <h1 key={tab.id} className="m-0 text-[22px] font-semibold leading-tight tracking-tight">{tab.title}</h1>
+          <div className="mt-1 text-[13px] leading-snug text-dim">{tab.what}</div>
+        </div>
+      )}
+      {(tab.filters !== "none" || chips) && (
+      <div className={`sticky top-[calc(64px+env(safe-area-inset-top,0px))] z-20 -mx-5 bg-bg px-5 pb-2.5 pt-3 sm:-mx-7 sm:px-7 lg:top-[72px] ${stuck ? "shadow-[inset_0_-1px_0_var(--line)]" : ""}`}>
       {tab.filters !== "none" && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <PopBox id="pick-site" title="Which site?" radius={999} className={CHIP} label="Choose a site" render={(close) => (
             <Choices value={f.site} options={[["all", "All sites"], ...Object.entries(SITES)]} onPick={(v) => { f.setSite(v); close(); }} />
           )}>
@@ -133,22 +132,22 @@ function Header() {
           )}
         </div>
       )}
-      {tab.filters === "all" && <div className="mt-2 hidden truncate text-[12px] text-dim sm:block">{span}</div>}
-      <Sections />
-      {(GA_NEEDS[tab.id] || GSC_TABS.has(tab.id) || tab.id === "live") && <SavedChips tab={tab.id} />}
+      {tab.filters === "all" && <div className="mt-1.5 hidden text-[12px] text-dim sm:block">{span}</div>}
+      {chips && <SavedChips tab={tab.id} />}
       </div>
+      )}
     </>
   );
 }
 
 const NAV_SECTIONS: [string, string[]][] = [
-  ["Reports", ["home", "watch", "changes", "visitors", "sources", "pages", "audience", "live"]],
+  ["Main", ["home", "watch", "search"]],
   ["Leads and messages", ["leads", "forms", "feedback"]],
-  ["Search and ads", ["search", "bing", "clarity", "rankings", "ads"]],
-  ["Manage", ["fix", "jobs", "tools", "help"]],
+  ["Pages and Google", ["fix", "pages", "audience", "live", "rankings", "clarity", "ads"]],
+  ["Manage", ["jobs", "tools", "help", "changes"]],
 ];
 
-const TOP_LINKS = ["home", "watch", "leads", "search", "fix"];
+const TOP_LINKS = ["home", "watch", "search", "leads", "fix"];
 const linkLabel = (id: string, short: string) => (id === "visitors" ? "All numbers" : short);
 
 /** The menu's sections, each a list of links with the one-line "what" under the name (as SpotAI's Features menu does). */
@@ -209,7 +208,7 @@ function TopBar() {
   const under = <span aria-hidden="true" className="absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full bg-brand" />;
   return (
     <>
-      <header className={`topbar sticky top-0 z-30 -mx-5 sm:-mx-7 ${solid || open ? "is-solid" : ""}`}>
+      <header className={`topbar sticky top-0 z-30 -mx-5 sm:-mx-7 ${solid || open ? "is-solid" : ""} ${tab.filters !== "none" && !open ? "no-line" : ""}`}>
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-5 sm:px-7 lg:h-[72px]">
           <Link href="/" className="logo-wrap flex min-w-0 items-center gap-2.5" aria-label="Analytics home">
             <Logo className="h-[30px] w-[30px]" />
@@ -304,7 +303,7 @@ function Nav() {
 
 function Page({ children }: { children: ReactNode }) {
   const path = usePathname();
-  return <div key={path} className="stagger mt-5 space-y-4">{children}</div>;
+  return <div key={path} className="stagger mt-3 space-y-5">{children}</div>;
 }
 
 export function Shell({ children }: { children: ReactNode }) {

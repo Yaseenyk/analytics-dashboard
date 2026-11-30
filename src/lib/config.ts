@@ -79,7 +79,7 @@ export const DEFAULT_RANGES: Range[] = [
   { id: "16m", days: 480, label: "Last 16 months" },
 ];
 
-export type GroupId = "home" | "visitors" | "todo" | "more";
+export type GroupId = "home" | "watch" | "search" | "more";
 /** Which filters make sense on a page: all three, only the site picker, or none (a filter that changes nothing is hidden). */
 export type FilterMode = "all" | "site" | "none";
 export interface Tab {
@@ -94,26 +94,23 @@ export interface Tab {
   filters: FilterMode;
 }
 export const TABS: Tab[] = [
-  { id: "home", href: "/", title: "Home", short: "Home", icon: "overview", group: "home", filters: "all", what: "Your sites at a glance. Tap a box to see more." },
-  { id: "watch", href: "/watch/", title: "Watch visitors", short: "Watch", icon: "live", group: "visitors", filters: "all", what: "Who really visits, what they do, and what needs fixing. From our own tracker, not Google." },
-  { id: "changes", href: "/changes/", title: "What worked", short: "What worked", icon: "rankings", group: "visitors", filters: "all", what: "Your Google search numbers, then every change we made and whether it helped, hurt or did nothing." },
-  { id: "visitors", href: "/visitors/", title: "All visitor numbers", short: "Overview", icon: "audience", group: "visitors", filters: "all", what: "Google Analytics, Search Console, Bing and Clarity in one place." },
-  { id: "sources", href: "/sources/", title: "Where visitors come from", short: "Sources", icon: "sources", group: "visitors", filters: "all", what: "Which websites, apps and searches sent people to you." },
-  { id: "pages", href: "/pages/", title: "Pages", short: "Top pages", icon: "pages", group: "visitors", filters: "all", what: "Which pages people open the most." },
-  { id: "audience", href: "/audience/", title: "Audience", short: "Countries", icon: "audience", group: "visitors", filters: "all", what: "Which countries your visitors are in, and how they behave on the page." },
-  { id: "leads", href: "/leads/", title: "Leads", short: "Leads", icon: "leads", group: "visitors", filters: "all", what: "Your lead pipeline: new, replied, won, lost, spam, with notes and reply buttons. Plus taps on WhatsApp, email and phone." },
-  { id: "forms", href: "/forms/", title: "Form submissions", short: "Forms", icon: "pages", group: "visitors", filters: "all", what: "Every form sent on any of your sites, newest first." },
-  { id: "feedback", href: "/feedback/", title: "Feedback", short: "Feedback", icon: "help", group: "visitors", filters: "all", what: "Everything people sent from inside your apps, newest first." },
-  { id: "live", href: "/live/", title: "Live now", short: "Live", icon: "live", group: "visitors", filters: "site", what: "Who is on your sites right now (the last 30 minutes)." },
-  { id: "search", href: "/search/", title: "Search Console", short: "Search Console", icon: "search", group: "visitors", filters: "all", what: "What people typed into Google before they found you, and who links to you." },
-  { id: "bing", href: "/bing/", title: "Bing", short: "Bing", icon: "search", group: "visitors", filters: "all", what: "The same numbers for Bing search." },
-  { id: "clarity", href: "/clarity/", title: "Clarity", short: "Clarity", icon: "live", group: "visitors", filters: "site", what: "How people behave on your pages: scrolling, clicking, getting stuck." },
-  { id: "rankings", href: "/rankings/", title: "Rankings", short: "Rankings", icon: "rankings", group: "visitors", filters: "all", what: "Where you show up on Google for the phrases you care about, and easy wins." },
-  { id: "ads", href: "/ads/", title: "Google Ads", short: "Ads", icon: "ads", group: "visitors", filters: "all", what: "Results of any Google ads you run." },
-  { id: "fix", href: "/fix/", title: "To do", short: "To do", icon: "todo", group: "todo", filters: "site", what: "Everything that needs you, plus how each site is doing in Google. Tap a row to see what to do." },
+  { id: "home", href: "/", title: "Home", short: "Home", icon: "overview", group: "home", filters: "all", what: "Google search, our tracker's short summary, and how many of your pages are in Google." },
+  { id: "watch", href: "/watch/", title: "Watch visitors", short: "Watch", icon: "live", group: "watch", filters: "all", what: "Everything our own script records: where real people came from, every visit, goals, pages and problems. Not Google." },
+  { id: "search", href: "/search/", title: "Search: Google and Bing", short: "Search", icon: "search", group: "search", filters: "all", what: "What people typed into Google and Bing before they found you, the pages they clicked, and who links to you." },
+  { id: "leads", href: "/leads/", title: "Leads", short: "Leads", icon: "leads", group: "more", filters: "all", what: "Your lead pipeline: new, replied, won, lost, spam, with notes and reply buttons. Plus taps on WhatsApp, email and phone." },
+  { id: "forms", href: "/forms/", title: "Form submissions", short: "Forms", icon: "pages", group: "more", filters: "all", what: "Every form sent on any of your sites, newest first." },
+  { id: "feedback", href: "/feedback/", title: "Feedback", short: "Feedback", icon: "help", group: "more", filters: "all", what: "Everything people sent from inside your apps, newest first." },
+  { id: "fix", href: "/fix/", title: "To do", short: "To do", icon: "todo", group: "more", filters: "site", what: "Everything that needs you, plus how each site is doing in Google. Tap a row to see what to do." },
+  { id: "pages", href: "/pages/", title: "Pages", short: "Top pages", icon: "pages", group: "more", filters: "all", what: "Which pages people open the most." },
+  { id: "audience", href: "/audience/", title: "Audience", short: "Countries", icon: "audience", group: "more", filters: "all", what: "Which countries your visitors are in, and how they behave on the page." },
+  { id: "live", href: "/live/", title: "Live now", short: "Live", icon: "live", group: "more", filters: "site", what: "Who is on your sites right now (the last 30 minutes)." },
+  { id: "rankings", href: "/rankings/", title: "Rankings", short: "Rankings", icon: "rankings", group: "more", filters: "all", what: "Where you show up on Google for the phrases you care about, and easy wins." },
+  { id: "clarity", href: "/clarity/", title: "Clarity", short: "Clarity", icon: "live", group: "more", filters: "site", what: "How people behave on your pages: scrolling, clicking, getting stuck." },
+  { id: "ads", href: "/ads/", title: "Google Ads", short: "Ads", icon: "ads", group: "more", filters: "all", what: "Results of any Google ads you run." },
   { id: "jobs", href: "/jobs/", title: "Automatic jobs", short: "Jobs", icon: "jobs", group: "more", filters: "none", what: "Posts, builds and checks that run by themselves. Did any of them fail?" },
   { id: "tools", href: "/tools/", title: "Share a link", short: "Share a link", icon: "tools", group: "more", filters: "none", what: "Make a link and a ready-to-post message for Discord, WhatsApp, LinkedIn and more." },
   { id: "help", href: "/help/", title: "Help: what the words mean", short: "Help", icon: "help", group: "more", filters: "none", what: "Plain meanings for every term used here, and how to read the numbers." },
+  { id: "changes", href: "/changes/", title: "What worked", short: "What worked", icon: "rankings", group: "more", filters: "all", what: "Your Google search numbers, then every change we made and whether it helped, hurt or did nothing." },
 ];
 
 export interface Group {
@@ -126,9 +123,9 @@ export interface Group {
 /** The bottom bar on a phone: four big places instead of seventeen tool names. */
 export const GROUPS: Group[] = [
   { id: "home", label: "Home", icon: "overview", home: "/" },
-  { id: "visitors", label: "Visitors", icon: "audience", home: "/watch/" },
-  { id: "todo", label: "To do", icon: "todo", home: "/fix/" },
-  { id: "more", label: "More", icon: "more", home: "/jobs/" },
+  { id: "watch", label: "Watch", icon: "live", home: "/watch/" },
+  { id: "search", label: "Search", icon: "search", home: "/search/" },
+  { id: "more", label: "More", icon: "more", home: "/leads/" },
 ];
 export const tabsOf = (g: GroupId) => TABS.filter((t) => t.group === g);
 

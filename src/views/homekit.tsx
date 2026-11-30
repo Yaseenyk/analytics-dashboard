@@ -52,7 +52,8 @@ export function Section({ title, note, children, id }: { title: string; note?: R
 
 /** Two across on a phone, four on a wide screen. */
 export const Grid = ({ children, cols = 4 }: { children: ReactNode; cols?: 2 | 3 | 4 }) => (
-  <div className={`grid grid-cols-2 gap-2.5 ${cols === 4 ? "lg:grid-cols-4" : cols === 3 ? "lg:grid-cols-3" : ""}`}>{children}</div>
+  // an odd last box takes the full row on a phone, so no box sits alone next to a gap
+  <div className={`grid grid-cols-2 gap-2.5 max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 ${cols === 4 ? "lg:grid-cols-4" : cols === 3 ? "lg:grid-cols-3" : ""}`}>{children}</div>
 );
 
 /** One plain line under a block that explains why two numbers differ. */

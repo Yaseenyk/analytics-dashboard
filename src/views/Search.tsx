@@ -190,12 +190,20 @@ export function BingSearch() {
   );
 }
 
+/** Search engines together (30 Nov 2026): Google first, then Bing, which used to be its own screen. */
 export default function Search() {
   return (
     <>
       <GoogleSearch />
       <Links />
       <AllPages />
+      <section id="bing" className="scroll-mt-40 space-y-4 border-t border-line pt-5" aria-labelledby="bing-h">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-1">
+          <h2 id="bing-h" className="m-0 text-[17px] font-semibold tracking-tight text-ink">Bing</h2>
+          <span className="text-[12px] text-dim">Bing Webmaster Tools</span>
+        </div>
+        <BingSearch />
+      </section>
     </>
   );
 }

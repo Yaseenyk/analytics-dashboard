@@ -49,7 +49,7 @@ export function IndexingSection() {
   const left = b ? notCounted(b) : 0;
   const pct = (x: number) => (b && b.sitemap ? `${(100 * x) / b.sitemap}%` : "0%");
   return (
-    <Section title="Google indexing" note={at ? `Google index check · ${at}` : "Google index check"} id="h-index">
+    <Section title="Not indexed in Google" note={at ? `Google index check · ${at}` : "Google index check"} id="h-index">
       <div className="card !py-3">
         {!b ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : (
           <>

@@ -4,18 +4,19 @@ import { useMemo } from "react";
 import { type LeadsFile, usePulse, useKey } from "@/lib/pulse";
 import { useFilters } from "@/lib/filters";
 import Boundary from "@/components/Boundary";
-import { Card } from "@/components/ui";
+import { Empty } from "@/components/ui";
 import { EsportsCard } from "./EsportsCard";
 import { Locked } from "./FormInbox";
+import { Section } from "./homekit";
+import { SubmissionCard } from "./inboxkit";
 import { site } from "./watchkit";
 
 const DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };
 const ESPORTS = "esports.streamerosai.com";
-const when = (ts: number) => new Date(ts).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 
 /**
  * Everything people sent from inside the apps: Esports Hub's report button and contact form (its own database), plus any site
- * form named "feedback" in the form inbox. Private: needs the dashboard key. Read once per open, no repeat.
+ * form named "feedback" in the form inbox. One card per message. Private: needs the dashboard key. Read once per open, no repeat.
  */
 export default function Feedback() {
   const f = useFilters();
@@ -27,26 +28,18 @@ export default function Feedback() {
   const esports = f.site === "all" || f.site === ESPORTS;
   return (
     <>
-      {esports ? <Boundary label="Esports feedback"><EsportsCard part="feedback" /></Boundary> : <Card title="Esports Hub feedback"><p className="sub mt-2">Only Esports Hub has an in-app feedback button. Pick All sites or Esports Hub to see it.</p></Card>}
-      <Card title="Feedback forms on the sites" note="Forms in the form inbox whose name says feedback. Newest first.">
+      {esports ? <Boundary label="Esports feedback"><EsportsCard part="feedback" /></Boundary> : (
+        <Section title="Esports Hub app"><p className="m-0 px-1 text-[13.5px] text-mute">Only Esports Hub has an in-app feedback button. Pick All sites or Esports Hub to see it.</p></Section>
+      )}
+      <Section title="Feedback forms on the sites" note="Form inbox · newest first" id="fb-forms">
         {forms.length ? (
-          <ul className="m-0 mt-2 list-none divide-y divide-white/[.06] p-0">
-            {forms.map((r) => (
-              <li key={r.id} className="py-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white/[.07] px-2 py-0.5 text-[11.5px] font-semibold capitalize text-mute">{r.status}</span>
-                  <b className="text-[14px]">{site(r.site)}</b>
-                  <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-[12px] text-dim">{r.path}</span>
-                  <span className="ml-auto flex-none text-[12px] text-dim">{when(r.ts)}</span>
-                </div>
-                <p className="m-0 mt-1.5 whitespace-pre-wrap text-[14px] leading-relaxed text-ink">{r.message || "(no message)"}</p>
-              </li>
-            ))}
+          <ul className="m-0 list-none space-y-2.5 p-0">
+            {forms.map((r) => <SubmissionCard key={r.id} title={site(r.site)} sub={r.form} status={r.status} at={r.ts} message={r.message || "(no message)"} foot={r.path ? `Sent from ${r.path}` : undefined} />)}
           </ul>
         ) : (
-          <p className="sub mt-2">{data ? "No site form named feedback has been sent in this period. Site contact forms are on Form submissions." : "Loading…"}</p>
+          <Empty msg={data ? "No site form named feedback was sent in this period. Site contact forms are on Form submissions." : "Loading…"} />
         )}
-      </Card>
+      </Section>
     </>
   );
 }
