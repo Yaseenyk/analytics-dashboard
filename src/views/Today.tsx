@@ -228,7 +228,7 @@ export default function Today() {
             ))}
           </div>
           {top && top.length > 0 && <p className="m-0 mt-3 text-[12px] text-dim">{allTop!.length > top.length ? `Top ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`}, most clicks first · scroll the list</p>}
-          <div className="mt-1 max-h-[360px] overflow-y-auto overscroll-contain">
+          <div className="mt-1 max-h-[340px] overflow-y-auto">
             {!top ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : top.length === 0 ? <p className="m-0 py-3 text-[13.5px] text-dim">Nothing in this range yet.</p> : top.map((r) => (
               <div key={String(r[0])} className="border-t border-line py-2.5 first:border-t-0">
                 <div className="flex items-baseline gap-3">

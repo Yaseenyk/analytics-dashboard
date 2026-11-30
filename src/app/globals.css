@@ -221,8 +221,9 @@ html:not(.light) .hero-card {
 .font-black { font-weight: 700; letter-spacing: 0 !important; }
 h1 { letter-spacing: 0 !important; }
 /* every long list scrolls inside its own box (owner, 30 Nov 2026: "I need everything scrollable") */
-.scrollbox { max-height: 420px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
-.scrollbox-tall { max-height: min(70vh, 640px); }
+/* the page keeps scrolling when a box reaches its end (no trapped swipe), and no box is taller than about half a phone screen */
+.scrollbox { max-height: 380px; overflow-y: auto; overscroll-behavior-y: auto; scrollbar-width: thin; padding-right: 4px; -webkit-overflow-scrolling: touch; }
+.scrollbox-tall { max-height: min(55vh, 480px); }
 /* the four Search Console metrics, in the dashboard's colours */
 :root { --m1: #4ade80; --m2: #818cf8; --m3: #22d3ee; --m4: #fbbf24; --m1-rgb: 74 222 128; --m2-rgb: 129 140 248; --m3-rgb: 34 211 238; --m4-rgb: 251 191 36; }
 html.light { --m1: #15803d; --m2: #4f46e5; --m3: #0e7490; --m4: #b45309; --m1-rgb: 21 128 61; --m2-rgb: 79 70 229; --m3-rgb: 14 116 144; --m4-rgb: 180 83 9; }

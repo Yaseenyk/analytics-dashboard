@@ -91,7 +91,7 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
       {rows && rows.length === 0 && <p className="m-0 text-[14px] text-mute">No visits like this in the last {days} days.</p>}
 
       {rows && rows.length > 0 && (
-        <ul className="m-0 max-h-[70vh] list-none space-y-2 overflow-y-auto overscroll-contain rounded-2xl p-0 pr-1 sm:max-h-[640px]" onScroll={(e) => { const el = e.currentTarget; if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 240) setShown((x) => (x < (inRange?.length ?? 0) || (data?.length ?? 0) >= limit ? x + STEP : x)); }}>
+        <ul className="m-0 max-h-[55vh] list-none space-y-2 overflow-y-auto rounded-2xl p-0 pr-1 sm:max-h-[520px]" onScroll={(e) => { const el = e.currentTarget; if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 240) setShown((x) => (x < (inRange?.length ?? 0) || (data?.length ?? 0) >= limit ? x + STEP : x)); }}>
           {rows.map((r) => {
             const isOpen = open === r.id;
             return (
