@@ -2,24 +2,26 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { COLORS, SITES, SITE_HOSTS, gscProperty } from "@/lib/config";
+import { SITES, SITE_HOSTS, gscProperty } from "@/lib/config";
 import { useGA, useGSC } from "@/lib/data";
 import { dailyTotal, gscDaily, gscMerge, gscTotals, group, hasGA, n, rep, sum } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
 import { metricByHost } from "@/lib/today";
 import { GLOSSARY } from "@/lib/glossary";
 import type { GAFile, GSCFile } from "@/lib/types";
-import { daysFor, peopleOf, usePulse, type Insights, type Summary } from "@/lib/pulse";
+import { peopleOf, type Goals, type Summary } from "@/lib/pulse";
+import { ACCENT, tint, type Accent } from "@/lib/home";
 import { PopBox } from "@/components/Pop";
-import { Delta, Sk, Spark } from "@/components/ui";
+import { Delta, Icon, Sk, Spark } from "@/components/ui";
 
 type Key = "people" | "visits" | "leads" | "clicks";
-const META: Record<Key, { title: string; help: string; color: string; link: [string, string]; met?: string }> = {
-  people: { title: "People", help: "people", color: COLORS[0], link: ["/sources/", "See where they came from"], met: "activeUsers" },
-  visits: { title: "Visits", help: "visits", color: COLORS[1], link: ["/pages/", "See the most visited pages"], met: "sessions" },
-  leads: { title: "Leads and clicks", help: "leads", color: COLORS[2], link: ["/leads/", "See every action"], met: "keyEvents" },
-  clicks: { title: "Google clicks", help: "clicks", color: COLORS[3], link: ["/search/", "Open Search Console numbers"] },
+const META: Record<Key, { title: string; help: string; accent: Accent; link: [string, string]; met?: string }> = {
+  people: { title: "People", help: "people", accent: ACCENT.violet, link: ["/sources/", "See where they came from"], met: "activeUsers" },
+  visits: { title: "Visits", help: "visits", accent: ACCENT.blue, link: ["/pages/", "See the most visited pages"], met: "sessions" },
+  leads: { title: "Leads and clicks", help: "leads", accent: ACCENT.pink, link: ["/leads/", "See every action"], met: "keyEvents" },
+  clicks: { title: "Google clicks", help: "clicks", accent: ACCENT.orange, link: ["/search/", "Open Search Console numbers"] },
 };
+const DOT_ICON: Record<Key, string> = { people: "audience", visits: "pages", leads: "leads", clicks: "search" };
 
 function Bar({ label, value, max }: { label: string; value: number; max: number }) {
   return (
@@ -69,7 +71,7 @@ function Sheet({ k, c, days }: { k: Key; c: Calc; days: number }) {
   );
 }
 
-/** The four big numbers on Home. Tap one to see which site it came from and what is behind it. */
+/** The four big numbers on Home, each in its own colour. Tap one to see which site it came from and what is behind it. */
 function GoogleKpis() {
   const f = useFilters();
   const ga = useGA(f.range).data;
@@ -80,69 +82,78 @@ function GoogleKpis() {
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {all.map(([k, c]) => {
         const meta = META[k];
-        if (!c) return <div key={k} className="card !p-3.5"><div className="text-[12.5px] text-mute">{meta.title}</div><Sk w={50} h={26} className="mt-2" /></div>;
+        const head = (
+          <div className="tint-ink flex items-center gap-1.5 text-[12.5px] font-semibold">
+            <Icon name={DOT_ICON[k]} className="h-[15px] w-[15px] flex-none" />
+            <span className="truncate">{meta.title}</span>
+          </div>
+        );
         return (
-          <PopBox key={k} id={`kpi-${k}`} title={meta.title} className="card w-full !border-transparent !p-3.5" label={`${meta.title}: ${n(c.value)}`} render={() => <Sheet k={k} c={c} days={days} />}>
-            <div className="text-[12.5px] text-mute">{meta.title}</div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-[24px] font-semibold leading-none tracking-tight sm:text-[26px]">{n(c.value)}</span>
-              <Delta show={f.cmp} cur={c.value} prev={c.prev} />
-            </div>
-            <Spark vals={c.spark} color={meta.color} id={`hk-${k}`} />
-          </PopBox>
+          <div key={k} style={tint(meta.accent)} className="min-w-0">
+            {!c ? (
+              <div className="tint card !p-3.5">{head}<Sk w={50} h={26} className="mt-2" /></div>
+            ) : (
+              <PopBox id={`kpi-${k}`} title={meta.title} className="tint card w-full !p-3.5" label={`${meta.title}: ${n(c.value)}`} render={() => <Sheet k={k} c={c} days={days} />}>
+                {head}
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="text-[24px] font-semibold leading-none tracking-tight sm:text-[26px]">{n(c.value)}</span>
+                  <Delta show={f.cmp} cur={c.value} prev={c.prev} />
+                </div>
+                <Spark vals={c.spark} color={meta.accent.line} id={`hk-${k}`} />
+              </PopBox>
+            )}
+          </div>
         );
       })}
     </div>
   );
 }
 
-/** Our own tracker in one card: people (bots left out), how many interacted, who took action, and the bot share, as one split bar.
-    "Online now" lives in the box at the top of Home, so it is not repeated here. Tap to open Watch. */
-function WatchKpis() {
-  const f = useFilters();
-  const days = daysFor(f.range);
-  const params = useMemo(() => ({ days, site: f.site === "all" ? undefined : f.site }), [days, f.site]);
-  const { data: sum } = usePulse<Summary>("/v/summary", params);
-  const { data: ins } = usePulse<Insights>("/v/insights", params);
-  if (!sum) return <div className="card !p-4"><Sk w={120} h={12} /><Sk w={80} h={28} className="mt-3" /><Sk w="100%" h={10} className="mt-4" /></div>;
+/** Our own tracker in one card: real people (everyone without bot evidence: interacted + only looked), who reached a goal, and the
+    bots, as one split bar. Tap to open Watch. Uses the summary and goals Home already loaded (no extra tracker requests). */
+function WatchKpis({ sum, goals }: { sum: Summary | null; goals: Goals | null }) {
+  if (!sum) return <div style={tint(ACCENT.emerald)}><div className="tint card !p-4"><Sk w={120} h={12} /><Sk w={80} h={28} className="mt-3" /><Sk w="100%" h={10} className="mt-4" /></div></div>;
   const acted = peopleOf(sum.status, "real"), looked = peopleOf(sum.status, "unclear"), bot = peopleOf(sum.status, "bot");
-  const people = acted + looked, all = Math.max(1, people + bot), c = ins?.compare;
+  const people = acted + looked, all = Math.max(1, people + bot);
+  const wins = goals ? goals.sites.reduce((a, s) => a + s.converters, 0) : null;
   const parts = [
-    { k: "acted", label: "Interacted", v: acted, color: "var(--good)" },
-    { k: "looked", label: "Only looked", v: looked, color: "rgba(160,168,180,.55)" }, // neutral: not a warning
-    { k: "bot", label: "Bots", v: bot, color: "var(--bad)" },
+    { k: "acted", label: "Interacted", v: acted, color: "#34d399" },
+    { k: "looked", label: "Only looked", v: looked, color: "#a7f3d0" }, // still a person: a lighter shade of the same colour, not grey
+    { k: "bot", label: "Bots (not counted)", v: bot, color: "var(--bad)" },
   ];
   return (
-    <Link href="/watch/" className="card block !border-transparent !p-4" aria-label={`Real people: ${n(people)}, ${n(acted)} interacted, ${n(c?.wins ?? 0)} took action, ${n(bot)} bots. Open Watch`}>
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-[12.5px] text-mute">Real people · our tracker</span>
-        <span className="text-[12px] text-dim">Open Watch</span>
-      </div>
-      <div className="mt-1.5 flex items-end justify-between gap-3">
-        <div className="flex items-center gap-2"><span className="text-[28px] font-semibold leading-none tracking-tight">{n(people)}</span><Delta show={f.cmp} cur={people} prev={c?.prevReal ?? 0} /></div>
-        <div className="text-right"><div className="text-[20px] font-semibold leading-none tabular-nums">{n(c?.wins ?? 0)}</div><div className="mt-1 text-[11.5px] text-dim">took action</div></div>
-      </div>
-      <div className="mt-3 flex h-2.5 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${p.v}`).join(", ")}>
-        {parts.filter((p) => p.v > 0).map((p) => <i key={p.k} title={`${p.label}: ${n(p.v)}`} className="block h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(100 * p.v) / all}%`, background: p.color }} />)}
-      </div>
-      <ul className="m-0 mt-2.5 grid list-none grid-cols-3 gap-2 p-0">
-        {parts.map((p) => (
-          <li key={p.k} className="min-w-0">
-            <span className="flex items-center gap-1.5 text-[11.5px] text-dim"><i className="h-2 w-2 flex-none rounded-full" style={{ background: p.color }} aria-hidden="true" /><span className="truncate">{p.label}</span></span>
-            <span className="mt-0.5 block font-mono text-[14px] font-semibold tabular-nums">{n(p.v)}</span>
-          </li>
-        ))}
-      </ul>
-    </Link>
+    <div style={tint(ACCENT.emerald)}>
+      <Link href="/watch/" className="tint card block !p-4" aria-label={`Real people: ${n(people)} (${n(acted)} interacted, ${n(looked)} only looked), ${n(bot)} bots left out. Open Watch`}>
+        <div className="flex items-center justify-between gap-3">
+          <span className="tint-ink flex items-center gap-1.5 text-[12.5px] font-semibold"><Icon name="live" className="h-[15px] w-[15px]" />Real people · our tracker</span>
+          <span className="text-[12px] text-dim">Open Watch</span>
+        </div>
+        <div className="mt-1.5 flex items-end justify-between gap-3">
+          <div><span className="text-[28px] font-semibold leading-none tracking-tight">{n(people)}</span><span className="ml-2 text-[12px] text-dim">interacted or looked, no bots</span></div>
+          {wins !== null && <div className="text-right"><div className="text-[20px] font-semibold leading-none tabular-nums">{n(wins)}</div><div className="mt-1 text-[11.5px] text-dim">reached a goal</div></div>}
+        </div>
+        <div className="mt-3 flex h-2.5 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={parts.map((p) => `${p.label} ${p.v}`).join(", ")}>
+          {parts.filter((p) => p.v > 0).map((p) => <i key={p.k} title={`${p.label}: ${n(p.v)}`} className="block h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(100 * p.v) / all}%`, background: p.color }} />)}
+        </div>
+        <ul className="m-0 mt-2.5 grid list-none grid-cols-3 gap-2 p-0">
+          {parts.map((p) => (
+            <li key={p.k} className="min-w-0">
+              <span className="flex items-center gap-1.5 text-[11.5px] text-dim"><i className="h-2 w-2 flex-none rounded-full" style={{ background: p.color }} aria-hidden="true" /><span className="truncate">{p.label}</span></span>
+              <span className="mt-0.5 block font-mono text-[14px] font-semibold tabular-nums">{n(p.v)}</span>
+            </li>
+          ))}
+        </ul>
+      </Link>
+    </div>
   );
 }
 
 /** The four big numbers on Home, then the same idea from our own tracker. */
-export default function HomeKpis() {
+export default function HomeKpis({ sum, goals }: { sum: Summary | null; goals: Goals | null }) {
   return (
     <div className="space-y-4">
       <GoogleKpis />
-      <WatchKpis />
+      <WatchKpis sum={sum} goals={goals} />
     </div>
   );
 }

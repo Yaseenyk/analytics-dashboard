@@ -6,7 +6,8 @@ import { SITES, STREAMS } from "@/lib/config";
 import { useAlerts, useCrawl, useGA, useHealth, useLive } from "@/lib/data";
 import { n } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
-import { usePulse, type Live } from "@/lib/pulse";
+import { usePulse, type Live, type Summary } from "@/lib/pulse";
+import { ACCENT, dayPeople, istToday, splitPeople, tint } from "@/lib/home";
 import { actionLine, actionTotals, buildIssues, type Issue } from "@/lib/issues";
 import { liveAge, peopleByHost, todayBy } from "@/lib/today";
 import { PopBox } from "@/components/Pop";
@@ -74,18 +75,27 @@ function OnlineSheet({ site }: { site: string }) {
 }
 
 /** The latest day's visitors, site by site, and the pages being read right now. */
-function TodaySheet({ site, range }: { site: string; range: string }) {
+function TodaySheet({ site, range, sum }: { site: string; range: string; sum: Summary | null }) {
   const ga = useGA(range).data;
   const l = useLive().data;
   const t = useMemo(() => todayBy(ga, site), [ga, site]);
-  if (!ga) return <p className="sub">Loading…</p>;
-  if (!t) return <p className="sub">Google Analytics has no daily numbers yet.</p>;
+  const p = sum ? dayPeople(sum.daily, istToday()) : null;
+  const tracker = p && (
+    <div className="mb-5">
+      <p className="m-0 text-[15px] leading-relaxed text-mute"><b className="text-[28px] text-ink">{n(p.people)}</b> real {p.people === 1 ? "person has" : "people have"} visited today (Indian time), counted by our own tracker: {n(p.acted)} interacted and {n(p.looked)} only looked. {p.bots ? `${n(p.bots)} ${p.bots === 1 ? "bot was" : "bots were"} left out.` : "No bots today."}</p>
+      <Link href="/watch/" className="mt-3 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-brand/10 text-[13.5px] font-semibold text-brand">See who they are</Link>
+    </div>
+  );
+  if (!ga) return tracker || <p className="sub">Loading…</p>;
+  if (!t) return tracker || <p className="sub">Google Analytics has no daily numbers yet.</p>;
   const pages = (l?.pages.rows ?? []).slice(0, 8);
   const d = new Date(t.date + "T00:00:00");
   const day = Number.isNaN(+d) ? t.date : d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "short" });
   return (
     <div>
-      <p className="m-0 text-[15px] leading-relaxed text-mute"><b className="text-[28px] text-ink">{n(t.people)}</b> {t.people === 1 ? "person" : "people"} made <b className="text-ink">{n(t.visits)}</b> {t.visits === 1 ? "visit" : "visits"} on {day}. Google fills a day in gradually, so today only grows.</p>
+      {tracker}
+      {tracker && <H>What Google Analytics sees (it counts bots too)</H>}
+      <p className="m-0 text-[15px] leading-relaxed text-mute"><b className={`${tracker ? "text-[22px]" : "text-[28px]"} text-ink`}>{n(t.people)}</b> {t.people === 1 ? "person" : "people"} made <b className="text-ink">{n(t.visits)}</b> {t.visits === 1 ? "visit" : "visits"} on {day}. Google fills a day in gradually, so today only grows.</p>
       <H>Visits by site</H>
       <ul className="m-0 list-none p-0">{t.rows.length ? t.rows.map((r) => <Bar key={r.name} label={r.name} value={r.visits} max={t.rows[0].visits || 1} />) : <li className="text-[14px] text-dim">No visits yet today.</li>}</ul>
       <H>Being read right now</H>
@@ -129,7 +139,7 @@ function NeedsSheet({ issues }: { issues: Issue[] }) {
 }
 
 const Label = ({ dot, pulse, children }: { dot: string; pulse?: boolean; children: React.ReactNode }) => (
-  <div className="flex items-center gap-1.5 whitespace-nowrap text-[11.5px] text-mute"><i className={`h-2 w-2 flex-none rounded-full max-[379px]:hidden ${dot} ${pulse ? "animate-pulseglow" : ""}`} aria-hidden="true" />{children}</div>
+  <div className="tint-ink flex items-center gap-1.5 whitespace-nowrap text-[11.5px] font-semibold"><i className={`h-2 w-2 flex-none rounded-full max-[379px]:hidden ${dot} ${pulse ? "animate-pulseglow" : ""}`} aria-hidden="true" />{children}</div>
 );
 const Body = ({ label, big, small }: { label: React.ReactNode; big: string; small: string }) => (
   <div className="flex h-full flex-col justify-between">
@@ -139,37 +149,46 @@ const Body = ({ label, big, small }: { label: React.ReactNode; big: string; smal
   </div>
 );
 
-/** Three small boxes at the top of Home. Each unfolds into a popup. */
-export default function QuickBoxes() {
+/** Three small boxes at the top of Home, each in its own colour. Each unfolds into a popup.
+    "Real people" everywhere here means everyone without bot evidence: people who interacted plus people who only looked. */
+export default function QuickBoxes({ sum }: { sum: Summary | null }) {
   const f = useFilters();
   const live = useLive().data;
   const ga = useGA(f.range).data;
   const health = useHealth().data;
   const crawl = useCrawl().data;
   const alerts = useAlerts().data;
-  const pulseNow = usePulse<Live>("/v/live", useMemo(() => ({ site: f.site === "all" ? undefined : f.site }), [f.site]), { poll: 10000 }).data;
-  const realNow = pulseNow?.status.find((x) => x.status === "real")?.n ?? 0;
-  const otherNow = (pulseNow?.status ?? []).filter((x) => x.status !== "real").reduce((a, x) => a + x.n, 0);
+  const siteParam = f.site === "all" ? undefined : f.site;
+  const pulseNow = usePulse<Live>("/v/live", useMemo(() => ({ site: siteParam }), [siteParam]), { poll: 10000 }).data;
+  const now = splitPeople(pulseNow?.status);
+  const day = sum ? dayPeople(sum.daily, istToday()) : null;
   const online = useMemo(() => (live?.streams.rows ?? []).filter((r) => f.site === "all" || STREAMS[String(r[0])] === SITES[f.site]).reduce((a, r) => a + (+r[1] || 0), 0), [live, f.site]);
   const today = useMemo(() => todayBy(ga, f.site), [ga, f.site]);
   const issues = useMemo(() => buildIssues({ site: f.site, health, crawl, alerts, live, peopleBy: peopleByHost(ga) }), [f.site, health, crawl, alerts, live, ga]);
   const totals = actionTotals(issues);
   const todoN = totals.pages + totals.jobs;
   const worst = issues[0]?.level;
-  const box = "card !border-transparent !p-3.5 h-[100px] w-full";
+  const box = "tint card !p-3.5 h-[100px] w-full";
   const needDot = todoN ? (worst === "bad" ? "bg-bad" : "bg-yellow-400") : "bg-good";
+  const needAccent = todoN ? (worst === "bad" ? ACCENT.red : ACCENT.amber) : ACCENT.green;
 
   return (
     <div className="grid grid-cols-3 gap-3">
-      <PopBox id="online" title="Online now" radius={18} className={box} render={() => <OnlineSheet site={f.site} />} label={pulseNow ? `Online now: ${realNow} real people` : `Online now: ${online}`}>
-        <Body label={<Label dot="bg-good" pulse>Online now</Label>} big={pulseNow ? n(realNow) : live ? n(online) : "–"} small={pulseNow ? (otherNow ? `${n(otherNow)} not real` : "real people") : liveAge(live?.generatedAt)} />
-      </PopBox>
-      <PopBox id="today" title="Visited today" radius={18} className={box} render={() => <TodaySheet site={f.site} range={f.range} />} label={`Visited today: ${today?.people ?? 0}`}>
-        <Body label={<Label dot="bg-brand">Visited today</Label>} big={today ? n(today.people) : "–"} small={today ? `${n(today.visits)} ${today.visits === 1 ? "visit" : "visits"}` : "tap to see"} />
-      </PopBox>
-      <PopBox id="needs" title="Needs a look" radius={18} className={`${box} ${todoN ? (worst === "bad" ? "!bg-bad/[.09]" : "!bg-yellow-400/[.09]") : ""}`} render={() => <NeedsSheet issues={issues} />} label={`Needs a look: ${actionLine(totals)}`}>
-        <Body label={<Label dot={needDot}>Needs a look</Label>} big={todoN.toLocaleString("en-US")} small={todoN ? (totals.pages ? "pages to fix" : "to fix") : "all clear"} />
-      </PopBox>
+      <div style={tint(ACCENT.green)} className="min-w-0">
+        <PopBox id="online" title="Online now" radius={18} className={box} render={() => <OnlineSheet site={f.site} />} label={pulseNow ? `Online now: ${now.people} real people, ${now.bots} bots` : `Online now: ${online}`}>
+          <Body label={<Label dot="bg-good" pulse>Online now</Label>} big={pulseNow ? n(now.people) : live ? n(online) : "–"} small={pulseNow ? (now.bots ? `real people · ${n(now.bots)} bots` : "real people") : liveAge(live?.generatedAt)} />
+        </PopBox>
+      </div>
+      <div style={tint(ACCENT.cyan)} className="min-w-0">
+        <PopBox id="today" title="Visited today" radius={18} className={box} render={() => <TodaySheet site={f.site} range={f.range} sum={sum} />} label={day ? `Visited today: ${day.people} real people` : `Visited today: ${today?.people ?? 0}`}>
+          <Body label={<Label dot="bg-brand">Visited today</Label>} big={day ? n(day.people) : today ? n(today.people) : "–"} small={day ? `real people · ${n(day.acted)} interacted` : today ? `${n(today.visits)} ${today.visits === 1 ? "visit" : "visits"}` : "tap to see"} />
+        </PopBox>
+      </div>
+      <div style={tint(needAccent)} className="min-w-0">
+        <PopBox id="needs" title="Needs a look" radius={18} className={box} render={() => <NeedsSheet issues={issues} />} label={`Needs a look: ${actionLine(totals)}`}>
+          <Body label={<Label dot={needDot}>Needs a look</Label>} big={todoN.toLocaleString("en-US")} small={todoN ? (totals.pages ? "pages to fix" : "to fix") : "all clear"} />
+        </PopBox>
+      </div>
     </div>
   );
 }

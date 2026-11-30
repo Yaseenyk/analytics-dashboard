@@ -340,7 +340,8 @@ export default function Watch() {
     return [...m.entries()].sort((a, b) => b[1].real + b[1].unclear + b[1].bot - (a[1].real + a[1].unclear + a[1].bot));
   }, [sum]);
   const silent = f.site === "all" ? SITE_HOSTS.filter((h) => !reporting.has(h)) : [];
-  const liveReal = live?.status.find((x) => x.status === "real")?.n ?? 0;
+  // real people now = everyone without bot evidence (interacted + only looked), like every other "real" number
+  const liveReal = (live?.status ?? []).filter((x) => x.status !== "bot").reduce((a, x) => a + x.n, 0);
   const all = f.site === "all";
   const c = ins?.compare;
 
@@ -412,11 +413,11 @@ export default function Watch() {
           <DataTable
             title="Your sites"
             note={silent.length ? `Not reporting yet: ${silent.map(site).join(", ")}.` : undefined}
-            cols={["Site", "Real", "Did nothing", "Bots"]}
-            fmt={[0, "n", "n", "n"]}
+            cols={["Site", "Real people", "Interacted", "Only looked", "Bots"]}
+            fmt={[0, "n", "n", "n", "n"]}
             bar={1}
             max={12}
-            rows={perSite.map(([h, o]) => [site(h), o.real, o.unclear, o.bot])}
+            rows={perSite.map(([h, o]) => [site(h), o.real + o.unclear, o.real, o.unclear, o.bot])}
           />
           <DataTable
             title="Who the bots are"

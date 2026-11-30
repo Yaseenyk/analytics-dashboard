@@ -5,10 +5,10 @@ import { SITES, SITE_HOSTS } from "@/lib/config";
 import { useGSC, useHealth, useHistory, useQueue } from "@/lib/data";
 import { gscMerge } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
-import { WAIT_DAYS, isReal, ledgerFlags, priorityOf, PRIORITY_ORDER, siteTrend, splitAll, splitIndex, type LedgerFlags, type Priority, type PriorityInfo } from "@/lib/indexing";
+import { WAIT_DAYS, isReal, ledgerFlags, priorityOf, PRIORITY_ORDER, siteTrend, splitIndex, type LedgerFlags, type Priority, type PriorityInfo } from "@/lib/indexing";
 import { inspectLink, plainState } from "@/lib/issues";
 import { copyText, markSent, unmarkSent, useReview } from "@/lib/reviewStore";
-import { PopBox } from "@/components/Pop";
+import { REASON_LABEL, reasonOf, type Reason } from "@/lib/home";
 import { Icon } from "@/components/ui";
 
 interface Row { url: string; host: string; state: string; crawled: string | null; pri: PriorityInfo; impr: number; flags: LedgerFlags; firstSeen: string | null }
@@ -23,7 +23,7 @@ const th = "whitespace-nowrap border-b border-line px-3 py-2 text-left text-[11.
 const td = "whitespace-nowrap px-3 py-2.5 text-[12.5px] text-mute";
 
 /** Every real "not indexed" page, joined with the Worker's ledger (drops, first seen) and with what you already sent. */
-function useRows(site: string): Row[] | null {
+export function useRows(site: string): Row[] | null {
   const h = useHealth().data;
   const q = useQueue().data;
   const f = useFilters();
@@ -49,9 +49,15 @@ function useRows(site: string): Row[] | null {
   }, [h, q, gsc, site, review]);
 }
 
+/** What a Home row opened the list on: pages that dropped out, or one Search Console reason. */
+export type Focus = "dropped" | Reason;
+const FOCUS_LABEL: Record<Focus, string> = { dropped: "Dropped out of Google", ...REASON_LABEL };
+
 /** Every page that is not in Google yet, in one scrolling table, with a button to send each one. */
-function Sheet({ site }: { site: string }) {
-  const rows = useRows(site);
+export function NotIndexedSheet({ site, focus: start }: { site: string; focus?: Focus }) {
+  const [focus, setFocus] = useState<Focus | undefined>(start);
+  const all = useRows(site);
+  const rows = useMemo(() => (all && focus ? all.filter((r) => (focus === "dropped" ? r.flags.dropped : reasonOf(r.state) === focus)) : all), [all, focus]);
   const review = useReview();
   const [q, setQ] = useState("");
   const [pri, setPri] = useState<Priority | "all">("all");
@@ -83,8 +89,14 @@ function Sheet({ site }: { site: string }) {
   const dropped = (rows ?? []).filter((r) => r.flags.dropped).length;
   const again = (rows ?? []).filter((r) => r.flags.stillOut !== null).length;
 
+  const focusBar = focus && (
+    <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-brand/10 px-3.5 py-2.5">
+      <span className="min-w-0 text-[13.5px] text-ink">Showing: <b>{FOCUS_LABEL[focus]}</b></span>
+      <button type="button" onClick={() => setFocus(undefined)} className="min-h-9 flex-none rounded-lg bg-white/[.08] px-3 text-[12.5px] font-semibold text-ink">Show all</button>
+    </div>
+  );
   if (!rows) return <p className="m-0 text-[15px] text-mute">Loading the list…</p>;
-  if (!rows.length) return <p className="m-0 text-[15px] text-mute">Every page we check is in Google.</p>;
+  if (!rows.length) return <div>{focusBar}<p className="m-0 text-[15px] text-mute">{focus ? "No pages in this group right now." : "Every page we check is in Google."}</p></div>;
 
   const send = async (r: Row) => {
     const ok = await copyText(r.url);
@@ -99,6 +111,7 @@ function Sheet({ site }: { site: string }) {
 
   return (
     <div>
+      {focusBar}
       <p className="m-0 text-[15px] leading-relaxed text-mute"><b className="text-[28px] text-ink">{rows.length.toLocaleString("en-US")}</b> {rows.length === 1 ? "page is" : "pages are"} not in Google yet. These are sitemap pages Google has looked at, or knows about, and has not added. New pages Google has not checked yet, and pages that say noindex on purpose, are left out.</p>
       <p className="m-0 mt-2 text-[12.5px] leading-relaxed text-dim">This list rebuilds itself after every daily Google check. A page that falls out of Google comes back to the top ({dropped} now), and so does a page you sent more than {WAIT_DAYS} days ago that is still out ({again} now). Google gives no way for a dashboard to press Request indexing, so each one still goes through Search Console.</p>
       {sites.length > 1 && (
@@ -192,26 +205,5 @@ function Sheet({ site }: { site: string }) {
       </div>
       <p className="m-0 mt-4 text-[12.5px] leading-relaxed text-dim">This counts the pages in your sitemaps, so it can be shorter than Search Console&apos;s own list, which also includes addresses that are not in a sitemap. See &ldquo;Why the numbers differ&rdquo; on the To do screen.</p>
     </div>
-  );
-}
-
-/** A full-width link under the four numbers on Home. Tap it to see every page that is not in Google yet. */
-export default function NotIndexedLink() {
-  const f = useFilters();
-  const rows = useRows(f.site);
-  const h = useHealth().data;
-  const sp = h ? splitAll((f.site === "all" ? SITE_HOSTS : [f.site]).map((x) => h.index?.[x])) : null;
-  const dropN = rows ? rows.filter((r) => r.flags.dropped).length : 0;
-  const extra = sp ? [sp.waiting ? `${sp.waiting.toLocaleString("en-US")} new, not checked yet` : "", sp.onPurpose ? `${sp.onPurpose.toLocaleString("en-US")} noindex on purpose` : "", sp.failed ? `${sp.failed.toLocaleString("en-US")} Google did not answer for in the last check` : ""].filter(Boolean).join(" · ") : "";
-  return (
-    <PopBox id="not-indexed" title="Not indexed" radius={20} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-white/[.04]" label={`Not indexed: ${rows?.length ?? 0} pages. ${extra ? `Not counted: ${extra}.` : ""}`} render={() => <Sheet site={f.site} />}>
-      <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-white/[.06] text-mute"><Icon name="health" className="h-[18px] w-[18px]" /></span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14.5px] font-semibold leading-tight">Not indexed</span>
-        <span className="mt-0.5 block truncate text-[12.5px] leading-tight text-dim">{rows ? (dropN ? `${dropN} dropped out of Google` : rows.length ? "Pages Google has not added" : "Every checked page is in") : "Loading…"}</span>
-      </span>
-      <span className="w-14 flex-none text-right font-mono text-[16px] font-semibold tabular-nums">{rows ? rows.length.toLocaleString("en-US") : "–"}</span>
-      <Icon name="chevron" className="h-4 w-4 flex-none -rotate-90 text-dim" />
-    </PopBox>
   );
 }

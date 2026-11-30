@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { DEFAULT_RANGES, GROUPS, SITES, TABS, tabsOf } from "@/lib/config";
-import { useMeta, useStamp } from "@/lib/data";
+import { useMeta } from "@/lib/data";
 import { FiltersProvider, useFilters } from "@/lib/filters";
 import { GA_NEEDS, GSC_TABS } from "@/lib/sections";
 import SavedChips from "@/components/SavedChips";
@@ -84,36 +84,21 @@ function Header() {
   const tab = useTab();
   const f = useFilters();
   const meta = useMeta();
-  const stamp = useStamp();
   const ranges = meta.data?.ranges ?? DEFAULT_RANGES;
   const r = ranges.find((x) => x.id === f.range) ?? ranges[1];
   const [span, setSpan] = useState("");
-  const [time, setTime] = useState("");
   useEffect(() => {
     const end = new Date();
     const start = new Date(end.getTime() - (r.days - 1) * 864e5);
     const fm = (d: Date) => d.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
     setSpan(`${fm(start)} – ${fm(end)}${f.cmp ? ` · vs previous ${r.days} days` : ""}`);
   }, [r.days, f.cmp]);
-  useEffect(() => {
-    setTime(stamp.liveAt ? new Date(stamp.liveAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "");
-  }, [stamp.liveAt]);
 
   return (
     <>
-      <header className="sticky top-0 z-30 -mx-5 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur-md sm:-mx-7 sm:px-7">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <Logo className="h-8 w-8 lg:hidden" />
-          <div className="min-w-0">
-            <h1 key={tab.id} className="m-0 truncate text-[17px] font-semibold leading-tight tracking-tight">{tab.title}</h1>
-          </div>
-        </div>
-        <div className="flex flex-none items-center gap-2 font-mono text-[11.5px] text-dim">
-          <NotificationBell />
-        </div>
-      </header>
-      <div className="pt-4">
-      <div className="text-[13px] leading-snug text-dim">{tab.what}</div>
+      <div className="pt-2">
+      <h1 key={tab.id} className="m-0 text-[22px] font-semibold leading-tight tracking-tight">{tab.title}</h1>
+      <div className="mt-1 text-[13px] leading-snug text-dim">{tab.what}</div>
       {tab.filters !== "none" && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <PopBox id="pick-site" title="Which site?" radius={999} className={CHIP} label="Choose a site" render={(close) => (
@@ -163,58 +148,121 @@ const NAV_SECTIONS: [string, string[]][] = [
   ["Manage", ["fix", "jobs", "tools", "help"]],
 ];
 
-function Nav({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+const TOP_LINKS = ["home", "watch", "leads", "search", "fix"];
+const linkLabel = (id: string, short: string) => (id === "visitors" ? "All numbers" : short);
+
+/** The menu's sections, each a list of links with the one-line "what" under the name (as SpotAI's Features menu does). */
+function MenuColumns({ onPick }: { onPick: () => void }) {
   const tab = useTab();
-  const [flip, setFlip] = useState(0); // bumps on every open/close so the logo plays its animation
+  return (
+    <>
+      {NAV_SECTIONS.map(([heading, ids]) => (
+        <div key={heading} className="min-w-0">
+          <p className="m-0 px-3 pb-1 pt-2 text-[12px] font-bold text-[#c4b5fd]">{heading}</p>
+          {ids.map((id) => {
+            const t = TABS.find((x) => x.id === id);
+            if (!t) return null;
+            const on = tab.id === t.id;
+            return (
+              <Link key={t.id} href={t.href} onClick={onPick} aria-current={on ? "page" : undefined} className={`flex items-start gap-3 rounded-[10px] px-3 py-2.5 transition-colors ${on ? "bg-brand/10" : "hover:bg-white/[.05] active:bg-white/[.07]"}`}>
+                <span className={`mt-[1px] grid flex-none place-items-center ${on ? "text-brand" : "text-mute"}`}><Icon name={t.icon} className="h-[17px] w-[17px]" /></span>
+                <span className="min-w-0">
+                  <b className={`block text-[14.5px] font-semibold ${on ? "text-brand" : "text-ink"}`}>{linkLabel(t.id, t.short)}</b>
+                  <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-mute">{t.what}</span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      ))}
+    </>
+  );
+}
+
+/**
+ * The top bar, built like the SpotAI site's header: logo and name on the left, the main links on the right with a "More" panel
+ * that opens on hover or tap, clear over the top of the page and solid with a hairline once the page scrolls. On a phone the
+ * links fold into a two-line menu button that opens a full-screen list (the bottom tab bar stays for one-tap moves).
+ */
+function TopBar() {
+  const tab = useTab();
+  const route = usePathname();
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => {
+    const main = document.querySelector("main");
+    const on = () => setSolid((main?.scrollTop ?? 0) > 24 || window.scrollY > 24);
+    on();
+    main?.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("scroll", on, { passive: true });
+    return () => { main?.removeEventListener("scroll", on); window.removeEventListener("scroll", on); };
+  }, []);
+  useEffect(() => { setOpen(false); setMenu(false); }, [route]);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMenu(false); } };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, []);
+  const inMore = !TOP_LINKS.includes(tab.id);
+  const under = <span aria-hidden="true" className="absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full bg-brand" />;
+  return (
+    <>
+      <header className={`topbar sticky top-0 z-30 -mx-5 sm:-mx-7 ${solid || open ? "is-solid" : ""}`}>
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-6 px-5 sm:px-7 lg:h-[72px]">
+          <Link href="/" className="logo-wrap flex min-w-0 items-center gap-2.5" aria-label="Analytics home">
+            <Logo className="h-[30px] w-[30px]" />
+            <span className="truncate text-[17px] font-semibold tracking-tight">Analytics</span>
+          </Link>
+          <nav aria-label="Sections" className="ml-auto hidden items-center gap-6 lg:flex">
+            {TOP_LINKS.map((id) => {
+              const t = TABS.find((x) => x.id === id);
+              if (!t) return null;
+              const on = tab.id === id;
+              return (
+                <Link key={id} href={t.href} aria-current={on ? "page" : undefined} className={`relative py-1 text-[14.5px] font-medium transition-colors ${on ? "text-ink" : "text-mute hover:text-ink"}`}>
+                  {t.short}
+                  {on && under}
+                </Link>
+              );
+            })}
+            <div className="relative" onPointerEnter={() => { window.clearTimeout(timer.current); setMenu(true); }} onPointerLeave={() => { timer.current = window.setTimeout(() => setMenu(false), 160); }}>
+              <button type="button" aria-haspopup="true" aria-expanded={menu} onClick={() => setMenu((x) => !x)} className={`relative inline-flex items-center gap-1.5 py-1 text-[14.5px] font-medium transition-colors ${menu || inMore ? "text-ink" : "text-mute hover:text-ink"}`}>
+                {inMore ? linkLabel(tab.id, tab.short) : "More"}
+                <Icon name="chevron" className={`h-3 w-3 transition-transform duration-200 ${menu ? "rotate-180" : ""}`} />
+                {inMore && under}
+              </button>
+              {menu && (
+                <div className="topmenu-panel absolute right-[-16px] top-[calc(100%+18px)] grid w-[760px] grid-cols-3 gap-2 rounded-2xl bg-[#171b22] p-2.5 before:absolute before:inset-x-0 before:-top-[18px] before:h-[18px] before:content-['']">
+                  <MenuColumns onPick={() => setMenu(false)} />
+                </div>
+              )}
+            </div>
+          </nav>
+          <div className="ml-auto flex flex-none items-center gap-2 lg:ml-0">
+            <NotificationBell />
+            <button type="button" onClick={() => setOpen((x) => !x)} aria-expanded={open} aria-controls="phone-menu" aria-label={open ? "Close the menu" : "Open the menu"} className="burger flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-[10px] bg-card2 lg:hidden">
+              <span /><span />
+            </button>
+          </div>
+        </div>
+      </header>
+      {open && (
+        <nav id="phone-menu" aria-label="All sections" className="fixed inset-x-0 bottom-0 top-[calc(64px+env(safe-area-inset-top,0px))] z-50 overflow-y-auto overscroll-contain bg-bg px-3 pb-[calc(24px+env(safe-area-inset-bottom))] pt-2 shadow-[inset_0_1px_0_var(--line)] animate-fadein lg:hidden">
+          <MenuColumns onPick={() => setOpen(false)} />
+        </nav>
+      )}
+    </>
+  );
+}
+
+function Nav() {
+  const tab = useTab();
   const [more, setMore] = useState(false);
   const rest = tabsOf("more");
   return (
     <>
-      <aside className={`sticky top-0 hidden h-screen flex-col gap-0.5 overflow-y-auto overflow-x-hidden border-r border-line bg-card/50 p-3 pt-5 lg:flex ${collapsed ? "side-collapsed" : ""}`}>
-        <div className="logo-wrap flex items-center gap-2.5 px-[3px] pb-5">
-          <m.button
-            key={flip}
-            type="button"
-            onClick={() => { setFlip((x) => x + 1); onToggle(); }}
-            aria-label={collapsed ? "Open the sidebar" : "Close the sidebar"}
-            title={collapsed ? "Open the sidebar" : "Close the sidebar"}
-            className="grid h-[34px] w-[34px] flex-none cursor-pointer place-items-center rounded-[10px] outline-none focus-visible:bg-white/10"
-            initial={flip ? { rotate: collapsed ? 180 : -180, scale: 0.55 } : false}
-            animate={{ rotate: 0, scale: 1 }}
-                        transition={{ type: "spring", stiffness: 260, damping: 15 }}
-          >
-            <Logo className="h-[34px] w-[34px]" />
-          </m.button>
-          <div className="side-hide">
-            <b className="block text-[14px] font-semibold">Analytics</b>
-            <span className="text-[12px] text-dim">Yaseen Khatib</span>
-          </div>
-        </div>
-        <nav aria-label="Sections" className="relative flex flex-col">
-          {NAV_SECTIONS.map(([heading, ids], si) => (
-            <div key={heading} className={si ? "mt-4" : ""}>
-              <div className="side-hide px-3 pb-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-dim">{heading}</div>
-              <div className="flex flex-col gap-0.5">
-                {ids.map((id) => {
-                  const t = TABS.find((x) => x.id === id);
-                  if (!t) return null;
-                  const on = tab.id === t.id;
-                  const label = t.id === "visitors" ? "All numbers" : t.short;
-                  return (
-                    <Link key={t.id} href={t.href} title={collapsed ? t.title : undefined} aria-current={on ? "page" : undefined} className={`group relative flex h-9 items-center gap-2.5 rounded-lg px-3 text-[13.5px] outline-none transition-colors duration-150 ${on ? "bg-white/[.07] font-medium text-ink" : "text-mute hover:bg-white/[.04] hover:text-ink"}`}>
-                      {on && <span aria-hidden="true" className="absolute -left-3 top-2 h-5 w-[3px] rounded-r bg-brand" />}
-                      <span className={`relative z-10 grid flex-none place-items-center ${on ? "text-brand" : ""}`}><Icon name={t.icon} className="h-[17px] w-[17px]" /></span>
-                      <span className="nav-label relative z-10">{label}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </nav>
-        <FootNote />
-      </aside>
-
       <div className="z-40 flex-none border-t border-line bg-card px-2 pb-[calc(8px+env(safe-area-inset-bottom))] pt-1.5 max-lg:order-2 lg:hidden">
       <nav aria-label="Main" className="grid grid-cols-4 gap-1">
         {GROUPS.map((g) => {
@@ -254,16 +302,6 @@ function Nav({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void
   );
 }
 
-function FootNote() {
-  const stamp = useStamp();
-  return (
-    <div className="mt-auto p-2.5 text-[11.5px] leading-relaxed text-dim">
-      <span className="mb-1.5 flex items-center gap-2 pl-[3px] text-good"><i className="live-dot flex-none" aria-hidden="true" /><span className="side-hide">{stamp.live ? "live" : "synced"}</span></span>
-      <div className="side-hide">GA4 + Search Console<br />Saved copy</div>
-    </div>
-  );
-}
-
 function Page({ children }: { children: ReactNode }) {
   const path = usePathname();
   return <div key={path} className="stagger mt-5 space-y-4">{children}</div>;
@@ -273,22 +311,20 @@ export function Shell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   const route = usePathname();
   useEffect(() => { mainRef.current?.scrollTo({ top: 0 }); }, [route]);
-  const [collapsed, setCollapsed] = useState(false);
-  useEffect(() => {
-    try { setCollapsed(localStorage.getItem("side-collapsed") === "1"); } catch { /* private window */ }
-  }, []);
-  const toggle = () => setCollapsed((c) => { try { localStorage.setItem("side-collapsed", c ? "0" : "1"); } catch { /* ignore */ } return !c; });
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={loadMotion} strict>
         <FiltersProvider>
           <PopProvider>
           <Backdrop />
-          <div className="shell-grid max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:flex max-lg:h-[100dvh] max-lg:flex-col lg:grid lg:min-h-screen lg:grid-cols-[var(--side)_minmax(0,1fr)]" style={{ "--side": collapsed ? "72px" : "224px" } as React.CSSProperties}>
-            <Nav collapsed={collapsed} onToggle={toggle} />
+          <div className="max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:flex max-lg:h-[100dvh] max-lg:flex-col lg:min-h-screen">
+            <Nav />
             <main ref={mainRef} className="min-w-0 px-5 pb-8 sm:px-7 max-lg:order-1 max-lg:min-h-0 max-lg:flex-1 max-lg:overflow-y-auto max-lg:overflow-x-hidden max-lg:overscroll-contain lg:pb-14">
-              <Header />
-              <Page>{children}</Page>
+              <TopBar />
+              <div className="mx-auto max-w-[1240px]">
+                <Header />
+                <Page>{children}</Page>
+              </div>
             </main>
           </div>
           </PopProvider>

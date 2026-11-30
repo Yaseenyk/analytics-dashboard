@@ -723,6 +723,17 @@
       ],
       "detail": "Google November 2026 core update (10-24 Nov). Esports impressions fell 86 -> 2 on 21 Nov; 17 of 89 sitemap pages indexed (55 of 66 on 24 Nov). spotai, solar and exams fell to 0 on 20-22 Nov; older sites unaffected. Technical checks clean. The Monday/Wednesday auto-release of templated guides was paused (PAUSED_AFTER 2026-11-28); 4 released guides stay live, 81 held. Recovery plan for the four sites drafted for owner approval after 1 Dec. Commit 26e8dfb.",
       "expect": "No new guide pages until the owner resumes; measure from 1 Dec and around the December 2026 core update."
+    },
+    {
+      "id": "2026-11-30-dashboard-home-redesign",
+      "date": "2026-11-30",
+      "title": "Dashboard Home: real people count everyone without bot evidence, SpotAI-style top bar, colour boxes, indexing-only list, owner tiles, pages in Google by site",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Online now and Visited today count interacted plus only-looked visitors (tracker), bots shown apart; Watch Online now and site table do the same. Top bar copied from the SpotAI header (clear until scroll, solid with hairline, More panel, phone menu button with full-screen list; bottom tab bar kept; desktop sidebar removed). Each Home box has its own accent colour. The list under the boxes shows only Google indexing (not indexed, dropped, crawled/discovered/unknown), each opening the Not indexed list narrowed to that group. New tiles: visits from AI answers, forms submitted, feedback sent, streamerOS installer clicks, WhatsApp taps, esports sign-ups. Charts and source lists removed from Home; per-site table of indexed / in sitemap / not indexed with the pages behind it. Home asks the tracker for summary and goals once (insights no longer), no new polling.",
+      "expect": "Home answers the owner's questions in one phone screen; tracker reads on Home stay the same or lower."
     }
   ]
 }
