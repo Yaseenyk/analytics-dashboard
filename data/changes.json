@@ -869,6 +869,17 @@
       ],
       "detail": "Pulse tracker: a form counts as a goal only when it asks for email or phone (chat, search and in-app forms left out, so the tracker matches the form inbox); a page whose code file fails to load reloads itself once (all sites). Esports: Post a scrim lets a captain create a team page in the form (zero scrims had ever been posted; one organiser tried 11 times on 28 Nov). streamerOS blog: Copy button on every code box (readers kept tapping code boxes). Dashboard: search, sort and ascending/descending on Home Google list and per-site list, Every visit, Forms, Feedback, Leads and every table.",
       "expect": "Fewer script errors; the first real scrims; forms counts that agree; lists you can search and order."
+    },
+    {
+      "id": "esports-ux-pass-2026-12-02",
+      "date": "2026-12-02",
+      "title": "Esports: phone UX pass on every page",
+      "kind": "design",
+      "hosts": [
+        "esports.streamerosai.com"
+      ],
+      "detail": "Audited all 106 public pages at phone and desktop size (axe WCAG 2 AA plus own checks). Before: no sideways scroll and no serious axe issues; small tap targets and sub-12px text in the shared header and footer on every page, layout jumps on 9 pages, 2 pages without an h1. Fixed: tool pages open with a short intro and the tool near the top (full lede after the tool), feedback bubble hides while scrolling down on phones, footer jump on API-loaded pages, sign-up/sign-in jump from the Google button, 44 px tap areas (footer, logo, breadcrumbs), 12 px minimum text in shared parts, no gradient headline text, h1 on invalid registration/join links, duplicate region names, an empty table header. After (local build): small text 102 to 14 pages (game badges), layout jumps 9 to 3 (font swap only). 990 unit tests pass (5 new). esports commit 4860497.",
+      "expect": "Tools are used more on phones (Pulse: taps on tool inputs), fewer dead taps and shorter time to first input."
     }
   ]
 }
