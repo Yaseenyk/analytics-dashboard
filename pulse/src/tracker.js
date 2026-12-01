@@ -254,8 +254,22 @@ export const TRACKER = String.raw`(function () {
     h.er++; dirty = true;
     if (h.er <= 3) h.em.push((String(m || 'error').slice(0, 110) + ' @' + String(f || '').split(/[?#]/)[0].split('/').pop().slice(0, 40) + ':' + (ln || 0)).slice(0, 160));
   }
-  w.addEventListener('error', function (e) { oops(e.message, e.filename, e.lineno); });
-  w.addEventListener('unhandledrejection', function (e) { var r = e.reason; oops('promise: ' + ((r && r.message) || r), '', 0); });
+  // A page whose code file failed to load (a slow network, or an old copy of the page asking for a file a newer deploy
+  // replaced) reloads itself once, so the visitor gets the current version instead of a half-working page. Once per
+  // page per tab, so it can never loop (owner, 2 Dec 2026).
+  function stale(m, f) {
+    m = String(m || '');
+    return /Loading (CSS )?chunk [\w-]+ failed|ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed/i.test(m) ||
+      (/SyntaxError|Unexpected token/i.test(m) && /\/_next\/static\//.test(String(f || '')));
+  }
+  function recover(m, f) {
+    if (!stale(m, f)) return;
+    var k = '_pr' + location.pathname;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (x) { return; }
+    flush(); setTimeout(function () { location.reload(); }, 150);
+  }
+  w.addEventListener('error', function (e) { oops(e.message, e.filename, e.lineno); recover(e.message, e.filename); });
+  w.addEventListener('unhandledrejection', function (e) { var r = e.reason; oops('promise: ' + ((r && r.message) || r), '', 0); recover((r && (r.name + ' ' + r.message)) || r, ''); });
   d.addEventListener('click', onClick, true);
 
   function flush() { if (h && (dirty || h.q.length)) send(); }
