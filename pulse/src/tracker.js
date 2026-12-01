@@ -20,6 +20,10 @@
  *    the owner's own visits can be left out. Ordinary visitors never get it.
  *  - Does nothing when Do Not Track or Global Privacy Control is on, or on localhost.
  */
+// 2 Dec 2026 (owner): a form counts as a goal only when it asks for an email or phone (contact, pre-register, buy,
+// feedback with a reply address) or is marked data-pulse-goal; chat, search and in-app forms (posting a scrim) are left
+// out. A page whose code file failed to load (slow network, or an old page asking for a file a newer deploy replaced)
+// reloads itself once per page per tab. Comments inside the script below are kept short: the script has a size budget.
 export const TRACKER = String.raw`(function () {
   'use strict';
   var d = document, w = window, n = navigator;
@@ -221,9 +225,7 @@ export const TRACKER = String.raw`(function () {
     var a = (f.getAttribute('action') || '').split(/[?#]/)[0].split('/').filter(Boolean).pop();
     return f.getAttribute('data-pulse-form') || f.getAttribute('name') || f.id || a || 'form';
   }
-  // Only a form that reaches the owner counts as a goal: one asking for an email or phone (contact, pre-register, buy,
-  // feedback with a reply address), or one marked data-pulse-goal. Chat boxes, search boxes and in-app forms (posting a
-  // scrim, a calculator) are left out; data-pulse-goal="no" leaves any form out (owner, 2 Dec 2026).
+  // a form goal = a form asking for email or phone, or data-pulse-goal (="no" leaves it out)
   function isLead(f) {
     var g = f.getAttribute('data-pulse-goal');
     if (g) return g !== 'no';
@@ -254,9 +256,7 @@ export const TRACKER = String.raw`(function () {
     h.er++; dirty = true;
     if (h.er <= 3) h.em.push((String(m || 'error').slice(0, 110) + ' @' + String(f || '').split(/[?#]/)[0].split('/').pop().slice(0, 40) + ':' + (ln || 0)).slice(0, 160));
   }
-  // A page whose code file failed to load (a slow network, or an old copy of the page asking for a file a newer deploy
-  // replaced) reloads itself once, so the visitor gets the current version instead of a half-working page. Once per
-  // page per tab, so it can never loop (owner, 2 Dec 2026).
+  // code file failed to load: reload once per page per tab
   function stale(m, f) {
     m = String(m || '');
     return /Loading (CSS )?chunk [\w-]+ failed|ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed/i.test(m) ||
