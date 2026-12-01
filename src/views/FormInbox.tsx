@@ -1,5 +1,6 @@
 "use client";
 
+import { ListTools, useListTools } from "@/components/ListTools";
 import { useMemo, useState, type ReactNode } from "react";
 import { type Lead, type LeadStatus, type LeadsFile, pulsePost, usePulse, useKey } from "@/lib/pulse";
 import { useFilters } from "@/lib/filters";
@@ -144,11 +145,16 @@ export function FormInbox() {
   const [openId, setOpenId] = useState("");
   const params = useMemo(() => ({ days: DAYS[f.range] ?? 365, site: f.site === "all" ? "" : f.site, b: bump }), [f.range, f.site, bump]);
   const { data, err } = usePulse<LeadsFile>("/v/leads", params, { key: keyStr, enabled: !!keyStr });
+  const base = !data ? null : show === "open" ? data.rows.filter((r) => r.status === "new" || r.status === "replied") : data.rows.filter((r) => r.status === show);
+  const lt = useListTools(base, {
+    text: (r) => [r.site, r.form, r.name, r.email, r.phone, r.message, r.path, r.note].join(" "),
+    sorts: [{ id: "time", label: "Date", key: (r) => r.ts }, { id: "site", label: "Site", key: (r) => r.site, dir: 1 }, { id: "name", label: "Name", key: (r) => r.name || "", dir: 1 }],
+  });
 
   if (!keyStr || err === "key") return <Locked setKey={setKey} wrong={err === "key"} />;
   const count = (s: LeadStatus) => data?.byStatus.find((x) => x.status === s)?.n ?? 0;
   const total = (data?.byStatus ?? []).reduce((a, x) => a + (x.status === "spam" ? 0 : x.n), 0);
-  const rows = !data ? [] : show === "open" ? data.rows.filter((r) => r.status === "new" || r.status === "replied") : data.rows.filter((r) => r.status === show);
+  const rows = lt.rows ?? [];
   const all = f.site === "all";
   const tabs: { id: LeadStatus | "open"; label: string; n: number }[] = [
     { id: "open", label: "Open", n: count("new") + count("replied") },
@@ -173,6 +179,7 @@ export function FormInbox() {
             </button>
           ))}
         </div>
+        <ListTools t={lt} label="forms" className="mt-3" />
         {!data ? (
           <div className="mt-3 space-y-2" aria-busy="true">{[0, 1, 2].map((i) => <div key={i} className="h-14 animate-pulse rounded-xl bg-fg/[.03]" />)}</div>
         ) : rows.length ? (

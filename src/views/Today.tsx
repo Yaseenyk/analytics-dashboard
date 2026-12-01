@@ -12,6 +12,7 @@ import { goalOf, indexBreakdown, inboxForms, notCounted, sources, trackerTotals 
 import { PopBox } from "@/components/Pop";
 import { Delta, Icon, Sk } from "@/components/ui";
 import { SitePages } from "./HomeIndex";
+import { ListTools, useListTools } from "@/components/ListTools";
 
 /**
  * Home, "Your sites today" (owner's brief, 30 Nov 2026: keep only what I need to see, add something of our own).
@@ -161,13 +162,33 @@ export default function Today() {
   const a = g ? gscTotals(g, f.site, false) : null;
   const b = g ? gscTotals(g, f.site, true) : null;
   const trend = g ? gscDaily(g, f.site).map((d) => d.clicks) : [];
-  const allTop = g ? gscMerge(g, f.site, list, 1) : null;
+  const allRows = useMemo(() => (g ? gscMerge(g, f.site, list, 1) : null), [g, f.site, list]);
+  const lt = useListTools(allRows, {
+    text: (r) => String(r[0]),
+    sorts: [
+      { id: "clicks", label: "Clicks", key: (r) => +r[1] + +r[2] / 1e7 },
+      { id: "shown", label: "Times shown", key: (r) => +r[2] },
+      { id: "pos", label: "Position", key: (r) => +r[4] || 999, dir: 1 },
+      { id: "az", label: "A to Z", key: (r) => String(r[0]), dir: 1 },
+    ],
+  });
+  const allTop = lt.rows;
   const top = allTop ? allTop.slice(0, 50) : null;
   const topMax = top && top.length ? Math.max(1, ...top.map((r) => +r[1])) : 1;
 
   const hosts = all ? SITE_HOSTS : [f.site];
   const ix = h ? indexBreakdown(hosts.map((x) => h.index?.[x])) : null;
-  const perSite = h ? hosts.map((x) => ({ host: x, s: h.index?.[x] })).filter((x) => x.s && x.s.inspected).sort((p, q) => (q.s!.indexed - p.s!.indexed) || (q.s!.inspected - p.s!.inspected)) : null;
+  const siteRows = useMemo(() => (h ? hosts.map((x) => ({ host: x, s: h.index?.[x] })).filter((x) => x.s && x.s.inspected) : null), [h, hosts.join()]);
+  const st = useListTools(siteRows, {
+    text: (r) => `${SITES[r.host] ?? ""} ${r.host}`,
+    sorts: [
+      { id: "in", label: "In Google", key: (r) => r.s!.indexed + r.s!.inspected / 1e5 },
+      { id: "pct", label: "% in Google", key: (r) => r.s!.indexed / r.s!.inspected },
+      { id: "not", label: "Not in Google", key: (r) => r.s!.inspected - r.s!.indexed },
+      { id: "name", label: "Site name", key: (r) => SITES[r.host] ?? r.host, dir: 1 },
+    ],
+  });
+  const perSite = st.rows;
 
   // the day in one plain sentence, built only from numbers on this page
   const story = (() => {
@@ -227,7 +248,8 @@ export default function Today() {
               <button key={k} type="button" aria-pressed={list === k} onClick={() => setList(k)} className={`min-h-10 flex-1 rounded-xl text-[13.5px] font-bold transition-colors ${list === k ? "bg-card text-ink shadow-[var(--shadow)] [html:not(.light)_&]:bg-[#eeeeff] [html:not(.light)_&]:text-[#0c0a24]" : "text-mute"}`}>{l}</button>
             ))}
           </div>
-          {top && top.length > 0 && <p className="m-0 mt-3 text-[12px] text-dim">{allTop!.length > top.length ? `Top ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`}, most clicks first · scroll the list</p>}
+          <ListTools t={lt} label={list === "pages" ? "pages" : "searches"} className="mt-3" />
+          {top && top.length > 0 && <p className="m-0 mt-3 text-[12px] text-dim">{allTop!.length > top.length ? `First ${n(top.length)} of ${n(allTop!.length)}` : `All ${n(top.length)}`} · scroll the list · position {"<"}10 is page one of Google</p>}
           <div className="mt-1 max-h-[340px] overflow-y-auto">
             {!top ? <div className="space-y-3 py-2"><Sk h={14} /><Sk h={14} /><Sk h={14} /></div> : top.length === 0 ? <p className="m-0 py-3 text-[13.5px] text-dim">Nothing in this range yet.</p> : top.map((r) => (
               <div key={String(r[0])} className="border-t border-line py-2.5 first:border-t-0">
@@ -295,8 +317,10 @@ export default function Today() {
             </>
           )}
         </div>
-        {perSite && perSite.length > 1 && (
+        {siteRows && siteRows.length > 1 && perSite && (
           <div className={`${BOX} !py-1.5`}>
+            <ListTools t={st} label="sites" className="py-2.5" />
+            {perSite.length === 0 && <p className="m-0 py-3 text-[13.5px] text-dim">No site matches that search.</p>}
             {perSite.map(({ host, s }) => {
               const pct = (100 * s!.indexed) / s!.inspected;
               return (

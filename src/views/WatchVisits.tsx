@@ -1,5 +1,6 @@
 "use client";
 
+import { ListTools, useListTools } from "@/components/ListTools";
 import { useEffect, useMemo, useState } from "react";
 import { n } from "@/lib/derive";
 import { useFilters } from "@/lib/filters";
@@ -49,7 +50,16 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
   const { data, err, detail } = usePulse<FeedRow[]>("/v/feed", params, { key: keyStr, enabled: !!keyStr });
   const since = Date.now() - days * 864e5;
   // newest first by the time the visit started, which is the time each card shows (the tracker sends them by last activity)
-  const inRange = data ? data.filter((r) => r.last >= since).sort((a, b) => b.ts - a.ts) : null;
+  const lt = useListTools(data ? data.filter((r) => r.last >= since) : null, {
+    text: (r) => [site(r.site), r.path, r.ref_host, r.ref_kind, regionName(r.country), r.device, r.browser, r.status].join(" "),
+    sorts: [
+      { id: "time", label: "Date", key: (r) => r.ts },
+      { id: "pages", label: "Pages opened", key: (r) => r.pages ?? 1 },
+      { id: "seen", label: "Time on screen", key: (r) => r.seen ?? 0 },
+      { id: "site", label: "Site", key: (r) => site(r.site), dir: 1 },
+    ],
+  });
+  const inRange = lt.rows;
   const rows = inRange ? inRange.slice(0, shown) : null;
   const more = !!inRange && (inRange.length > shown || (data!.length >= limit && inRange.length === data!.length && limit < 200));
 
@@ -90,6 +100,7 @@ export function EveryVisit({ keyStr, setKey }: { keyStr: string; setKey: (k: str
       {!data && !err && <div className="space-y-2.5"><Sk w="100%" h={96} /><Sk w="100%" h={96} /><Sk w="100%" h={96} /></div>}
       {rows && rows.length === 0 && <p className="m-0 text-[14px] text-mute">No visits like this in the last {days} days.</p>}
 
+      {data && <ListTools t={lt} label="visits" />}
       {rows && rows.length > 0 && (
         <ul className="m-0 max-h-[55vh] list-none space-y-2 overflow-y-auto rounded-2xl p-0 pr-1 sm:max-h-[520px]" onScroll={(e) => { const el = e.currentTarget; if (more && el.scrollTop + el.clientHeight > el.scrollHeight - 240) setShown((x) => (x < (inRange?.length ?? 0) || (data?.length ?? 0) >= limit ? x + STEP : x)); }}>
           {rows.map((r) => {

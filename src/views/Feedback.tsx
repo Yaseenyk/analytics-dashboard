@@ -1,5 +1,6 @@
 "use client";
 
+import { ListTools, useListTools } from "@/components/ListTools";
 import { useMemo } from "react";
 import { type LeadsFile, usePulse, useKey } from "@/lib/pulse";
 import { useFilters } from "@/lib/filters";
@@ -23,15 +24,20 @@ export default function Feedback() {
   const [keyStr, setKey] = useKey();
   const params = useMemo(() => ({ days: DAYS[f.range] ?? 365, site: f.site === "all" ? "" : f.site, b: 0 }), [f.range, f.site]);
   const { data, err } = usePulse<LeadsFile>("/v/leads", params, { key: keyStr, enabled: !!keyStr });
+  const lt = useListTools((data?.rows ?? []).filter((r) => /feedback/i.test(r.form)), {
+    text: (r) => [r.site, r.form, r.message, r.path, r.status].join(" "),
+    sorts: [{ id: "time", label: "Date", key: (r) => r.ts }, { id: "site", label: "Site", key: (r) => r.site, dir: 1 }],
+  });
   if (!keyStr || err === "key") return <Locked setKey={setKey} wrong={err === "key"} />;
-  const forms = (data?.rows ?? []).filter((r) => /feedback/i.test(r.form));
+  const forms = lt.rows ?? [];
   const esports = f.site === "all" || f.site === ESPORTS;
   return (
     <>
       {esports ? <Boundary label="Esports feedback"><EsportsCard part="feedback" /></Boundary> : (
         <Section title="Esports Hub app"><p className="m-0 text-[13.5px] text-mute">Only Esports Hub has an in-app feedback button. Pick All sites or Esports Hub to see it.</p></Section>
       )}
-      <Section title="Feedback forms on the sites" note="Form inbox · newest first" id="fb-forms">
+      <Section title="Feedback forms on the sites" note="Form inbox" id="fb-forms">
+        <ListTools t={lt} label="feedback" />
         {forms.length ? (
           <ul className="scrollbox scrollbox-tall m-0 list-none space-y-2.5 p-0">
             {forms.map((r) => <SubmissionCard key={r.id} title={site(r.site)} sub={r.form} status={r.status} at={r.ts} message={r.message || "(no message)"} foot={r.path ? `Sent from ${r.path}` : undefined} />)}

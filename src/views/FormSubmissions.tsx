@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { ListTools, useListTools } from "@/components/ListTools";
 import { type LeadsFile, usePulse, useKey } from "@/lib/pulse";
 import { useFilters } from "@/lib/filters";
 import { n } from "@/lib/derive";
@@ -20,15 +21,15 @@ const maskPhone = (p: string) => (p ? `…${p.replace(/\D/g, "").slice(-3)}` : "
 export default function FormSubmissions() {
   const f = useFilters();
   const [keyStr, setKey] = useKey();
-  const [q, setQ] = useState("");
   const days = DAYS[f.range] ?? 365;
   // same address and period as the Leads page, so both share one saved answer
   const params = useMemo(() => ({ days, site: f.site === "all" ? "" : f.site, b: 0 }), [days, f.site]);
   const { data, err } = usePulse<LeadsFile>("/v/leads", params, { key: keyStr, enabled: !!keyStr });
-  const rows = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    return (data?.rows ?? []).filter((r) => !t || [r.site, r.form, r.name, r.message, r.path, r.status].some((x) => String(x || "").toLowerCase().includes(t)));
-  }, [data, q]);
+  const lt = useListTools(data?.rows ?? null, {
+    text: (r) => [r.site, r.form, r.name, r.message, r.path, r.status].join(" "),
+    sorts: [{ id: "time", label: "Date", key: (r) => r.ts }, { id: "site", label: "Site", key: (r) => r.site, dir: 1 }, { id: "status", label: "Status", key: (r) => r.status, dir: 1 }],
+  });
+  const rows = lt.rows ?? [];
   if (!keyStr || err === "key") return <Locked setKey={setKey} wrong={err === "key"} />;
   const total = (data?.byStatus ?? []).reduce((a, x) => a + (x.status === "spam" ? 0 : x.n), 0);
   const spam = data?.byStatus.find((x) => x.status === "spam")?.n ?? 0;
@@ -41,8 +42,8 @@ export default function FormSubmissions() {
         <Tile icon="overview" title="Sites" value={data ? n(data.bySite.length) : null} sub={`${forms} different form${forms === 1 ? "" : "s"}`} src={src} />
         <Tile icon="help" title="Spam" value={data ? n(spam) : null} sub="Kept 30 days, then deleted" src={src} tone={spam ? "bad" : undefined} />
       </Grid>
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search forms, sites, names, messages" aria-label="Search form submissions" className="min-h-11 w-full !rounded-xl" inputMode="search" />
-      <Section title={`Every submission${data ? ` (${rows.length})` : ""}`} note="Newest first · India time" id="forms-list">
+      <Section title={`Every submission${data ? ` (${rows.length})` : ""}`} note="India time" id="forms-list">
+        <ListTools t={lt} label="form submissions" />
         <p className="m-0 text-[12.5px] leading-snug text-dim">Email and phone are shortened here. The full details, reply buttons and notes are on <Link href="/leads/" className="font-semibold text-brand">Leads</Link>.</p>
         {!data ? (
           err ? <Empty msg="Could not reach the form inbox. Reload to try again." /> : <div className="space-y-2.5"><Sk w="100%" h={110} /><Sk w="100%" h={110} /></div>
@@ -55,7 +56,7 @@ export default function FormSubmissions() {
             ))}
           </ul>
         ) : (
-          <Empty msg={q ? "Nothing matches that search." : "No forms sent in this period."} />
+          <Empty msg={lt.q ? "Nothing matches that search." : "No forms sent in this period."} />
         )}
       </Section>
     </>

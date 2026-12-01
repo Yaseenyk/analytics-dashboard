@@ -3,7 +3,7 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { fmtCell, type Fmt } from "@/lib/derive";
 import type { Cell } from "@/lib/types";
-import { Card, Empty, useMedia } from "./ui";
+import { Card, Empty, Icon, useMedia } from "./ui";
 
 export interface TableProps {
   title: string;
@@ -54,7 +54,7 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
   const topVal = bar != null ? Math.max(1, ...shown.map((r) => +r[bar] || 0)) : 0;
   const vis = shown.slice(0, limit);
   // A filter box only helps when there is something to search through.
-  const showFilter = rows.length > 8;
+  const showFilter = rows.length > 3;
   const showRows = rows.length > Math.min(max, 5);
   const wide = cols.length >= 6;
   const th = (i: number) => (col === i ? (dir > 0 ? "ascending" : "descending") : "none");
@@ -66,10 +66,15 @@ export function DataTable({ title, cols, rows, fmt = [], bar, sort, max = 10, no
       {(showFilter || rows.length > 1) && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {showFilter && <input type="text" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label={`Filter ${title}`} className="min-w-0 basis-full md:flex-1 md:basis-32" />}
-          {small && cols.length > 2 && rows.length > 1 && (
-            <select aria-label={`Sort ${title}`} value={col ?? 0} onChange={(e) => { setCol(+e.target.value); setDir(-1); }}>
-              {cols.map((c, i) => <option key={c + i} value={i}>Sort: {c}</option>)}
-            </select>
+          {small && rows.length > 1 && (
+            <>
+              <select aria-label={`Sort ${title}`} value={col ?? 0} onChange={(e) => { setCol(+e.target.value); setDir(-1); }}>
+                {cols.map((c, i) => <option key={c + i} value={i}>Sort: {c}</option>)}
+              </select>
+              <button type="button" onClick={() => { if (col === null) setCol(0); setDir(-dir); }} aria-label={dir > 0 ? "Ascending, tap for descending" : "Descending, tap for ascending"} className="inline-flex min-h-9 items-center gap-1 rounded-[10px] bg-card2 px-3 text-[13px] font-semibold text-ink">
+                <Icon name="chevron" className={`h-4 w-4 ${dir > 0 ? "rotate-180" : ""}`} />{dir > 0 ? "Asc" : "Desc"}
+              </button>
+            </>
           )}
           {showRows && (
             <select aria-label="Rows" value={limit} onChange={(e) => setLim(+e.target.value)}>

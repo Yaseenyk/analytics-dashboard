@@ -57,7 +57,7 @@ html.light {
     background-position: right 9px center;
   }
   select option { background: var(--card2); color: var(--text); }
-  input[type="text"], input:not([type]) {
+  input[type="text"], input[type="search"], input:not([type]) {
     @apply rounded-[10px] border border-line bg-card2 px-3 py-[7px] text-ink placeholder:text-dim;
   }
 }
@@ -232,3 +232,4 @@ html.light { --m1: #15803d; --m2: #4f46e5; --m3: #0e7490; --m4: #b45309; --m1-rg
 .no-scrollbar::-webkit-scrollbar { display: none; }
 /* one typeface everywhere (owner, 30 Nov 2026): the old monospace numbers and labels now use Chakra Petch with even-width digits */
 .font-mono { font-family: var(--font-inter), system-ui, sans-serif !important; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opacity: .6; }

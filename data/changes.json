@@ -855,6 +855,20 @@
       ],
       "detail": "Owner asked to restart every paused blogger. The streamerOS AI Blogger schedule (paused 19 Nov for the AdSense review) is back on: one post every Thursday at 09:00 UTC, first run 3 Dec. Checked the rest: esports guides resumed 30 Nov; SpotAI (queued to May 2027), portfolio (to 10 Dec), Campus, FitRank and Exams release daily from dated queues; LinkedIn bot and DEV.to cross-posting active. Solar, Sable and the sites-lab tool sites have no blog queue. streamer-os-website commit d1cc65c.",
       "expect": "One new streamerOS post a week; watch its indexing in Search Console."
+    },
+    {
+      "id": "fixes-2026-12-02",
+      "date": "2026-12-02",
+      "title": "Error and data fixes across sites; search and sort on every dashboard list",
+      "kind": "fix",
+      "hosts": [
+        "analytics.streamerosai.com",
+        "esports.streamerosai.com",
+        "streamerosai.com",
+        "all sites"
+      ],
+      "detail": "Pulse tracker: a form counts as a goal only when it asks for email or phone (chat, search and in-app forms left out, so the tracker matches the form inbox); a page whose code file fails to load reloads itself once (all sites). Esports: Post a scrim lets a captain create a team page in the form (zero scrims had ever been posted; one organiser tried 11 times on 28 Nov). streamerOS blog: Copy button on every code box (readers kept tapping code boxes). Dashboard: search, sort and ascending/descending on Home Google list and per-site list, Every visit, Forms, Feedback, Leads and every table.",
+      "expect": "Fewer script errors; the first real scrims; forms counts that agree; lists you can search and order."
     }
   ]
 }
