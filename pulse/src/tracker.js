@@ -221,16 +221,25 @@ export const TRACKER = String.raw`(function () {
     var a = (f.getAttribute('action') || '').split(/[?#]/)[0].split('/').filter(Boolean).pop();
     return f.getAttribute('data-pulse-form') || f.getAttribute('name') || f.id || a || 'form';
   }
+  // Only a form that reaches the owner counts as a goal: one asking for an email or phone (contact, pre-register, buy,
+  // feedback with a reply address), or one marked data-pulse-goal. Chat boxes, search boxes and in-app forms (posting a
+  // scrim, a calculator) are left out; data-pulse-goal="no" leaves any form out (owner, 2 Dec 2026).
+  function isLead(f) {
+    var g = f.getAttribute('data-pulse-goal');
+    if (g) return g !== 'no';
+    if (f.getAttribute('role') === 'search') return false;
+    return !!f.querySelector('input[type=email],input[type=tel],input[name*=email i],input[name*=phone i],input[autocomplete=email],input[autocomplete=tel]');
+  }
   d.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!e.isTrusted || !f || !f.getAttribute) return;
+    if (!e.isTrusted || !f || !f.getAttribute || !isLead(f)) return;
     forms[formName(f)] = 2;
     goal('form:' + formName(f));
   }, true);
   // A form someone started typing in: its name only. Reported when they leave the page without sending it.
   d.addEventListener('focusin', function (e) {
     var t = e.target, f = t && t.closest && t.closest('form');
-    if (h && e.isTrusted && f && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !forms[formName(f)]) forms[formName(f)] = 1;
+    if (h && e.isTrusted && f && isLead(f) && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !forms[formName(f)]) forms[formName(f)] = 1;
   }, true);
   function abandoned() {
     for (var k in forms) if (forms[k] === 1 && h && h.q.length < 30) { forms[k] = 3; h.q.push({ n: ++seq, t: Date.now() - h.t0, k: 'fab', l: k.slice(0, 40), h: '', x: 0, y: 0, g: '', z: 0 }); dirty = true; }
