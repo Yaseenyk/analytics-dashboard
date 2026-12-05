@@ -880,6 +880,17 @@
       ],
       "detail": "Audited all 106 public pages at phone and desktop size (axe WCAG 2 AA plus own checks). Before: no sideways scroll and no serious axe issues; small tap targets and sub-12px text in the shared header and footer on every page, layout jumps on 9 pages, 2 pages without an h1. Fixed: tool pages open with a short intro and the tool near the top (full lede after the tool), feedback bubble hides while scrolling down on phones, footer jump on API-loaded pages, sign-up/sign-in jump from the Google button, 44 px tap areas (footer, logo, breadcrumbs), 12 px minimum text in shared parts, no gradient headline text, h1 on invalid registration/join links, duplicate region names, an empty table header. After (local build): small text 102 to 14 pages (game badges), layout jumps 9 to 3 (font swap only). 990 unit tests pass (5 new). esports commit 4860497.",
       "expect": "Tools are used more on phones (Pulse: taps on tool inputs), fewer dead taps and shorter time to first input."
+    },
+    {
+      "id": "yaseen-mcp-2026-12-05",
+      "date": "2026-12-05",
+      "title": "MCP server for analytics and portfolio",
+      "kind": "feature",
+      "hosts": [
+        "all sites"
+      ],
+      "detail": "New Worker yaseen-mcp (https://yaseen-mcp.yaseenyk.workers.dev/mcp): 15 read-only tools over Search Console, Google index, Bing, GA4, our tracker (visitors, live, goals, problems), the change log and the portfolio concierge. Form submissions and single visits need the dashboard key. Works in Claude, ChatGPT, Gemini CLI, Cursor, VS Code. Reaches the other Workers through service bindings.",
+      "expect": "The owner can ask any AI about his sites in plain words."
     }
   ]
 }

@@ -1,0 +1,19 @@
+# yaseen-mcp: one MCP server (Streamable HTTP) for the owner's analytics and portfolio. Free plan; no storage, no secrets.
+# It only reads the saved copies the dashboard already publishes, our tracker's read endpoints and the portfolio concierge.
+# Deploy: `npx wrangler deploy` from this folder. Address: https://yaseen-mcp.yaseenyk.workers.dev/mcp
+name = "yaseen-mcp"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+# Our other Workers, reached directly (a Worker cannot fetch another Worker of the same account by its workers.dev address).
+[[services]]
+binding = "API"
+service = "analytics-api"
+
+[[services]]
+binding = "PULSE"
+service = "pulse"
+
+[[services]]
+binding = "CONCIERGE"
+service = "yaseen-concierge"
