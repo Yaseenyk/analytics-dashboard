@@ -290,6 +290,23 @@ export async function feed(env, q) {
     JOIN hits e ON e.sid=g.sid AND e.ts=g.t0 GROUP BY g.sid ORDER BY g.last DESC`, [...(site ? [site] : []), limit]);
 }
 
+/** Lead moments, one row each (owner, 10 Dec 2026: the Leads page): every file download and every email, phone or WhatsApp tap
+    by a real person in the last `days`, newest first, with the visit's source, country and device. Keyed, like the feed. */
+export async function moments(env, q) {
+  const site = siteOf(q.get('site'));
+  const days = num(q.get('days'), 90, 1, 90);
+  const since = Date.now() - days * 864e5;
+  return all(env, `SELECT c.ts, c.site, c.path, c.kind, c.label, c.href, hits.sid, hits.country, hits.device, hits.browser, hits.os,
+      (SELECT h0.ref_host FROM hits h0 WHERE h0.sid=hits.sid ORDER BY h0.ts LIMIT 1) AS ref_host,
+      (SELECT h0.ref_kind FROM hits h0 WHERE h0.sid=hits.sid ORDER BY h0.ts LIMIT 1) AS ref_kind,
+      (SELECT h0.path FROM hits h0 WHERE h0.sid=hits.sid ORDER BY h0.ts LIMIT 1) AS landing,
+      hits.utm_source, hits.utm_campaign, ${STATUS} AS status
+    FROM clicks c JOIN hits ON hits.id=c.hid
+    WHERE c.ts>=? AND hits.me=0 AND ${STATUS}!='bot'${site ? ' AND c.site=?' : ''}
+      AND (c.kind IN ('dl','mail','tel') OR (c.kind='out' AND (c.href LIKE '%wa.me%' OR c.href LIKE '%whatsapp%')))
+    ORDER BY c.ts DESC LIMIT 500`, [since, ...(site ? [site] : [])]);
+}
+
 /** The owner says "this visit was me" (or takes it back). The same visitor's other visits that day follow. */
 export async function markMine(env, body) {
   const sid = String((body && body.sid) || '');

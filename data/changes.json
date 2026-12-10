@@ -891,6 +891,17 @@
       ],
       "detail": "New Worker yaseen-mcp (https://yaseen-mcp.yaseenyk.workers.dev/mcp): 15 read-only tools over Search Console, Google index, Bing, GA4, our tracker (visitors, live, goals, problems), the change log and the portfolio concierge. Form submissions and single visits need the dashboard key. Works in Claude, ChatGPT, Gemini CLI, Cursor, VS Code. Reaches the other Workers through service bindings.",
       "expect": "The owner can ask any AI about his sites in plain words."
+    },
+    {
+      "id": "dashboard-leads-hub-2026-12-10",
+      "date": "2026-12-10",
+      "title": "Dashboard: Leads page replaces the Inbox",
+      "kind": "feature",
+      "hosts": [
+        "analytics.streamerosai.com"
+      ],
+      "detail": "Inbox tab replaced by Leads (bottom bar: Home, Visitors, Google, Leads). Overview: contact forms, waiting for a reply, résumé downloads, beta (app installer) downloads, other files, contact taps, latest activity. Contact forms: copy email/phone/message, Email, WhatsApp, Call, status (new/replied/won/lost/spam), private note, search/sort, CSV export. Downloads: each résumé, app and other file download by a real person with its true source, landing page, country and device; CSV export. Contact taps: each email, phone and WhatsApp tap. New keyed tracker endpoint /v/moments (each download and contact tap, real people, 90 days). /forms/ forwards to /leads/#forms; Feedback moved to the All pages sheet. 5 new unit tests.",
+      "expect": "The owner answers every lead quickly and sees which pages and sources bring résumé and beta downloads."
     }
   ]
 }

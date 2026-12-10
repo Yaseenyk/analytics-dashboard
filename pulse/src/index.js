@@ -6,7 +6,7 @@ import { cacheKey, cacheTable, governed, stored } from './cache.js';
 import { countingEnv, devMode } from './dev.js';
 import { esportsStats } from './esports.js';
 import { LEAD_RETENTION_DAYS, leadCors, listLeads, receiveLead, updateLead } from './leads.js';
-import { PK, RETENTION_DAYS, STATUS, authorised, clickmap, cors, feed, goals, ingest, insights, istDay, journey, json, live, markMine, meStep, summary } from './lib.js';
+import { PK, RETENTION_DAYS, STATUS, authorised, clickmap, cors, feed, goals, ingest, insights, istDay, journey, json, live, markMine, meStep, moments, summary } from './lib.js';
 import { TRACKER } from './tracker.js';
 
 // The free D1 plan allows 5M rows read a day and every dashboard poll scans a whole period, so answers are
@@ -158,11 +158,12 @@ async function handle(req, env) {
         if (url.pathname === '/v/live') {
           return json(await memo(env, ks + '|live', 8000, () => stored(env, cacheKey('/v/live', ks), 10000, () => live(env, q), fresh), fresh), ch, 200, 'public, max-age=30');
         }
-        if (['/v/feed', '/v/journey', '/v/clickmap'].includes(url.pathname)) {
+        if (['/v/feed', '/v/journey', '/v/clickmap', '/v/moments'].includes(url.pathname)) {
           if (!env.PULSE_KEY && !devMode(req, env)) return json({ error: 'PULSE_KEY is not set on the Worker' }, ch, 503);
           if (!authorised(req, env)) return json({ error: 'wrong key' }, ch, 401);
           if (url.pathname === '/v/feed') return json(await memo(env, ks + '|feed', 10000, () => governed(env, cacheKey('/v/feed', ks), (e) => feed(e, q), { fresh, baseGap: 30000, maxAge: 300000 }), fresh), ch);
           if (url.pathname === '/v/journey') return json(await memo(env, ks + '|journey', 30000, () => journey(env, q), fresh), ch);
+          if (url.pathname === '/v/moments') return json(await memo(env, ks + '|moments', 30000, () => moments(env, q), fresh), ch);
           return json(await memo(env, ks + '|clickmap', 30000, () => clickmap(env, q), fresh), ch);
         }
       } catch (e) {

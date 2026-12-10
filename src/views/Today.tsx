@@ -264,13 +264,13 @@ export default function Today() {
         </div>
       </Part>
 
-      <Part id="inbox" label={`Waiting for you · ${leadDays} days`} more={["/forms/", "Inbox"]}>
+      <Part id="inbox" label={`Waiting for you · ${leadDays} days`} more={["/leads/", "Leads"]}>
         <div className={BOX}>
           {locked ? (
             <Row label="Forms and feedback" sub="Enter your key once on Visitors, under Every visit" value="Locked" tone="dim" href="/watch/#visits" />
           ) : (
             <>
-              <Row label="New forms" sub={forms === null ? "Loading" : `${n(forms)} forms in all; new means you have not replied`} value={leads.data ? n(fresh) : "…"} tone={fresh ? "warn" : "dim"} href="/forms/" />
+              <Row label="New forms" sub={forms === null ? "Loading" : `${n(forms)} forms in all; new means you have not replied`} value={leads.data ? n(fresh) : "…"} tone={fresh ? "warn" : "dim"} href="/leads/#forms" />
               <Row label="Feedback" sub={esSite ? "From the apps, the contact page and feedback forms" : "Feedback forms"} value={fb === null ? "…" : n(fb)} href="/feedback/" />
             </>
           )}

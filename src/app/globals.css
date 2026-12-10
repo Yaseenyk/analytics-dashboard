@@ -198,7 +198,7 @@ html:not(.light) .orb:not(.orb-on) { background: #161438; }
 .dock-item.is-on svg { color: #4ade80; }
 .dock-fab { background: var(--grad); box-shadow: 0 6px 16px -6px rgba(99, 102, 241, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 .dock-fab:active { transform: scale(.94); }
-[id="now"], [id="google"], [id="inbox"], [id="from"], [id="indexed"], [id="people"], [id="visits"], [id="detail"], [id="links"], [id="pages"], [id="bing"] { scroll-margin-top: 110px; }
+[id="now"], [id="google"], [id="inbox"], [id="overview"], [id="forms"], [id="downloads"], [id="taps"], [id="from"], [id="indexed"], [id="people"], [id="visits"], [id="detail"], [id="links"], [id="pages"], [id="bing"] { scroll-margin-top: 110px; }
 .beat-run { stroke-dasharray: .12 .88; animation: beat 3.2s linear infinite; }
 @keyframes beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* small labels in the app's style: mono, spaced capitals */

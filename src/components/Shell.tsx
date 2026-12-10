@@ -160,7 +160,7 @@ function AllPages({ close }: { close: () => void }) {
   );
   return (
     <div className="space-y-1">
-      {block("Every day", ["home", "watch", "search", "forms", "feedback", "leads"])}
+      {block("Every day", ["home", "watch", "search", "leads", "feedback"])}
       {block("Your pages", ["fix", "pages", "changes"])}
       {block("Tools", ["jobs", "tools", "help"])}
     </div>

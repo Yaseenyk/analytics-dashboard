@@ -79,7 +79,7 @@ export const DEFAULT_RANGES: Range[] = [
   { id: "16m", days: 480, label: "Last 16 months" },
 ];
 
-export type GroupId = "home" | "watch" | "search" | "inbox" | "more";
+export type GroupId = "home" | "watch" | "search" | "leads" | "more";
 /** Which filters make sense on a page: all three, only the site picker, or none (a filter that changes nothing is hidden). */
 export type FilterMode = "all" | "site" | "none";
 export interface Tab {
@@ -95,16 +95,15 @@ export interface Tab {
 }
 /**
  * The pages (owner's brief, 30 Nov 2026: "only keep what I need to see"). Four places in the bottom bar (Home, Visitors, Google,
- * Inbox), a few more in the More sheet. Countries, Live, Rankings, Clarity and Ads were folded into Visitors and Google; their old
+ * Leads), a few more in the More sheet. Countries, Live, Rankings, Clarity and Ads were folded into Visitors and Google; their old
  * addresses forward there.
  */
 export const TABS: Tab[] = [
   { id: "home", href: "/", title: "Your sites today", short: "Home", icon: "overview", group: "home", filters: "all", what: "Who is here, what Google sends you, what is waiting for you, and what Google has indexed." },
   { id: "watch", href: "/watch/", title: "Visitors", short: "Visitors", icon: "live", group: "watch", filters: "all", what: "Everything our own script records: real people, where they came from, every visit, goals and problems." },
   { id: "search", href: "/search/", title: "Google and Bing", short: "Google", icon: "search", group: "search", filters: "all", what: "What people searched before they found you, the pages they clicked, who links to you, and Bing." },
-  { id: "forms", href: "/forms/", title: "Forms", short: "Forms", icon: "pages", group: "inbox", filters: "all", what: "Every form sent on any of your sites, newest first." },
-  { id: "feedback", href: "/feedback/", title: "Feedback", short: "Feedback", icon: "help", group: "inbox", filters: "all", what: "Everything people sent from inside your apps, newest first." },
-  { id: "leads", href: "/leads/", title: "Leads", short: "Leads", icon: "leads", group: "inbox", filters: "all", what: "Your lead pipeline: new, replied, won, lost, spam, with notes and reply buttons." },
+  { id: "leads", href: "/leads/", title: "Leads", short: "Leads", icon: "leads", group: "leads", filters: "all", what: "Everyone who showed intent: contact forms to copy, reply and track, résumé and beta downloads, and contact taps." },
+  { id: "feedback", href: "/feedback/", title: "Feedback", short: "Feedback", icon: "help", group: "more", filters: "all", what: "Everything people sent from inside your apps, newest first." },
   { id: "fix", href: "/fix/", title: "Not in Google", short: "Not in Google", icon: "todo", group: "more", filters: "site", what: "Pages Google has not added yet, why, and what to do for each." },
   { id: "pages", href: "/pages/", title: "Top pages", short: "Top pages", icon: "pages", group: "more", filters: "all", what: "Which pages people open the most." },
   { id: "changes", href: "/changes/", title: "What worked", short: "What worked", icon: "rankings", group: "more", filters: "all", what: "Every change we made and whether it helped, hurt or did nothing." },
@@ -125,13 +124,13 @@ export const GROUPS: Group[] = [
   { id: "home", label: "Home", icon: "overview", home: "/" },
   { id: "watch", label: "Visitors", icon: "live", home: "/watch/" },
   { id: "search", label: "Google", icon: "search", home: "/search/" },
-  { id: "inbox", label: "Inbox", icon: "inbox", home: "/forms/" },
+  { id: "leads", label: "Leads", icon: "leads", home: "/leads/" },
 ];
 export const tabsOf = (g: GroupId) => TABS.filter((t) => t.group === g);
 
 /**
  * The round buttons on the curve under the header. On Home, Visitors and Google they jump to a part of the page (`#id`); in the
- * Inbox they switch between Forms, Feedback and Leads (a path).
+ * Leads page they jump to Overview, Forms, Downloads and Taps.
  */
 export interface Orb { to: string; label: string; icon: string }
 export const ORBS: Partial<Record<GroupId, Orb[]>> = {
@@ -154,10 +153,11 @@ export const ORBS: Partial<Record<GroupId, Orb[]>> = {
     { to: "#pages", label: "Pages", icon: "pages" },
     { to: "#bing", label: "Bing", icon: "rankings" },
   ],
-  inbox: [
-    { to: "/forms/", label: "Forms", icon: "pages" },
-    { to: "/feedback/", label: "Feedback", icon: "help" },
-    { to: "/leads/", label: "Leads", icon: "leads" },
+  leads: [
+    { to: "#overview", label: "Overview", icon: "overview" },
+    { to: "#forms", label: "Forms", icon: "pages" },
+    { to: "#downloads", label: "Downloads", icon: "open" },
+    { to: "#taps", label: "Taps", icon: "leads" },
   ],
 };
 
