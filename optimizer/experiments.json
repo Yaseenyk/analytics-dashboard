@@ -8,7 +8,7 @@
       "q": "advanced scene switcher",
       "type": "description",
       "created": "2026-11-05",
-      "status": "live",
+      "status": "done",
       "baseline": {
         "pos": 8.4,
         "ctr": 0,
@@ -42,7 +42,14 @@
       "liveSince": "2026-11-17",
       "judgeAfter": "2026-12-15",
       "kind": "rank",
-      "note": "Applied by hand on 17 Nov 2026 (commit eea5022 in streamer-os-website) with a shorter description than the proposal, using only facts on the page."
+      "note": "Applied by hand on 17 Nov 2026 (commit eea5022 in streamer-os-website) with a shorter description than the proposal, using only facts on the page.",
+      "verdict": "same",
+      "delta": {
+        "pos": 0,
+        "ctr": 0,
+        "clicks": 0
+      },
+      "judged": "2026-12-21"
     },
     {
       "id": "2026-11-05-fitrank-blog-what-is-rostering",

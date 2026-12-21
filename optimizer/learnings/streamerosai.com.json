@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "date": "2026-12-21",
+      "type": "description",
+      "q": "advanced scene switcher",
+      "page": "https://streamerosai.com/blog/obs-advanced-scene-switcher-guide",
+      "verdict": "same",
+      "delta": {
+        "pos": 0,
+        "ctr": 0,
+        "clicks": 0
+      },
+      "note": ""
+    }
+  ]
+}
