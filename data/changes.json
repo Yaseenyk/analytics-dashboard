@@ -926,6 +926,50 @@
       ],
       "detail": "Owner asked to fix esports indexing (17 of 96 sitemap pages in Google on 22 Dec, 50 crawled-not-indexed incl. the home page). Guide queue paused again (PAUSED_AFTER 2026-12-22). 5 look-alike guides merged into stronger ones (registration form template, fixture maker, two custom-room guides, event gate check-in). 17 weak or off-core guides held out of search via src/content/search-hold.json (9 queue-released templated guides since 23 Nov, Hinglish duplicates, sponsor pitch, cricket poster, 4 guides that duplicate a tool). All stay online as noindex, follow. Sitemap 96 to 74. Not touched in this batch: player tools, the second compare page, pt-BR pages. esports commit e7c5914.",
       "expect": "Over 4-8 weeks: crawled-not-indexed falls and the home page and core tools return to the index. Judge on 20 Jan 2027 from health.json; do batch 2 only after that reading."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "esports-held-google-only-2026-12-23",
+      "title": "Esports: held guides hidden from Google only",
+      "kind": "seo",
+      "hosts": [
+        "esports.streamerosai.com"
+      ],
+      "detail": "The 17 held guides now carry <meta name=googlebot content=noindex> with robots index, follow, so Bing keeps them. Bing has 73 esports pages indexed against 16 in Google, and ChatGPT sent 130+ real visitors in 28 days (57 to the Free Fire points table). The 5 merged guides stay noindex for everyone. Player tools are NOT to be held: ChatGPT sends people to the name-style tools. esports commit 4d753da.",
+      "expect": "ChatGPT and Bing visits to esports hold steady while Google re-assesses."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "solar-recovery-2026-12-23",
+      "title": "Solar: Google asked to index English plus 7 translations",
+      "kind": "seo",
+      "hosts": [
+        "solar.streamerosai.com"
+      ],
+      "detail": "Core-update recovery (8 of 172 sitemap pages indexed; 156 were translations). English pages and the 7 translated pages that earned impressions stay; every other translated page is live and open to Bing but googlebot-noindex, out of the sitemap and hreflang. Sitemap 172 to 23. Undo: GOOGLE_CORE_ONLY = false in src/lib/site.ts. Commit bdf11b2.",
+      "expect": "More of the 23 core pages indexed by 20 Jan 2027."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "spotai-recovery-2026-12-23",
+      "title": "SpotAI: guide queue paused; five languages and seven guides hidden from Google only",
+      "kind": "seo",
+      "hosts": [
+        "spotai.streamerosai.com"
+      ],
+      "detail": "Core-update recovery (65 of 192 sitemap pages indexed). The guide queue is paused (GUIDES_PAUSED_AFTER 2026-12-23; the owner approved the cleanup on 23 Dec). te, ta, kn, mr and bn and seven guides that repeat a stronger page are googlebot-noindex, out of the sitemap and hreflang; they stay live and open to Bing. The Tamil and Marathi calories pages stay. Sitemap 192 to 65. The 5 planned merges are held only; their text is not merged yet. Undo: empty the lists in src/i18n/indexed.mjs. Commit a8584ca.",
+      "expect": "A larger share of the 65 core pages indexed by 20 Jan 2027."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "streameros-page-one-titles-2026-12-23",
+      "title": "streamerOS: titles and openings for three page-one posts",
+      "kind": "seo",
+      "hosts": [
+        "streamerosai.com"
+      ],
+      "detail": "Baseline, 28 days to 20 Dec: twitch-chat-overlay-obs 5,846 impressions, 46 clicks, position 8.8 (top query transparent twitch chat overlay, 1,058 impressions at 8.0); obs-replay-buffer 2,035 impressions, 3 clicks, 9.1; obs-scene-switcher-hotkey 1,493 impressions, 1 click, 8.2. Titles now use the searched wording; the chat overlay post opens with the transparent route. No facts changed. Commit 9be6ff5.",
+      "expect": "Higher click rate and position on these three pages; read on 20 Jan 2027."
     }
   ]
 }
