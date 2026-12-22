@@ -915,6 +915,17 @@
       ],
       "detail": "From 14 days of Pulse data. Esports: tapping a tool step number or title moves to its first field (dead taps on the tick, all 33 tools); bold overlay kit heading. streamerOS: swipe hint on the chat sentiment comparison table; docs headings no longer look like links (dead taps). Pulse: Outlook link-scanner errors and self-healing chunk-load errors count as noise, so script-error alerts mean real bugs. Esports backend: Download my data now includes tournament alerts and team-finder matching (7 tables of migration 0090 added to the shared privacy list; deletion already covered them). Tests: date-based fixtures fixed (11 backend tests and 1 browser test broke once 20 Dec / 1 Dec 2026 passed); a flaky rate-limit test made robust. Could not reproduce: the 17 s slow tap and the large layout jumps (single visits).",
       "expect": "Fewer dead taps on tools, cleaner error alerts, a complete data export, green CI."
+    },
+    {
+      "id": "esports-recovery-batch-1-2026-12-23",
+      "date": "2026-12-23",
+      "title": "Esports: core-update recovery batch 1",
+      "kind": "seo",
+      "hosts": [
+        "esports.streamerosai.com"
+      ],
+      "detail": "Owner asked to fix esports indexing (17 of 96 sitemap pages in Google on 22 Dec, 50 crawled-not-indexed incl. the home page). Guide queue paused again (PAUSED_AFTER 2026-12-22). 5 look-alike guides merged into stronger ones (registration form template, fixture maker, two custom-room guides, event gate check-in). 17 weak or off-core guides held out of search via src/content/search-hold.json (9 queue-released templated guides since 23 Nov, Hinglish duplicates, sponsor pitch, cricket poster, 4 guides that duplicate a tool). All stay online as noindex, follow. Sitemap 96 to 74. Not touched in this batch: player tools, the second compare page, pt-BR pages. esports commit e7c5914.",
+      "expect": "Over 4-8 weeks: crawled-not-indexed falls and the home page and core tools return to the index. Judge on 20 Jan 2027 from health.json; do batch 2 only after that reading."
     }
   ]
 }
