@@ -970,6 +970,17 @@
       ],
       "detail": "Baseline, 28 days to 20 Dec: twitch-chat-overlay-obs 5,846 impressions, 46 clicks, position 8.8 (top query transparent twitch chat overlay, 1,058 impressions at 8.0); obs-replay-buffer 2,035 impressions, 3 clicks, 9.1; obs-scene-switcher-hotkey 1,493 impressions, 1 click, 8.2. Titles now use the searched wording; the chat overlay post opens with the transparent route. No facts changed. Commit 9be6ff5.",
       "expect": "Higher click rate and position on these three pages; read on 20 Jan 2027."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "esports-footer-guide-log-2026-12-23",
+      "title": "Esports: footer guide log back to ten links",
+      "kind": "fix",
+      "hosts": [
+        "esports.streamerosai.com"
+      ],
+      "detail": "The Google-only holds and one merge of 23 Dec removed four of the ten featured guides from the footer (it showed six, and the footer browser test failed). Four listed guides replace them (custom room tournaments, Swiss system, battle royale points table, player ID cards), and the footer now tops up from the listed guides if a featured one drops out. No held page is linked from the footer. Commit 5092679.",
+      "expect": "No search effect expected; the Tests workflow is green again."
     }
   ]
 }
