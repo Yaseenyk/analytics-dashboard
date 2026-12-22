@@ -902,6 +902,19 @@
       ],
       "detail": "Inbox tab replaced by Leads (bottom bar: Home, Visitors, Google, Leads). Overview: contact forms, waiting for a reply, résumé downloads, beta (app installer) downloads, other files, contact taps, latest activity. Contact forms: copy email/phone/message, Email, WhatsApp, Call, status (new/replied/won/lost/spam), private note, search/sort, CSV export. Downloads: each résumé, app and other file download by a real person with its true source, landing page, country and device; CSV export. Contact taps: each email, phone and WhatsApp tap. New keyed tracker endpoint /v/moments (each download and contact tap, real people, 90 days). /forms/ forwards to /leads/#forms; Feedback moved to the All pages sheet. 5 new unit tests.",
       "expect": "The owner answers every lead quickly and sees which pages and sources bring résumé and beta downloads."
+    },
+    {
+      "id": "data-driven-fixes-2026-12-22",
+      "date": "2026-12-22",
+      "title": "Fixes from the tracker data: dead taps, error noise, privacy export, stale tests",
+      "kind": "fix",
+      "hosts": [
+        "esports.streamerosai.com",
+        "streamerosai.com",
+        "analytics.streamerosai.com"
+      ],
+      "detail": "From 14 days of Pulse data. Esports: tapping a tool step number or title moves to its first field (dead taps on the tick, all 33 tools); bold overlay kit heading. streamerOS: swipe hint on the chat sentiment comparison table; docs headings no longer look like links (dead taps). Pulse: Outlook link-scanner errors and self-healing chunk-load errors count as noise, so script-error alerts mean real bugs. Esports backend: Download my data now includes tournament alerts and team-finder matching (7 tables of migration 0090 added to the shared privacy list; deletion already covered them). Tests: date-based fixtures fixed (11 backend tests and 1 browser test broke once 20 Dec / 1 Dec 2026 passed); a flaky rate-limit test made robust. Could not reproduce: the 17 s slow tap and the large layout jumps (single visits).",
+      "expect": "Fewer dead taps on tools, cleaner error alerts, a complete data export, green CI."
     }
   ]
 }
