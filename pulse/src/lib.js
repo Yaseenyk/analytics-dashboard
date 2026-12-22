@@ -448,10 +448,13 @@ export async function insights(env, q) {
   const today = (botDay[0] && botDay[0].n) || 0;
   if (today >= 20 && today > 3 * Math.max(baseDaily, 1)) alerts.push({ id: `bots-${istDay(now)}`, level: 'warn', ts: now, site: '', title: `Bot traffic is high today: ${today} visits (usual ${Math.round(baseDaily)} a day)`, detail: 'Not real people. Nothing to fix unless numbers elsewhere look wrong.' });
   broken.filter((b) => b.last >= now - 48 * 36e5).forEach((b) => alerts.push({ id: `404-${b.site}${b.path}`, level: 'bad', ts: b.last, site: b.site, title: `Someone reached a broken page (${b.path})`, detail: b.ref_host ? `They came from ${b.ref_host}` : 'Typed or bookmarked address' }));
-  // a page whose only recent error messages are translation hydration noise does not get a "script error" alert
-  const noisy = new Set(errorMsgs.filter((e) => e.hydration && e.translated === e.n).map((e) => `${e.site}${e.path}`));
-  const realErr = new Set(errorMsgs.filter((e) => !(e.hydration && e.translated === e.n)).map((e) => `${e.site}${e.path}`));
-  errorMsgs.forEach((e) => { e.noise = e.hydration && e.translated === e.n ? 1 : 0; });
+  // Noise, not a bug in our code, so no "script error" alert (22 Dec 2026): hydration errors caused by Google Translate;
+  // "Object Not Found Matching Id" from Microsoft's Outlook/Teams link scanner; a code file that failed to load, which the
+  // tracker now answers by reloading the page once.
+  const isNoise = (e) => (e.hydration && e.translated === e.n) || /Object Not Found Matching Id/i.test(e.msg) || /Loading (CSS )?chunk [\w-]+ failed|ChunkLoadError/i.test(e.msg);
+  const noisy = new Set(errorMsgs.filter(isNoise).map((e) => `${e.site}${e.path}`));
+  const realErr = new Set(errorMsgs.filter((e) => !isNoise(e)).map((e) => `${e.site}${e.path}`));
+  errorMsgs.forEach((e) => { e.noise = isNoise(e) ? 1 : 0; });
   errors.forEach((e) => { e.noise = noisy.has(`${e.site}${e.path}`) && !realErr.has(`${e.site}${e.path}`) ? 1 : 0; });
   errors.filter((e) => e.last >= now - 48 * 36e5 && !e.noise).forEach((e) => alerts.push({ id: `js-${e.site}${e.path}`, level: 'warn', ts: e.last, site: e.site, title: `A script error happened on ${e.path}`, detail: `${e.errors} error${e.errors === 1 ? '' : 's'} in ${e.visits} visit${e.visits === 1 ? '' : 's'}` }));
   errorMsgs.filter((e) => e.last >= now - 48 * 36e5 && e.translated === e.n && !e.hydration).slice(0, 3).forEach((e) => alerts.push({ id: `tr-${e.site}${e.path}`, level: 'warn', ts: e.last, site: e.site, title: `Script errors on a translated page: ${e.path}`, detail: `The visitor's browser was translating the page. ${e.msg}` }));
