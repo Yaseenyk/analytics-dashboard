@@ -1002,6 +1002,17 @@
       ],
       "detail": "Owner's decision, 25 Dec 2026: esports.streamerosai.com is now esport.streamerosai.com and solar.streamerosai.com is now indiansolar.streamerosai.com (DNS and the GitHub Pages domains were switched by the owner). Baseline at the move: esports 16 of 74 sitemap pages indexed and 0 Google impressions since 24 Nov, 97 real people in 28 days (96 visits from ChatGPT), Bing 78 pages; solar 0 of 23 indexed, 3 real people, Bing 119 pages. Done: canonical, sitemap, hreflang, share links, IndexNow, tracker and form-inbox keys on both sites (esports 2a4d744, solar 8fe61d5); API allows the new origin and emails link to it (backend e5a2106, 71b5513); the old esports address redirects page by page from the new repo Yaseenyk/esports-redirect (meta refresh and script, canonical to the new URL, utm_source keeps the real source); dashboard, tracker, MCP and Search Console lists renamed and tracker rows renamed so history continues. The old solar address has no DNS record and no redirect. The 23 Dec recovery batches now sit on new hostnames, so the 20 Jan read measures the move and the cleanup together.",
       "expect": "New hostnames usually get two to three weeks of Google impressions before Google re-judges them (the pattern of 1-10 Nov). Read Search Console for both on 20 Jan 2027 and again in mid-February."
+    },
+    {
+      "id": "2026-12-25-chatbot-blogger-images-on-gemini-cloudflare",
+      "date": "2026-12-25",
+      "title": "streamerosai.com support chatbot fixed (Gemini), AI Blogger moved to Gemini, free image generation on Cloudflare",
+      "kind": "technical",
+      "hosts": [
+        "streamerosai.com"
+      ],
+      "detail": "The support chatbot (Worker streameros-chatbot) had been answering every question with an error since its OpenAI key stopped working; it now answers with gemini-2.5-flash through the Google key it already used for retrieval (replaced with the new key), checked live: price, platforms and an off-topic refusal. The AI Blogger now uses gemini-3-flash-preview (falls back to gemini-2.5-flash) with a new 800-word minimum; it has had no topics since early December, so nothing is published until scripts/topics.txt is refilled. The LinkedIn bot gets covers and memes again from a private Cloudflare Workers AI image worker (FLUX schnell, free), every picture checked by Gemini for stray text.",
+      "expect": "Chat answers on streamerosai.com work again. No change to blog content until topics are added."
     }
   ]
 }
