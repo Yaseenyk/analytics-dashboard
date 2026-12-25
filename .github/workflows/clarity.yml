@@ -27,6 +27,7 @@ jobs:
         run: node scripts/clarity.mjs
         env:
           CLARITY_TOKENS: ${{ secrets.CLARITY_TOKENS }}
+          CLARITY_TOKENS_EXTRA: ${{ secrets.CLARITY_TOKENS_EXTRA }}
       - name: Save the result
         run: |
           git config user.name "analytics-bot"

@@ -2,6 +2,7 @@
 // project per day and only the last 1 to 3 days, so this runs once a day (clarity.yml), asks for 3 days, and keeps its own history.
 //   Tokens: the CLARITY_TOKENS secret, a JSON object { "<host>": "<token>" }. A token is made in that Clarity project:
 //   Settings -> Data Export -> Generate new API token (project admin only). Sites without a token are skipped.
+//   CLARITY_TOKENS_EXTRA (optional, same shape) is laid over it, so one site's token can be added or replaced without retyping them all.
 //   node scripts/clarity.mjs        writes data/clarity.json (newest run last, 60 kept); scripts/build.mjs publishes it.
 import fs from "node:fs";
 
@@ -57,6 +58,15 @@ export function summarize(resp) {
   };
 }
 
+/** Sites that moved (25 Dec 2026). A token still saved under the old address is read as the new one, unless the new address has its own token. */
+export const MOVED = { "esports.streamerosai.com": "esport.streamerosai.com", "solar.streamerosai.com": "indiansolar.streamerosai.com" };
+/** Which token to use for which site: [{ key (name in the secret), host (name on the dashboard), moved }]. */
+export function planHosts(tokens) {
+  return Object.keys(tokens)
+    .filter((k) => tokens[k] && !(MOVED[k] && tokens[MOVED[k]]))
+    .map((k) => ({ key: k, host: MOVED[k] || k, moved: !!MOVED[k] }));
+}
+
 async function fetchOne(host, token) {
   const url = `${ENDPOINT}?numOfDays=3`;
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, signal: AbortSignal.timeout(30000) });
@@ -67,13 +77,18 @@ async function fetchOne(host, token) {
 async function main() {
   let tokens = {};
   try { tokens = JSON.parse(process.env.CLARITY_TOKENS || "{}"); } catch { console.error("CLARITY_TOKENS is not valid JSON"); process.exit(1); }
-  const hosts = Object.keys(tokens);
-  if (!hosts.length) { console.log("clarity: no tokens set, nothing to do"); return; }
+  try { tokens = { ...tokens, ...JSON.parse(process.env.CLARITY_TOKENS_EXTRA || "{}") }; } catch { console.warn("clarity: CLARITY_TOKENS_EXTRA is not valid JSON, ignored"); }
+  const plan = planHosts(tokens);
+  if (!plan.length) { console.log("clarity: no tokens set, nothing to do"); return; }
   const sites = {};
   const errors = [];
-  for (const h of hosts) {
-    try { sites[h] = await fetchOne(h, tokens[h]); console.log(`clarity: ${h} ok (${sites[h].sessions} sessions)`); }
-    catch (e) { errors.push(String(e.message || e)); console.warn(`clarity: ${e.message || e}`); }
+  for (const { key, host, moved } of plan) {
+    try {
+      const s = await fetchOne(host, tokens[key]);
+      // The project of an old address stops recording once the site loads its new project. Leave the site out then: no data is true, zero visits is not.
+      if (moved && !s.sessions) { console.log(`clarity: ${host} skipped (the old project for ${key} has no sessions; add a token for ${host})`); continue; }
+      sites[host] = s; console.log(`clarity: ${host} ok (${s.sessions} sessions)`);
+    } catch (e) { errors.push(String(e.message || e)); console.warn(`clarity: ${e.message || e}`); }
   }
   if (!Object.keys(sites).length) { console.error("clarity: every project failed, keeping the old file"); process.exit(1); }
   let file = { generatedAt: "", runs: [] };

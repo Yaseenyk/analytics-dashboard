@@ -1013,6 +1013,18 @@
       ],
       "detail": "The support chatbot (Worker streameros-chatbot) had been answering every question with an error since its OpenAI key stopped working; it now answers with gemini-2.5-flash through the Google key it already used for retrieval (replaced with the new key), checked live: price, platforms and an off-topic refusal. The AI Blogger now uses gemini-3-flash-preview (falls back to gemini-2.5-flash) with a new 800-word minimum; it has had no topics since early December, so nothing is published until scripts/topics.txt is refilled. The LinkedIn bot gets covers and memes again from a private Cloudflare Workers AI image worker (FLUX schnell, free), every picture checked by Gemini for stray text.",
       "expect": "Chat answers on streamerosai.com work again. No change to blog content until topics are added."
+    },
+    {
+      "id": "2026-12-25-new-analytics-streams-and-clarity-projects-esport-indiansolar",
+      "date": "2026-12-25",
+      "title": "Esports and solar: new Analytics streams and new Clarity projects for the new addresses",
+      "kind": "technical",
+      "hosts": [
+        "esport.streamerosai.com",
+        "indiansolar.streamerosai.com"
+      ],
+      "detail": "The owner made a new Analytics stream for each moved site (esports G-8YDX88TTKF, solar G-2FF39LDMQT) and deleted the two old streams (G-7BZ71GPLDW, G-9F1T1EQZBH); history stays in the property under the old hostnames. For a few hours on 25 Dec each esports page view was sent to both the old and the new stream, so that day's esports views may read high. Solar now loads the new stream directly; esports still loads the Tag Manager container, which forwards to the new stream. Both sites also switched to new Clarity projects made through Bing Webmaster Tools (esports zyi650rul5, solar zyi6aru22e); the old projects keep their recordings but get no new ones. The dashboard's Clarity export shows no numbers for these two sites until an API token for each new project is added (secret CLARITY_TOKENS_EXTRA).",
+      "expect": "No effect on visitors or search. Analytics for both sites continues under the new hostnames; Clarity numbers for both restart from zero on 25 Dec."
     }
   ]
 }

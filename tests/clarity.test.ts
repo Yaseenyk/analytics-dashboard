@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript, no type declarations
-import { summarize } from "../scripts/clarity.mjs";
+import { planHosts, summarize } from "../scripts/clarity.mjs";
 
 const resp = [
   { metricName: "Traffic", information: [{ totalSessionCount: "120", totalBotSessionCount: "45", distantUserCount: "70", PagesPerSessionPercentage: 1.8 }] },
@@ -38,5 +38,19 @@ describe("Clarity summary", () => {
     expect(s.humanSessions).toBeNull();
     expect(s.topPages).toEqual([]);
     expect(summarize(null).sessions).toBeNull();
+  });
+});
+
+describe("planHosts", () => {
+  it("reads a token saved under a moved site's old address as the new address", () => {
+    expect(planHosts({ "esports.streamerosai.com": "a", "yk.streamerosai.com": "b" })).toEqual([
+      { key: "esports.streamerosai.com", host: "esport.streamerosai.com", moved: true },
+      { key: "yk.streamerosai.com", host: "yk.streamerosai.com", moved: false },
+    ]);
+  });
+  it("prefers the new address's own token and skips empty ones", () => {
+    expect(planHosts({ "solar.streamerosai.com": "old", "indiansolar.streamerosai.com": "new", "x.example": "" })).toEqual([
+      { key: "indiansolar.streamerosai.com", host: "indiansolar.streamerosai.com", moved: false },
+    ]);
   });
 });
