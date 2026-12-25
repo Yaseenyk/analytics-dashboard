@@ -1025,6 +1025,17 @@
       ],
       "detail": "The owner made a new Analytics stream for each moved site (esports G-8YDX88TTKF, solar G-2FF39LDMQT) and deleted the two old streams (G-7BZ71GPLDW, G-9F1T1EQZBH); history stays in the property under the old hostnames. For a few hours on 25 Dec each esports page view was sent to both the old and the new stream, so that day's esports views may read high. Solar now loads the new stream directly; esports still loads the Tag Manager container, which forwards to the new stream. Both sites also switched to new Clarity projects made through Bing Webmaster Tools (esports zyi650rul5, solar zyi6aru22e); the old projects keep their recordings but get no new ones. The dashboard's Clarity export shows no numbers for these two sites until an API token for each new project is added (secret CLARITY_TOKENS_EXTRA).",
       "expect": "No effect on visitors or search. Analytics for both sites continues under the new hostnames; Clarity numbers for both restart from zero on 25 Dec."
+    },
+    {
+      "id": "2026-12-25-esports-fixes-from-visit-data",
+      "date": "2026-12-25",
+      "title": "Esports: fixes taken from 30 days of visit data (scrim form, points table status, Portuguese offer)",
+      "kind": "technical",
+      "hosts": [
+        "esport.streamerosai.com"
+      ],
+      "detail": "Read from the Pulse tracker (real visitors only, 25 Nov to 25 Dec). 1) Post a scrim: two captains pressed Post about ten times each and never got through, because the reason was shown far above the button or in developer words. The form now checks in the browser what the server refuses (phone numbers, links, @handles, emails), puts the message at the field, adds one line by the button, moves to the first field to fix, and makes a typed team name into a team when posting. 2) Points table: phone visitors tapped the step status pill (for example '8 places score') up to ten times, taking it for a button; it is plain text now on every tool step. 3) The 'Ver em portugues' offer shows when any browser language is Portuguese, not only the first, after Brazilian visitors with a Spanish-first browser machine-translated the English page. Not changed: typing delay on slow phones (measured, no single cause found), and the tracker still counts Microsoft data-centre visits that only moved a pointer as real people (49 visits in 30 days, mostly on fitrank and the portfolio).",
+      "expect": "A posted scrim on the board within the next few captains who try. Fewer dead taps on #pt-scale in the Pulse click list. Check on 25 Jan 2027."
     }
   ]
 }
