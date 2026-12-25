@@ -1,11 +1,11 @@
 // Daily lab speed test (Lighthouse, mobile, performance only) of every site's home page. Free: runs on the GitHub runner.
 // Appends one run to data/speed.json (newest last, 60 kept); scripts/build.mjs publishes it to the dashboard.
 //   node scripts/speed.mjs                 test all sites
-//   node scripts/speed.mjs solar.streamerosai.com   test only the named hosts (for trying it out)
+//   node scripts/speed.mjs indiansolar.streamerosai.com   test only the named hosts (for trying it out)
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
-const HOSTS = ["streamerosai.com", "yk.streamerosai.com", "fitrank.streamerosai.com", "campus.streamerosai.com", "spotai.streamerosai.com", "tools.streamerosai.com", "solar.streamerosai.com", "calc.streamerosai.com", "images.streamerosai.com", "math.streamerosai.com", "exams.streamerosai.com", "esports.streamerosai.com", "sable.streamerosai.com"];
+const HOSTS = ["streamerosai.com", "yk.streamerosai.com", "fitrank.streamerosai.com", "campus.streamerosai.com", "spotai.streamerosai.com", "tools.streamerosai.com", "indiansolar.streamerosai.com", "calc.streamerosai.com", "images.streamerosai.com", "math.streamerosai.com", "exams.streamerosai.com", "esport.streamerosai.com", "sable.streamerosai.com"];
 const only = process.argv.slice(2);
 const hosts = only.length ? only : HOSTS;
 const FILE = "data/speed.json";

@@ -29,10 +29,12 @@ import { TRACKER } from './tracker.js';
 
 export const SITES = [
   'streamerosai.com', 'yk.streamerosai.com', 'fitrank.streamerosai.com', 'campus.streamerosai.com',
-  'spotai.streamerosai.com', 'tools.streamerosai.com', 'solar.streamerosai.com', 'calc.streamerosai.com',
-  'images.streamerosai.com', 'math.streamerosai.com', 'exams.streamerosai.com', 'esports.streamerosai.com',
+  'spotai.streamerosai.com', 'tools.streamerosai.com', 'indiansolar.streamerosai.com', 'calc.streamerosai.com',
+  'images.streamerosai.com', 'math.streamerosai.com', 'exams.streamerosai.com', 'esport.streamerosai.com',
   'sable.streamerosai.com',
 ];
+/** Old addresses of sites that moved (25 Dec 2026: esports to esport, solar to indiansolar). Each now only redirects. */
+export const MOVED_FROM = ['esports.streamerosai.com', 'solar.streamerosai.com'];
 export const RETENTION_DAYS = 90;
 const ID = /^[a-z0-9]{8,24}$/;
 const KINDS = new Set(['link', 'out', 'btn', 'tab', 'input', 'mail', 'tel', 'dl', 'goal', 'fab', 'other']);
@@ -106,6 +108,9 @@ export function clean(m) {
   } catch { /* an unreadable referrer is treated as none */ }
   const utm = str(m.m, 130).split('|');
   const us = (utm[0] || '').replace(/[^\w .\-]/g, ''), um = (utm[1] || '').replace(/[^\w .\-]/g, ''), uc = (utm[2] || '').replace(/[^\w .\-]/g, '');
+  // A visit that came through the redirect on an old address: that page puts the place the person really came from in
+  // utm_source (a host such as chatgpt.com), so the source is not lost. With none, it counts as a direct visit.
+  if (MOVED_FROM.includes(refHost)) { refHost = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(us) ? us.toLowerCase().replace(/^www\./, '') : ''; refPath = ''; }
   const clicks = (Array.isArray(m.c) ? m.c : []).slice(0, 30).map((c) => ({
     n: int(c && c.n, 1, 1e6), t: int(c && c.t, 0, 864e5),
     k: KINDS.has(c && c.k) ? c.k : 'other', l: str(c && c.l, 40), h: str(c && c.h, 100).split(/[?#]/)[0],

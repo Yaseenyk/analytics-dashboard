@@ -136,8 +136,8 @@
    "newUnchecked": 0,
    "droppedFromSitemap": 0
   },
-  "solar.streamerosai.com": {
-   "property": "https://solar.streamerosai.com/",
+  "indiansolar.streamerosai.com": {
+   "property": "https://indiansolar.streamerosai.com/",
    "inspected": 172,
    "indexed": 8,
    "notIndexed": 164,
@@ -150,12 +150,12 @@
    },
    "urls": [
     [
-     "https://solar.streamerosai.com/about/",
+     "https://indiansolar.streamerosai.com/about/",
      "Crawled - currently not indexed",
      "2026-11-17"
     ],
     [
-     "https://solar.streamerosai.com/contact/",
+     "https://indiansolar.streamerosai.com/contact/",
      "Crawled - currently not indexed",
      "2026-11-23"
     ]
@@ -270,8 +270,8 @@
    "newUnchecked": 0,
    "droppedFromSitemap": 0
   },
-  "esports.streamerosai.com": {
-   "property": "https://esports.streamerosai.com/",
+  "esport.streamerosai.com": {
+   "property": "https://esport.streamerosai.com/",
    "inspected": 89,
    "indexed": 17,
    "notIndexed": 72,
@@ -283,12 +283,12 @@
    },
    "urls": [
     [
-     "https://esports.streamerosai.com/",
+     "https://esport.streamerosai.com/",
      "Crawled - currently not indexed",
      "2026-11-29"
     ],
     [
-     "https://esports.streamerosai.com/tools/",
+     "https://esport.streamerosai.com/tools/",
      "URL is unknown to Google",
      null
     ]

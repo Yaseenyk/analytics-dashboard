@@ -38,11 +38,11 @@ function rng(seed: number) {
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
 
-const SITES = ["calc.streamerosai.com", "esports.streamerosai.com", "yk.streamerosai.com", "streamerosai.com"];
+const SITES = ["calc.streamerosai.com", "esport.streamerosai.com", "yk.streamerosai.com", "streamerosai.com"];
 const PATHS = ["/", "/about/", "/tools/", "/guides/a/", "/guides/b/", "/pricing", "/blog/x"];
 const REFS: [string, string][] = [["direct", ""], ["search", "www.google.com"], ["search", "bing.com"], ["social", "linkedin.com"], ["internal", "x.com"], ["other", "news.example"], ["own", "streamerosai.com"], ["ai", "chatgpt.com"]];
 const KINDS = ["link", "out", "btn", "dl", "mail", "tel", "goal", "other", "fab", "input", "tab"];
-const HREFS = ["", "wa.me/91", "github.com/x", "play.google.com/store", "solar.streamerosai.com/", "example.org/p", "whatsapp.com/x", "apps.apple.com/a"];
+const HREFS = ["", "wa.me/91", "github.com/x", "play.google.com/store", "indiansolar.streamerosai.com/", "example.org/p", "whatsapp.com/x", "apps.apple.com/a"];
 const LABELS = ["SIP", "Download", "form:contact", "form:signup", "Buy", "span", "Close"];
 const MSGS = ["TypeError: x is not a function", "React error #418", "Hydration failed because", "ResizeObserver loop"];
 

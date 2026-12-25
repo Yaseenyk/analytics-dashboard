@@ -38,8 +38,8 @@ export interface Change { date: string; host: string; text: string }
  * the "What changed" sheet compares the week before with the days after.
  */
 export const CHANGES: Change[] = [
-  { date: "2026-11-13", host: "solar.streamerosai.com", text: "All 13 languages opened to Google" },
-  { date: "2026-11-10", host: "solar.streamerosai.com", text: "Hindi, Marathi and Gujarati opened to Google" },
+  { date: "2026-11-13", host: "indiansolar.streamerosai.com", text: "All 13 languages opened to Google" },
+  { date: "2026-11-10", host: "indiansolar.streamerosai.com", text: "Hindi, Marathi and Gujarati opened to Google" },
   { date: "2026-11-05", host: "streamerosai.com", text: "OBS posts: titles and descriptions rewritten" },
 ];
 

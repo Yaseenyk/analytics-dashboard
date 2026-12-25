@@ -95,7 +95,7 @@ describe("issues: alerts, live counts, good news", () => {
 
   it("flags an online count far out of line, without alarm", () => {
     const live: Live = { generatedAt: "x", streams: { dims: ["streamName"], mets: ["activeUsers"], rows: [["Esports Hub", 205]] }, pages: { dims: [], mets: [], rows: [] }, countries: { dims: [], mets: [], rows: [] } };
-    const it = buildIssues({ ...base, live, peopleBy: { "esports.streamerosai.com": 2 } }).find((x) => x.id === "odd-live-esports.streamerosai.com")!;
+    const it = buildIssues({ ...base, live, peopleBy: { "esport.streamerosai.com": 2 } }).find((x) => x.id === "odd-live-esport.streamerosai.com")!;
     expect(it.level).toBe("info");
     expect(it.title).toMatch(/205 people online, which looks too high/);
   });
@@ -134,7 +134,7 @@ describe("Search Console-style notifications and helpers", () => {
     expect(gscStyle({ id: "y", kind: "indexed", level: "good", title: "1 new page in Google on yk.streamerosai.com", at: "x" }).title).toBe("New pages indexed on Portfolio");
   });
   it("opens the Search Console property of the page's own site, written the way Search Console writes it", () => {
-    expect(inspectLink("https://esports.streamerosai.com/tools/bracket/")).toBe("https://search.google.com/search-console?resource_id=https%3A%2F%2Fesports.streamerosai.com%2F");
+    expect(inspectLink("https://esport.streamerosai.com/tools/bracket/")).toBe("https://search.google.com/search-console?resource_id=https%3A%2F%2Fesport.streamerosai.com%2F");
     expect(inspectLink("https://calc.streamerosai.com/x/")).toBe("https://search.google.com/search-console?resource_id=https%3A%2F%2Fcalc.streamerosai.com%2F");
     expect(inspectLink("https://streamerosai.com/blog/a")).toBe("https://search.google.com/search-console?resource_id=https%3A%2F%2Fstreamerosai.com%2F");
     expect(inspectLink()).toBe("https://search.google.com/search-console?resource_id=https%3A%2F%2Fstreamerosai.com%2F");
@@ -182,17 +182,17 @@ import { botCheck, effects, localAlerts } from "../src/lib/insights";
 describe("insights", () => {
   const ga = (rows: (string | number)[][]) => ({ range: "28d", days: 28, generatedAt: new Date().toISOString(), reports: { totals: { dims: ["hostName"], mets: ["sessions", "engagedSessions", "keyEvents"], rows } } }) as never;
   it("flags a site with many visits and almost none engaged as bots", () => {
-    const r = botCheck(ga([["esports.streamerosai.com", 100, 3, 0], ["yk.streamerosai.com", 100, 60, 4]]), "all");
-    expect(r.find((x) => x.host === "esports.streamerosai.com")?.suspect).toBe(true);
+    const r = botCheck(ga([["esport.streamerosai.com", 100, 3, 0], ["yk.streamerosai.com", 100, 60, 4]]), "all");
+    expect(r.find((x) => x.host === "esport.streamerosai.com")?.suspect).toBe(true);
     expect(r.find((x) => x.host === "yk.streamerosai.com")?.suspect).toBe(false);
   });
   it("does not flag a tiny sample", () => {
-    expect(botCheck(ga([["esports.streamerosai.com", 10, 0, 0]]), "all")[0].suspect).toBe(false);
+    expect(botCheck(ga([["esport.streamerosai.com", 10, 0, 0]]), "all")[0].suspect).toBe(false);
   });
   it("says too early when there is little data after a change", () => {
     const day = (d: string, c: number, i: number) => [d, c, i, 0, 10];
-    const g = { range: "28d", days: 28, generatedAt: "", search: { "https://solar.streamerosai.com/": { ok: true, daily: [day("2026-11-05", 1, 10), day("2026-11-06", 1, 10), day("2026-11-07", 1, 10), day("2026-11-08", 1, 10), day("2026-11-12", 2, 40)] } } } as never;
-    const e = effects(g, [{ date: "2026-11-10", host: "solar.streamerosai.com", text: "x" }]);
+    const g = { range: "28d", days: 28, generatedAt: "", search: { "https://indiansolar.streamerosai.com/": { ok: true, daily: [day("2026-11-05", 1, 10), day("2026-11-06", 1, 10), day("2026-11-07", 1, 10), day("2026-11-08", 1, 10), day("2026-11-12", 2, 40)] } } } as never;
+    const e = effects(g, [{ date: "2026-11-10", host: "indiansolar.streamerosai.com", text: "x" }]);
     expect(e[0].state).toBe("early");
   });
   it("warns when Google clicks fall by more than 40 percent", () => {

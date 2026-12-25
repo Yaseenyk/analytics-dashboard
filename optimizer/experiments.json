@@ -1189,9 +1189,9 @@
     },
     {
       "id": "2026-11-16-esports-guides-cod-mobile-tournament-rules-templ",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/guides/cod-mobile-tournament-rules-template/",
+      "page": "https://esport.streamerosai.com/guides/cod-mobile-tournament-rules-template/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -1214,9 +1214,9 @@
     },
     {
       "id": "2026-11-16-esports-guides-bgmi-team-names-ideas",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/guides/bgmi-team-names-ideas/",
+      "page": "https://esport.streamerosai.com/guides/bgmi-team-names-ideas/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -1398,9 +1398,9 @@
     },
     {
       "id": "2026-11-16-solar-mr-rooftop-solar-technical-specification",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/mr/rooftop-solar-technical-specifications-india/",
+      "page": "https://indiansolar.streamerosai.com/mr/rooftop-solar-technical-specifications-india/",
       "q": null,
       "kind": "index",
       "state": "Discovered - currently not indexed",
@@ -1413,7 +1413,7 @@
         "impr": 0,
         "clicks": 0
       },
-      "before": "https://solar.streamerosai.com/pm-surya-ghar-vendor-guide/",
+      "before": "https://indiansolar.streamerosai.com/pm-surya-ghar-vendor-guide/",
       "after": "Rooftop solar technical checklist",
       "rationale": "Add a clear, contextual internal link from the Vendor Guide page to this technical-specifications checklist so Google can find and fetch the page; the Vendor Guide is closely related and likely to be crawled, and the proposed anchor text describes the page accurately in 3–8 words.",
       "evidence": [],
@@ -1736,9 +1736,9 @@
     },
     {
       "id": "2026-11-16-esports-tools",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/",
+      "page": "https://esport.streamerosai.com/tools/",
       "q": null,
       "kind": "index",
       "state": "Discovered - currently not indexed",
@@ -1751,12 +1751,12 @@
         "impr": 0,
         "clicks": 0
       },
-      "before": "https://esports.streamerosai.com/",
+      "before": "https://esport.streamerosai.com/",
       "after": "Free tournament tools hub",
       "rationale": "Google's report explicitly says \"nothing important links to it.\" Adding a clear, descriptive internal link from the homepage (a high-priority page) with the anchor text 'Free tournament tools hub' gives crawlers a direct path to this tools index, signals its importance, and makes it far more likely to be fetched and indexed.",
       "evidence": [
-        "https://esports.streamerosai.com/",
-        "https://esports.streamerosai.com/tools/"
+        "https://esport.streamerosai.com/",
+        "https://esport.streamerosai.com/tools/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -1764,9 +1764,9 @@
     },
     {
       "id": "2026-11-16-esports-tools-brackets",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/brackets/",
+      "page": "https://esport.streamerosai.com/tools/brackets/",
       "q": null,
       "kind": "index",
       "state": "Discovered - currently not indexed",
@@ -1779,7 +1779,7 @@
         "impr": 0,
         "clicks": 0
       },
-      "before": "https://esports.streamerosai.com/",
+      "before": "https://esport.streamerosai.com/",
       "after": "Tournament bracket generator and TV",
       "rationale": "The page is known to Google but not fetched because it lacks prominent internal links. Adding a clear, descriptive link from the site homepage (the most authoritative internal page listed) will raise its importance for crawling and indexing. The anchor text is concise, matches the tool’s function (generator + live/TV view) and fits the site’s plain voice.",
       "evidence": [],
@@ -1789,9 +1789,9 @@
     },
     {
       "id": "2026-11-16-esports-tools-display-screen",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/display-screen/",
+      "page": "https://esport.streamerosai.com/tools/display-screen/",
       "q": null,
       "kind": "index",
       "state": "Discovered - currently not indexed",
@@ -1804,12 +1804,12 @@
         "impr": 0,
         "clicks": 0
       },
-      "before": "https://esports.streamerosai.com/tools/points-table/",
+      "before": "https://esport.streamerosai.com/tools/points-table/",
       "after": "Online scoreboard for TV and OBS",
       "rationale": "The points-table tool is a natural source of traffic for the display-screen (users create standings there then want a big-screen view). Adding a clear internal link with descriptive anchor text on the points-table page creates an important, contextual connection so Google can find and fetch the display-screen URL and understand its purpose.",
       "evidence": [
-        "https://esports.streamerosai.com/tools/display-screen/",
-        "https://esports.streamerosai.com/tools/points-table/"
+        "https://esport.streamerosai.com/tools/display-screen/",
+        "https://esport.streamerosai.com/tools/points-table/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -2069,9 +2069,9 @@
     },
     {
       "id": "2026-11-23-solar-about",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/about/",
+      "page": "https://indiansolar.streamerosai.com/about/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2094,9 +2094,9 @@
     },
     {
       "id": "2026-11-23-solar-contact",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/contact/",
+      "page": "https://indiansolar.streamerosai.com/contact/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2113,7 +2113,7 @@
       "after": "## How to send a clear correction or translation fix\nTo help me act quickly, include all of the following in your message:\n\n- The full page address (URL) where the issue appears.\n- A short description of the problem: the exact figure, sentence or word you think is wrong.\n- If available, a link to the official source or document you used to check the fact — I verify corrections against sources and update the page date when changed.\n- For translations: the language, the page and the exact sentence as it appears.\n- If you want data deleted, send the request from the same email address you originally used.\n\nDo not include Aadhaar numbers, bank details, OTPs or passwords — I never need them.",
       "rationale": "The page is currently short and largely a pointer to an email; adding a clear, actionable \"how to send\" section makes the contact page independently useful (shows the exact information visitors should provide), reduces repetition, and signals unique, practical content to crawlers.",
       "evidence": [
-        "https://solar.streamerosai.com/contact/"
+        "https://indiansolar.streamerosai.com/contact/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -2121,9 +2121,9 @@
     },
     {
       "id": "2026-11-23-solar-home",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/",
+      "page": "https://indiansolar.streamerosai.com/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2146,9 +2146,9 @@
     },
     {
       "id": "2026-11-23-solar-hi",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/hi/",
+      "page": "https://indiansolar.streamerosai.com/hi/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2171,9 +2171,9 @@
     },
     {
       "id": "2026-11-23-solar-bn",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/bn/",
+      "page": "https://indiansolar.streamerosai.com/bn/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2190,7 +2190,7 @@
       "after": "## এখান থেকে শুরু করুন\n\n### দ্রুত চেকলিস্ট: আবেদন করার আগে\n\n- আপনার বিদ্যুতের সাম্প্রতিক বিল হাতে রাখুন (কাস্টমার/কনজিউমার নম্বর দেখা যাবে)।\n- ভেন্ডরের কোটেশন PDF বা ই-মেইল সংরক্ষণ করুন — এটি আবেদন ও ভেরিফিকেশনের সময় লাগে।\n- সিস্টেমের মাপ (kW) নিশ্চিত করুন এবং কোটেশন-এ সেটি কীভাবে ব্যাখ্যা করা হয়েছে দেখুন।\n- আপনার রাজ্যটি কি বিশেষ শ্রেণীর মধ্যে পড়ে তা দেখে নিন (এটা ভর্তুকি নির্ধারণে গুরুত্বপূর্ণ)।\n- অনলাইনে আবেদন ও স্ট্যাটাস চেক করার জন্য লগইন-নাম কি দরকার হবে তা ভেন্ডর/বিল থেকে নোট করুন।\n- এখানে দেওয়া “দ্বিতীয় মতামত” অপশন ব্যবহার করে কোটেশন ও হিসাব যাচাই করুন — আমরা কেবল ব্যাখ্যা ও পরামর্শ দেই, ইনস্টলেশন পরিষেবা নয়।\n\nএই চেকলিস্টটি অনুসরণ করলে আবেদন ও ভর্তুকি যাচাই ধাপে ধাপে সহজ হবে।",
       "rationale": "A short, practical checklist makes the page immediately useful to visitors and distinguishes it from thin reference pages; it uses only tasks already implied by the page (bills, quotations, system size, state category, application/status, second opinion) and adds no new facts or figures, which should reduce Google’s ‘low-value’ signal.",
       "evidence": [
-        "https://solar.streamerosai.com/bn/"
+        "https://indiansolar.streamerosai.com/bn/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -2436,9 +2436,9 @@
     },
     {
       "id": "2026-11-23-esports-home",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/",
+      "page": "https://esport.streamerosai.com/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2461,9 +2461,9 @@
     },
     {
       "id": "2026-11-23-esports-tools-registration",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/registration/",
+      "page": "https://esport.streamerosai.com/tools/registration/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2480,7 +2480,7 @@
       "after": "## Quick organiser checklist\n1. Pick team size (solo, duo, 4+sub for squad, or 5+sub for 5v5) so the form shows the correct number of player lines.\n2. Type your event name at the top so every response is labelled.\n3. Decide how to collect entries: copy the questions into Google Forms/WhatsApp/print, or create a free account to get a registration link captains can use.\n4. Include a rules link and a yes/no consent line so teams confirm they read the rules.\n5. Add an under‑18 consent line and plan how you will record guardian consent before printing ID cards.\n6. Set a team limit and a closing time (if using the registration link) to avoid late entries.\n7. Test the form or link once, approve a sample team, and confirm the approved roster appears correctly for ID cards and gate check‑in.\n8. Share the form or link in your event channels (Discord, WhatsApp, college group) and monitor registrations from one list.",
       "rationale": "Adding a compact, actionable checklist turns the page from a descriptive template into a practical how-to that organisers can use immediately; this increases unique, useful content and reduces the chance Google treats the page as low-value or duplicate.",
       "evidence": [
-        "https://esports.streamerosai.com/tools/registration/"
+        "https://esport.streamerosai.com/tools/registration/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -2488,9 +2488,9 @@
     },
     {
       "id": "2026-11-23-esports-tools-poster",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/poster/",
+      "page": "https://esport.streamerosai.com/tools/poster/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2513,9 +2513,9 @@
     },
     {
       "id": "2026-11-23-esports-tools-groups",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/groups/",
+      "page": "https://esport.streamerosai.com/tools/groups/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -2532,7 +2532,7 @@
       "after": "### Practical uses and quick checklist\n\nUse this tool when you need a simple groups + knockout format for a live event — for example college fests, club or community tournaments. It runs in your browser with no account and accepts a list of teams (between 4 and 64).\n\nHow it helps\n- Split teams into 2–6 groups; group sizes differ by at most one.\n- Turn on pots to spread stronger teams across groups.\n- Each group plays a single round robin; the top teams from each group advance to a knockout where one loss eliminates.\n- Group tables and the knockout bracket update automatically as you type scores.\n\nQuick checklist before you start\n1. Paste or type one team per line.\n2. Pick number of groups and how many qualify from each.\n3. Enable pots if you want seeded distribution.\n4. Enter match scores as they finish so standings and the bracket stay current.\n\nTie-break rules are shown on the page (points, score difference, scores for, head‑to‑head, then name).",
       "rationale": "Adding a concise, practical “when to use” section makes the page useful on its own (not just an app UI) by explaining use cases, steps and benefits; that increases unique textual content Google can index without changing the tool. The section uses only details already present on the page.",
       "evidence": [
-        "https://esports.streamerosai.com/tools/groups/"
+        "https://esport.streamerosai.com/tools/groups/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -2540,9 +2540,9 @@
     },
     {
       "id": "2026-11-23-esports-tools-check-in",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/check-in/",
+      "page": "https://esport.streamerosai.com/tools/check-in/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3195,9 +3195,9 @@
     },
     {
       "id": "2026-11-30-solar-terms",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/terms/",
+      "page": "https://indiansolar.streamerosai.com/terms/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3214,7 +3214,7 @@
       "after": "## How to verify any figure (quick checklist)\n\nBefore you act on a number from this guide, use this quick checklist:\n\n- Click the source link shown next to the figure and read the linked document.\n- Check the official portal at pmsuryaghar.gov.in and your DISCOM for the current rule or rates.\n- Ask your vendor for a written quote that cites the official source before you pay or sign.\n- Note the page \"last updated\" date here and the date on the linked source to confirm recency.\n- If you find a discrepancy, email contact@streamerosai.com or use the contact page so I can investigate and correct the guide.\n\nThis checklist helps you confirm facts; it does not replace checking with official authorities or your DISCOM.",
       "rationale": "Adding a short, practical checklist turns the page from pure legal boilerplate into immediately useful guidance that helps readers verify the site's figures. That addresses Google's \"thin / low-value\" signal by increasing unique, actionable content that complements the rest of the site and encourages internal linking and sharing.",
       "evidence": [
-        "https://solar.streamerosai.com/terms/",
+        "https://indiansolar.streamerosai.com/terms/",
         "https://pmsuryaghar.gov.in"
       ],
       "competitors": [],
@@ -3223,9 +3223,9 @@
     },
     {
       "id": "2026-11-30-solar-mr",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/mr/",
+      "page": "https://indiansolar.streamerosai.com/mr/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3248,9 +3248,9 @@
     },
     {
       "id": "2026-11-30-solar-te",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/te/",
+      "page": "https://indiansolar.streamerosai.com/te/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3273,9 +3273,9 @@
     },
     {
       "id": "2026-11-30-solar-ta",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/ta/",
+      "page": "https://indiansolar.streamerosai.com/ta/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3292,7 +3292,7 @@
       "after": "## விண்ணப்பத்திற்கு முன் சரிபார்க்க வேண்டிய சுருக்கப்பட்ட பட்டியல்\n- வெண்டர் கொடுத்த தெளிவான முழு விலை மற்றும் சிஸ்டம் அளவை ஒப்பிடுங்கள்.\n- நீங்கள் முதலில் முழு கட்டணத்தை செலுத்த வேண்டும்; மானியம் பின்னர் திருப்பித் தரப்படும் என்பதை நினைவில் வைங்க.\n- தயார் செய்ய வேண்டிய அடிப்படை ஆவணங்கள்: அடையாளம், சமீப மின்சார நோட்டீஸ், வெண்டர் ரசீது/விலைப்பட்டியல், மற்றும் மானியத்துக்கான பெறுபேறு கணக்கு தகவல்.\n- நிறுவல்தொடர்பான புகைப்படங்கள், வெண்டர் ஒப்புதல் ஆவணங்கள் மற்றும் படிவங்களின் ஒригинல் பதிவுகளை சேமிக்கவும்.\n- உங்கள் மாநிலம் \"சிறப்பு வகை\" என்ற பட்டியலில் உள்ளதா என்பதைச் சரிபார்த்து மானியத்தின் தன்மை புரிந்து கொள்ளுங்கள்.\n- விண்ணப்ப நிலையை ஆன்லைனில் பார்க்கவும் மற்றும் வெண்டரின் தொடர்பு விவரங்களை பராமரிக்கவும்; தேவையான தடைகளை நீங்கள் தெளிவாக கேள்க.\nஇந்த பட்டியல் உங்கள் விண்ணப்பத்தை தெளிவாகவும் நடவடிக்கையாளியாகவும் மாற்ற உதவும் — உதவி கொடுப்பது மட்டுமே; நிறுவல் சேவை அல்ல.",
       "rationale": "பயனாளிக்கு உடனுக்குள் செயல்படக்கூடிய, தனித்துவமான மதிப்பு தரும் திரைப்படமான செயல்-பட்டியல் சேர்ப்பது பக்கத்தைக் குறிப்பறுக்கும் மற்றும் ‘thin’ உள்ளடக்கத்தை வலுப்படுத்தும்; இது பயனீடு, செயல்திறன் மற்றும் தனித்துவமான பயன்பாட்டை வெளிப்படுத்தி Google-ի தரவரிசையில் உதவலாம்.",
       "evidence": [
-        "https://solar.streamerosai.com/ta/",
+        "https://indiansolar.streamerosai.com/ta/",
         "MNRE Operational Guidelines for PM Surya Ghar (7 June 2024) ( சரிபார்த்த தேதி 2026-11-19 )"
       ],
       "competitors": [],
@@ -3301,9 +3301,9 @@
     },
     {
       "id": "2026-11-30-solar-gu",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/gu/",
+      "page": "https://indiansolar.streamerosai.com/gu/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3320,7 +3320,7 @@
       "after": "### અરજી પહેલાં દ્રુત ચેકલિસ્ટ\n\n- વેન્ડરના કુલ ક્વોટ અને પ્રતિ kWનો એક કૉપી સેવ કરો; ક્વોટમાં જે ખર્ચ લખ્યો છે તે જવાબદાર છે તે પુછો.\n- તમારી માસિક વીજબિલની આવર્તિ અને હાલનો બિલ તૈયાર રાખો — બચતનો અંદાજ લગાવતા સમય આ કામ આવશે.\n- તમારું રાજ્ય/કેંદ્રીય ક્ષેત્રની શ્રેણી ચૂકી ન જાઓ; તે સબસિડીની રકમ માટે મહત્ત્વપૂર્ણ છે.\n- અરજી માટે જરૂરી દસ્તાવેજો એકઠા કરો (ઓળખી પુરાવો, વીજબિલની નકલ, વેન્ડર ક્વોટ/ઇન્વોઇસ સ્કેન).\n- વેન્ડરની ઓળખ અને રજીસ્ટ્રેશન ચકાસો; ક્વોટ સમજવામાં શંકા હોય તો મફત બીજો અભિપ્રાય માંગો.\n- અરજી પછી મળેલી અરજી ID/સ્ટેટસ પાનું અને કોઈ પણ સૂચનોના સ્ક્રીનશોટ સहेજવો.\n\nઆ ચેકલિસ્ટ સીધું અને પ્રાયોગિક છે — સ્ટેપ્સ પાનામાં રહેલી વિગતો (ક્વોટ કેલ્ક્યુલેટર, રાજ્ય શ્રેણી અને સ્ટેટસ તપાસ) સાથે સીધા લાગુ પડે છે.",
       "rationale": "Adding a short, practical checklist increases the page's unique, immediately useful content (actions a user can take before applying) without introducing any new facts. That makes the page more actionable and less 'thin', which should reduce the chance Google treats it as low-value duplicate content.",
       "evidence": [
-        "https://solar.streamerosai.com/gu/"
+        "https://indiansolar.streamerosai.com/gu/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -3688,9 +3688,9 @@
     },
     {
       "id": "2026-11-30-esports-guides",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/guides/",
+      "page": "https://esport.streamerosai.com/guides/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3713,9 +3713,9 @@
     },
     {
       "id": "2026-11-30-esports-tools-id-cards",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/id-cards/",
+      "page": "https://esport.streamerosai.com/tools/id-cards/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3732,7 +3732,7 @@
       "after": "## Event-day printing & gate checklist\n- Generate a single PDF at real size and inspect one page: check crop marks, spacing and that fronts and backs line up (backs are mirrored on their own pages).\n- Decide A4 or US Letter and whether you need 3 mm bleed for a print shop; request a printed proof before any PVC run.\n- If you use tight spacing for pre-cut or perforated stock, set the gap and margin carefully so cards don’t touch.\n- Verify each card shows the correct role (Player, Coach, Staff, VIP, etc.) and that photos and logos appear as expected.\n- Choose a passphrase for signed QR codes and keep it among organisers; make an offline check-in pack if you will scan on a single phone.\n- When scanning Aadhaar cards (with permission), confirm only the last four digits are kept and no full numbers are uploaded.\n- Do a quick test scan at the gate to confirm QR signatures are accepted and copied/edited passes are rejected.",
       "rationale": "Adding a short, practical checklist turns the page from a feature list into a useful, action-oriented resource organisers can follow immediately. This reduces perceived thinness by giving unique, task-focused value (printing checks, gate workflow, security steps) without introducing new facts.",
       "evidence": [
-        "https://esports.streamerosai.com/tools/id-cards/"
+        "https://esport.streamerosai.com/tools/id-cards/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -3740,9 +3740,9 @@
     },
     {
       "id": "2026-11-30-esports-tools-points-table",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/points-table/",
+      "page": "https://esport.streamerosai.com/tools/points-table/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3765,9 +3765,9 @@
     },
     {
       "id": "2026-11-30-esports-tools-double-elimination",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/double-elimination/",
+      "page": "https://esport.streamerosai.com/tools/double-elimination/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -3790,9 +3790,9 @@
     },
     {
       "id": "2026-11-30-esports-tools-round-robin",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/round-robin/",
+      "page": "https://esport.streamerosai.com/tools/round-robin/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4208,9 +4208,9 @@
     },
     {
       "id": "2026-12-07-solar-about",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/about/",
+      "page": "https://indiansolar.streamerosai.com/about/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4234,9 +4234,9 @@
     },
     {
       "id": "2026-12-07-solar-contact",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/contact/",
+      "page": "https://indiansolar.streamerosai.com/contact/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4260,9 +4260,9 @@
     },
     {
       "id": "2026-12-07-solar-home",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/",
+      "page": "https://indiansolar.streamerosai.com/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4279,8 +4279,8 @@
       "after": "## Quick checklist before you apply\n- Check eligibility and whether your state is a special-category state. If in doubt, open the scheme details and your state’s guidance.\n- Ask the vendor for a fully itemised quote and keep a copy. Use the on-page calculator or send the quote here for a free second opinion.\n- Confirm the modules meet the Domestic Content Requirement and that the vendor is registered under the scheme.\n- Make sure the contract includes the vendor’s obligation to repair and maintain the plant for the guaranteed period.\n- Be prepared to pay the vendor first and to submit the required documents to your DISCOM for subsidy reimbursement. Track your application status on the official portal.",
       "rationale": "Adding a short, actionable checklist turns the page from a summary into a practical tool visitors can use immediately, increasing perceived value and uniqueness versus other pages and helping Google see it as useful content.",
       "evidence": [
-        "https://solar.streamerosai.com/",
-        "https://solar.streamerosai.com/as/pm-surya-ghar-subsidy/"
+        "https://indiansolar.streamerosai.com/",
+        "https://indiansolar.streamerosai.com/as/pm-surya-ghar-subsidy/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -4289,9 +4289,9 @@
     },
     {
       "id": "2026-12-07-solar-hi",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/hi/",
+      "page": "https://indiansolar.streamerosai.com/hi/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4315,9 +4315,9 @@
     },
     {
       "id": "2026-12-07-solar-bn",
-      "host": "solar.streamerosai.com",
+      "host": "indiansolar.streamerosai.com",
       "repo": "Yaseenyk/solar-site",
-      "page": "https://solar.streamerosai.com/bn/",
+      "page": "https://indiansolar.streamerosai.com/bn/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4334,7 +4334,7 @@
       "after": "## কোটেশন যাচাই: দ্রুত চেকলিস্ট\n\nএটি কোটেশন পাঠানোর আগে বা পরে দ্রুত দেখে নিন — সহজ ধাপগুলো নিজে করে দেখলে সিদ্ধান্ত নেওয়া সুবিধাজনক হয়:\n\n- সিস্টেম সাইজ নিশ্চিত করুন (kW) — কোটেশনে লেখা সাইজ আপনার চাহিদার সঙ্গে মিলছে কি না।\n- মোট কোটেশন ও ভগ্নাংশ চেক করুন — ভেন্ডর কি সব উপাদান (প্যানেল, ইনভার্টার, মাউন্টিং, BOS, ইনস্টলেশন চার্জ) আলাদা করে দিয়েছেন?\n- ভর্তুকি দেখার ধরন জেনে নিন — কোটেশনে ভর্তুকি আলাদা করে আছে নাকি চূড়ান্ত মূল্যে আছে; এখানে মনে রাখবেন: আপনাকে আগে পুরো কোটেশনের টাকা দিতে হবে এবং ভর্তুকি পরে ফেরত দেওয়া হয়।\n- ওয়ারেন্টি ও সার্ভিস টার্মস দেখুন — প্যানেল ও ইনভার্টারের ওয়ারেন্টি, ইনস্টলেশনের পর সার্ভিস কেমন পাওয়া যাবে তা নিশ্চিত করুন।\n- কাগজপত্র রাখুন — কোটেশনের স্ক্যান/ফটো, ভেন্ডরের যোগাযোগ ও রশিদ সংরক্ষণ করুন; এগুলো আবেদন ও ভর্তুকি ট্র্যাক করতে কাজে লাগবে।\n\nএই চেকলিস্ট খুঁটিয়ে দেখলে কোটেশনের অপ্রত্যাশিত খরচ ও ভুল বোঝাবুঝি কমবে।",
       "rationale": "Adding a concise, actionable checklist creates unique, practical content that users can act on immediately and is not just a repeat of headings; this increases the page's standalone usefulness and reduces the chance Google judges it as low-value/duplicative.",
       "evidence": [
-        "https://solar.streamerosai.com/bn/"
+        "https://indiansolar.streamerosai.com/bn/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -4625,9 +4625,9 @@
     },
     {
       "id": "2026-12-07-esports-home",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/",
+      "page": "https://esport.streamerosai.com/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4650,9 +4650,9 @@
     },
     {
       "id": "2026-12-07-esports-tools",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/",
+      "page": "https://esport.streamerosai.com/tools/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4675,9 +4675,9 @@
     },
     {
       "id": "2026-12-07-esports-tools-brackets",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/brackets/",
+      "page": "https://esport.streamerosai.com/tools/brackets/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4694,7 +4694,7 @@
       "after": "### Event-day checklist and common mistakes\n- Paste the final team list only after registration closes, and put the best seed first so byes go to top seeds.  \n- Check the bracket size: names beyond the 64th are ignored and the tool rounds up to the next power of two so byes are added automatically.  \n- Look for duplicate names and blank lines after pasting; the tool removes them but fix obvious duplicates before you print.  \n- If you plan to show the bracket on a TV or stream, press “Open the screen” and keep the tool page open; the screen updates as you click winners.  \n- To save a copy, use the browser Print dialog and choose Save as PDF.  \n- Test the chosen TV/OBS design and print layout before the event so there are no surprises on match day.",
       "rationale": "Adding a short, practical event-day checklist gives the page unique, actionable value that event organisers can use immediately; this reduces thin/repetitive signals and improves the page's usefulness without introducing new claims.",
       "evidence": [
-        "https://esports.streamerosai.com/tools/brackets/"
+        "https://esport.streamerosai.com/tools/brackets/"
       ],
       "competitors": [],
       "authorityGap": false,
@@ -4702,9 +4702,9 @@
     },
     {
       "id": "2026-12-07-esports-tools-registration",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/registration/",
+      "page": "https://esport.streamerosai.com/tools/registration/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",
@@ -4727,9 +4727,9 @@
     },
     {
       "id": "2026-12-07-esports-tools-schedule",
-      "host": "esports.streamerosai.com",
+      "host": "esport.streamerosai.com",
       "repo": "",
-      "page": "https://esports.streamerosai.com/tools/schedule/",
+      "page": "https://esport.streamerosai.com/tools/schedule/",
       "q": null,
       "kind": "index",
       "state": "Crawled - currently not indexed",

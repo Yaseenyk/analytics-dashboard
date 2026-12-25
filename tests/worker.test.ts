@@ -5,7 +5,7 @@ import worker from "../worker/src/index.js";
 /* The Worker's index-health pipeline, run end to end against a fake Google, a fake GitHub and an in-memory KV. */
 
 const ORIGIN = "https://analytics.streamerosai.com";
-const HOSTS = ["yk", "campus", "", "fitrank", "spotai", "tools", "solar", "calc", "images", "math", "exams", "esports", "sable"].map((s) => (s ? `${s}.streamerosai.com` : "streamerosai.com"));
+const HOSTS = ["yk", "campus", "", "fitrank", "spotai", "tools", "indiansolar", "calc", "images", "math", "exams", "esport", "sable"].map((s) => (s ? `${s}.streamerosai.com` : "streamerosai.com"));
 
 class KV {
   m = new Map<string, string>();
@@ -189,9 +189,9 @@ describe("index health pipeline", () => {
     await rerun("health");
     for (let i = 0; i < 20 && (await env.DATA.get("health:state")); i++) await tick();
     const file = JSON.parse((await env.DATA.get("health:file"))!);
-    expect(file.index["solar.streamerosai.com"].indexed).toBe(0);
-    expect(file.index["solar.streamerosai.com"].notIndexed).toBe(2);
-    expect(Object.keys(file.index["solar.streamerosai.com"].byState)[0]).toMatch(/Could not inspect/);
+    expect(file.index["indiansolar.streamerosai.com"].indexed).toBe(0);
+    expect(file.index["indiansolar.streamerosai.com"].notIndexed).toBe(2);
+    expect(Object.keys(file.index["indiansolar.streamerosai.com"].byState)[0]).toMatch(/Could not inspect/);
   });
 });
 

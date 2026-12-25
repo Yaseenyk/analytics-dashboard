@@ -118,6 +118,17 @@ describe("clean", () => {
     expect(clean(null)).toBeNull();
   });
 
+  it("a visit through the redirect on an old address keeps the place it really came from", () => {
+    const viaChat = clean(msg({ r: "https://esports.streamerosai.com/points-table/free-fire/", m: "chatgpt.com|referral|" }));
+    expect(viaChat).toMatchObject({ refHost: "chatgpt.com", refPath: "" });
+    expect(classifyRef(viaChat!.refHost, viaChat!.site, viaChat!.utmSource, viaChat!.utmMedium)).toBe("ai");
+    const typed = clean(msg({ r: "https://solar.streamerosai.com/", m: "||" }));
+    expect(typed).toMatchObject({ refHost: "" });
+    expect(classifyRef(typed!.refHost, typed!.site, "", "")).toBe("direct");
+    // a campaign name is not a host, so it is not taken as the referrer
+    expect(clean(msg({ r: "https://esports.streamerosai.com/", m: "newsletter|email|" }))).toMatchObject({ refHost: "", utmSource: "newsletter" });
+  });
+
   it("keeps download clicks as their own kind", () => {
     const c = clean(msg({ c: [{ n: 1, t: 9, k: "dl", l: "Get the guide", h: "guide.pdf", x: 10, y: 10, g: "main", z: 0 }] }))!.clicks[0];
     expect(c).toMatchObject({ k: "dl", h: "guide.pdf" });
@@ -507,7 +518,7 @@ describe("counting people, not page views", () => {
     expect(meStep(new URLSearchParams("v=https://evil.example&step=999"))).toBe("https://analytics.streamerosai.com/watch/?me=on");
     const r = await get({ DB: fakeD1() }, "/me?v=on&step=11");
     expect(r.status).toBe(302);
-    expect(r.headers.get("Location")).toBe("https://esports.streamerosai.com/#pulse-me=on-11");
+    expect(r.headers.get("Location")).toBe("https://esport.streamerosai.com/#pulse-me=on-11");
     // the script only ever goes back to its own Worker, never to an address taken from the page
     expect(TRACKER).toMatch(/location\.replace\(new URL\(s\.src\)\.origin \+ '\/me\?v='/);
   });
@@ -687,7 +698,7 @@ describe("form inbox", () => {
     expect((await one({ site: "campus.streamerosai.com", message: "x" }, "https://evil.example")).status).toBe(403);
     expect((await one({ site: "campus.streamerosai.com", message: "x" }, null)).status).toBe(403);
     // a site may only file forms for itself
-    expect((await one({ site: "solar.streamerosai.com", message: "x" })).status).toBe(400);
+    expect((await one({ site: "indiansolar.streamerosai.com", message: "x" })).status).toBe(400);
     expect((await one({ site: "campus.streamerosai.com", name: "only a name" })).status).toBe(400);
     expect((await one({ site: "campus.streamerosai.com", email: "not-an-email", message: "x" })).status).toBe(400);
     expect((await one({ site: "campus.streamerosai.com", message: "x", website: "http://spam" })).status).toBe(200);

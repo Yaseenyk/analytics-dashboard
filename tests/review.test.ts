@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildReview } from "@/lib/review";
 import type { HealthFile } from "@/lib/types";
 
-const HOST = "solar.streamerosai.com";
+const HOST = "indiansolar.streamerosai.com";
 const U = (p: string) => `https://${HOST}${p}`;
 const file = (over: Partial<HealthFile["index"][string]> = {}): HealthFile => ({
   generatedAt: "2026-11-05T00:00:00Z",

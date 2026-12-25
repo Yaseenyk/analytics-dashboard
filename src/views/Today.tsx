@@ -24,7 +24,7 @@ import { ListTools, useListTools } from "@/components/ListTools";
  * Every number is read from the same helpers as before (lib/numbers.ts), so Visitors and Google show the same values.
  */
 
-const ESPORTS = "esports.streamerosai.com";
+const ESPORTS = "esport.streamerosai.com";
 const APP_SITE = "streamerosai.com";
 const LEAD_DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };
 const pathOf = (u: string) => u.replace(/^https?:\/\/[^/]+/, "") || "/";

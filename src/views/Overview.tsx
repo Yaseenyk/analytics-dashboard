@@ -14,7 +14,7 @@ import { Grid, Section, Tile, Why } from "./homekit";
 import { GscRank, cols2 } from "./kit";
 import { IndexingSection, SiteIndexTable } from "./HomeIndex";
 
-const ESPORTS = "esports.streamerosai.com";
+const ESPORTS = "esport.streamerosai.com";
 const APP_SITE = "streamerosai.com";
 // the same day counts the Leads page uses, so a tile and its page show the same period (and share the saved answer)
 const LEAD_DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };

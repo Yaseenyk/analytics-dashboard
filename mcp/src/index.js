@@ -24,19 +24,19 @@ const SITES = {
   "campus.streamerosai.com": "DefendIt",
   "spotai.streamerosai.com": "SpotAI",
   "tools.streamerosai.com": "Dev Tools",
-  "solar.streamerosai.com": "Solar Guide",
+  "indiansolar.streamerosai.com": "Solar Guide",
   "calc.streamerosai.com": "Money Calcs",
   "images.streamerosai.com": "Image Tools",
   "math.streamerosai.com": "Math Calcs",
   "exams.streamerosai.com": "Exam Dates",
-  "esports.streamerosai.com": "Esports Hub",
+  "esport.streamerosai.com": "Esports Hub",
   "sable.streamerosai.com": "Sable",
 };
 const HOSTS = Object.keys(SITES);
 
 /* ------------------------------------------------------------------ helpers ------------------------------------------------ */
 
-const SITE_ARG = { type: "string", description: `A site: its host (e.g. esports.streamerosai.com) or name (e.g. "Esports Hub"). Leave out for all sites. Sites: ${HOSTS.map((h) => `${SITES[h]} (${h})`).join(", ")}.` };
+const SITE_ARG = { type: "string", description: `A site: its host (e.g. esport.streamerosai.com) or name (e.g. "Esports Hub"). Leave out for all sites. Sites: ${HOSTS.map((h) => `${SITES[h]} (${h})`).join(", ")}.` };
 const RANGE_ARG = { type: "string", enum: ["7d", "28d", "3m"], description: "Date range. Default 28d. Search Console runs about 2 days behind." };
 const DAYS_ARG = { type: "integer", minimum: 1, maximum: 90, description: "Days back, 1 to 90 (the tracker keeps 90). Default 28." };
 

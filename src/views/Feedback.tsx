@@ -13,7 +13,7 @@ import { SubmissionCard } from "./inboxkit";
 import { site } from "./watchkit";
 
 const DAYS: Record<string, number> = { "7d": 7, "28d": 28, "3m": 90, "6m": 182, "12m": 365, "16m": 486 };
-const ESPORTS = "esports.streamerosai.com";
+const ESPORTS = "esport.streamerosai.com";
 
 /**
  * Everything people sent from inside the apps: Esports Hub's report button and contact form (its own database), plus any site

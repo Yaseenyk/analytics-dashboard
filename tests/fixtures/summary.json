@@ -56,17 +56,17 @@
    "n": 11
   },
   {
-   "site": "esports.streamerosai.com",
+   "site": "esport.streamerosai.com",
    "status": "bot",
    "n": 1
   },
   {
-   "site": "esports.streamerosai.com",
+   "site": "esport.streamerosai.com",
    "status": "real",
    "n": 51
   },
   {
-   "site": "esports.streamerosai.com",
+   "site": "esport.streamerosai.com",
    "status": "unclear",
    "n": 2
   },
@@ -111,17 +111,17 @@
    "n": 1
   },
   {
-   "site": "solar.streamerosai.com",
+   "site": "indiansolar.streamerosai.com",
    "status": "bot",
    "n": 5
   },
   {
-   "site": "solar.streamerosai.com",
+   "site": "indiansolar.streamerosai.com",
    "status": "real",
    "n": 5
   },
   {
-   "site": "solar.streamerosai.com",
+   "site": "indiansolar.streamerosai.com",
    "status": "unclear",
    "n": 8
   },
@@ -219,7 +219,7 @@
   },
   {
    "ref_kind": "internal",
-   "ref_host": "esports.streamerosai.com",
+   "ref_host": "esport.streamerosai.com",
    "n": 40
   },
   {

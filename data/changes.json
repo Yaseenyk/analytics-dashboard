@@ -15,12 +15,12 @@
         "campus.streamerosai.com",
         "spotai.streamerosai.com",
         "tools.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "calc.streamerosai.com",
         "images.streamerosai.com",
         "math.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "About, Contact, Privacy and Terms pages on every site; the empty ad boxes on the tool sites removed; thin or near-identical pages merged or set to noindex; invented numbers taken off streamerosai.com.",
       "expect": "Fewer thin pages kept in Google and better quality signals for the whole domain. Read it by pages in Google and impressions per day."
@@ -64,7 +64,7 @@
       "title": "Esports: ten guides published at once",
       "kind": "new-content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Ten tournament guides went live together, with Bing notified. Twenty more are queued from 18 Nov.",
       "expect": "The ten guides get indexed within a few weeks and start to show for tournament searches."
@@ -108,7 +108,7 @@
       "title": "Esports: own game badges, guides bylined Yaseen Khatib",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Made during the freeze at the owner's request, for the AdSense review. The 28 publisher store icons (BGMI, Valorant and others) were removed; every game now shows the site's own text badge. Footer and About say no publisher logos or artwork are used. Guides are bylined Yaseen Khatib (Person in the Article schema) instead of 'the Esports Hub team'.",
       "expect": "No ranking change expected. Removes a copyright risk in the domain-level AdSense review."
@@ -163,7 +163,7 @@
       "title": "Solar: facts re-checked against official guidelines, calculator and home deepened (English)",
       "kind": "content",
       "hosts": [
-        "solar.streamerosai.com"
+        "indiansolar.streamerosai.com"
       ],
       "detail": "AdSense revamp after the owner lifted the freeze (19 Nov). facts.ts checked 19 Nov against the MNRE operational guidelines and the portal; no value changed, trade-press citations replaced by official sections, one fact added. English calculator 250->1,040 words, home 345->660, in an English-only file.",
       "expect": "English calculator may rank better; non-English calculator pages are still thin."
@@ -185,7 +185,7 @@
       "title": "Esports: guide queue cut and slowed, duplicates merged, money wording fixed",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "AdSense revamp after the owner lifted the freeze (19 Nov). Cadence 3/week -> 2/week (85 scheduled, last 6 Sep 2027); 35 near-duplicate or money guides held; team-name and poster duplicates merged (old URLs noindex); 'Common mistakes' heading varied on 90 guides; demo events no longer show invented entry fees or prizes; contact email published; ID card studio masked from Clarity recordings.",
       "expect": "Fewer, less templated pages; removes scaled-content and gambling-adjacent signals."
@@ -240,7 +240,7 @@
       "title": "Solar: ads can never load on Odia or Assamese pages",
       "kind": "content",
       "hosts": [
-        "solar.streamerosai.com"
+        "indiansolar.streamerosai.com"
       ],
       "detail": "AdSense does not support or/as. Ad script and slots gated on an allow-list of 11 supported languages; build check fails if ad markup appears on or/as pages. Ads remain off.",
       "expect": "No visible change."
@@ -266,9 +266,9 @@
         "yk.streamerosai.com",
         "campus.streamerosai.com",
         "spotai.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "fitrank.streamerosai.com",
         "sable.streamerosai.com",
         "tools.streamerosai.com",
@@ -299,9 +299,9 @@
         "streamerosai.com",
         "yk.streamerosai.com",
         "campus.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "fitrank.streamerosai.com",
         "sable.streamerosai.com",
         "tools.streamerosai.com",
@@ -318,7 +318,7 @@
       "title": "Esports points table, root chat-overlay post and Sable first screen",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "streamerosai.com",
         "sable.streamerosai.com"
       ],
@@ -335,9 +335,9 @@
         "yk.streamerosai.com",
         "campus.streamerosai.com",
         "spotai.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "fitrank.streamerosai.com",
         "sable.streamerosai.com",
         "tools.streamerosai.com",
@@ -358,9 +358,9 @@
         "yk.streamerosai.com",
         "campus.streamerosai.com",
         "spotai.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "fitrank.streamerosai.com",
         "sable.streamerosai.com",
         "tools.streamerosai.com",
@@ -381,9 +381,9 @@
         "yk.streamerosai.com",
         "campus.streamerosai.com",
         "spotai.streamerosai.com",
-        "solar.streamerosai.com",
+        "indiansolar.streamerosai.com",
         "exams.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "fitrank.streamerosai.com",
         "sable.streamerosai.com",
         "tools.streamerosai.com",
@@ -400,7 +400,7 @@
       "title": "Esports: points table built in the browser, 300 KB less JavaScript per page, Portuguese pages held back",
       "kind": "tech",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Points-table tool is client-only (no lost first click on translated pages: 6 of 20 to 0 of 20 in simulation). The search index no longer ships with every page (start-up JS 488 KB to 153 KB on the points table). Brazilian Portuguese versions of the Free Fire points table and team-names guide at /pt-br/, noindex and out of the sitemap until a native reader approves (PT_BR_REVIEWED in src/lib/pt-br.ts). Commits 0c85935, 7aef15b.",
       "expect": "Faster start on slow phones; Portuguese visitors can use the tool in their language once approved."
@@ -411,7 +411,7 @@
       "title": "Esports: Portuguese Free Fire pages opened to search",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner confirmed a native Brazilian Portuguese reader approved /pt-br/points-table/free-fire/ and /pt-br/guides/free-fire-team-names-ideas/; PT_BR_REVIEWED on, index,follow, in the sitemap with hreflang to English (commit 277b532).",
       "expect": "Portuguese search impressions for Free Fire points table queries."
@@ -422,7 +422,7 @@
       "title": "Solar: 12 translated privacy pages updated by marked machine translation",
       "kind": "content",
       "hosts": [
-        "solar.streamerosai.com"
+        "indiansolar.streamerosai.com"
       ],
       "detail": "Owner decided the privacy paragraphs (form inbox, analytics incl. Pulse data and Google signals) may be machine-translated with a visible notice linking to the English page (commit e075fd5). One-off exception to the no-machine-translation rule, recorded in docs/adsense-changes-2026-11-19.md; native review should follow, then remove mtNote.",
       "expect": "Privacy text in every language matches what loads."
@@ -444,7 +444,7 @@
       "title": "Esports: COD Mobile and Valorant points tables, one-tap Share result with the site link",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "New /points-table/cod-mobile/ (placement + kills, example scale labelled as written for this page) and /points-table/valorant/ (league table: points, map difference, round difference, head-to-head). A Share result button under every points table, bracket, round robin, groups and Valorant result: phone share sheet or download, square or story, every image and message carries the tool page address. Commit d37012e.",
       "expect": "More points-table searches (COD, Valorant) and shared result images bringing new organisers."
@@ -455,7 +455,7 @@
       "title": "Esports: player profiles, team pages, scrim finder and manager, tournament directory (built, flags OFF)",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Behind new flags v3.profiles, v3.scrims, v3.directory, all off in production (endpoints answer 404). Profiles and certificates only from verified results, private by default, 18+ and consent for public. Scrim board with slots, waitlist backfill (30-minute accept window) and recurring daily scrims. /tournaments/ stays noindex below 5 upcoming public tournaments. D1 migrations 0056-0057 (new tables only). Backend 7d5586a, frontend cbf154f.",
       "expect": "No visible change until the owner switches a flag on (Jan-Mar 2027)."
@@ -466,7 +466,7 @@
       "title": "Esports: live OBS overlay kit with streamerOS 'coming February 2027' card (built, flag OFF)",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Browser-source overlays (points table, top fraggers, team cards) fed live from the points-table tools in the same browser, OBS link carries settings after # only, setup guide. Behind NEXT_PUBLIC_OVERLAY_KIT, unset in production so the pages are not built or linked. Commit 679c62b.",
       "expect": "No visible change until switched on in February 2027."
@@ -477,7 +477,7 @@
       "title": "Esports: page speed pass (Tag Manager and Clarity wait for first touch, one shared scroll-reveal observer, lazy honeycomb and animation code, no link prefetch in menu and footer, off-screen blocks skipped)",
       "kind": "technical",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Real visitors on the home page averaged 4.0 s to main content (35 loads, 7 days). Changes: Google Tag Manager and Microsoft Clarity (about 230 KB, about 1.3 s of phone main-thread time) now load on the first scroll, tap or key press, or 4 s after load, and re-check the privacy rules (public pages only, Do Not Track, Global Privacy Control) at that moment; scroll reveals use one IntersectionObserver instead of one per block (no forced layouts, no per-block re-renders); the honeycomb canvas loads when the browser is idle; the framer-motion feature set is its own file; menu and footer links no longer prefetch other pages' code; below-the-fold home sections and the footer use content-visibility. Live Lighthouse (mobile, simulated slow phone, same method) before and after: score 44 to 85-87, total blocking time 3,070 ms to about 230 ms, largest paint 5.3 s to 3.1-3.4 s, page weight 632 KB to 345 KB. Footer test updated from 14 to 18 tiles (fixes the failing frontend CI).",
       "expect": "Faster first interaction and lower bounce on phones. Google Analytics and Clarity no longer record visitors who leave within about 4 s without touching the page; the first-party Pulse tracker still does, so compare bounce in Pulse, not GA, across this date."
@@ -488,7 +488,7 @@
       "title": "Esports: room ID sender, template match recap, on-device screenshot reading (built, flags OFF)",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Flags v3.rooms, v3.recaps, v3.screenshots, all off in production. Room ID/password encrypted (AES-GCM, Worker secret ROOM_CREDENTIALS_KEY, not yet set in production), shown only to captains of confirmed teams from the reveal time, audit log, purged 24h after start. Recap text from fixed templates using only entered results, picture via the share-card renderer. Screenshot results read with Tesseract on the device, every row must be confirmed before saving (server enforces). D1 migration 0070 (new tables only). Backend 0609839/b58021a, frontend 1390626/9fb7f90.",
       "expect": "No visible change until the owner switches the flags on (January 2027)."
@@ -499,7 +499,7 @@
       "title": "Esports: sensitivity converter, team name/badge generator, slot and prize split, rulebook PDF, day-wise schedule; share pictures 4:5 and 9:16",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Four new indexable tool pages (/tools/sensitivity-converter/, /tools/team-name-generator/, /tools/prize-split/, /tools/rulebook/) and /tools/schedule/ upgraded with a day-by-day plan from a bracket. Converter cites community-measured yaw values with checked dates, no mobile conversion. Prize split is maths only, no currency. Share result now offers only 1080x1350 and 1080x1920 (square removed). Commits 794f154, 100056a, 090a6cb, faedd3c, 9f25bee, 2ee862e, f53e912.",
       "expect": "Impressions for sensitivity converter, team name generator and rulebook searches within 2-4 weeks; more shared result pictures."
@@ -510,7 +510,7 @@
       "title": "Esports: owner switched on profiles, team pages, scrims, directory, match recap, screenshot reading, college calendar, trust score and the OBS overlay kit",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Production flags set true ~01:35 IST: v3.profiles, v3.scrims, v3.directory, v3.recaps, v3.screenshots, v3.calendar, v3.trust, takedown.enforce (reports auto-hide user content). GitHub variable NEXT_PUBLIC_OVERLAY_KIT=1. v3.rooms stays off until ROOM_CREDENTIALS_KEY is set. Profiles, /tournaments/ (below 5 events) and the calendar stay noindex.",
       "expect": "First organisers posting scrims and tournaments; watch sign-ups and reports in the Leads page."
@@ -521,7 +521,7 @@
       "title": "Esports: the four new tools count completions (tool_complete)",
       "kind": "tracking",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Sensitivity converter, team name generator, prize split and rulebook now send tool_complete; backend metrics list extended to 18 tools. Backend 986a7a8, frontend 43a9ec4. CI third-party check fixed for split flight-data URLs (d60610c).",
       "expect": "Tool usage for the new tools visible on the dashboard."
@@ -532,7 +532,7 @@
       "title": "Esports: room ID and password sender switched on",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner set ROOM_CREDENTIALS_KEY on the production Worker; flag v3.rooms set true. Credentials encrypted, shown only to captains of confirmed teams from the reveal time, deleted 24h after start.",
       "expect": "Organisers running custom-room matches stop pasting room IDs into WhatsApp groups."
@@ -554,7 +554,7 @@
       "title": "Esports: college esports calendar and proof-based organiser trust score (live, flags on)",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "/calendar/ (list + month view, game/city filters, noindex and out of the sitemap below 5 upcoming events from verified organisations), /trust/ and /app/calendar/. Ratings only from players proven to have attended (checked-in pass or captain of a team with a verified result), one per player per event, 30-day window, score hidden below 5 ratings, organiser replies, staff moderation with audit. D1 migration 0080 (new tables only). Backend 05e58c6/3e2e05b, frontend ceebab2/911c97f/26dd769.",
       "expect": "Verified organisations start listing college events; trust scores appear once events finish."
@@ -565,7 +565,7 @@
       "title": "Esports: Free Fire guild name page and stylish names; sens converter + eDPI calculator",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "New indexable /tools/free-fire-guild-name/ (stylish variants with copy, no unverified game limit claimed). Team name generator gets game presets (Free Fire guild, BGMI team, Valorant/COD, clan) and a stylish option; blocklist applied after un-styling. Sensitivity converter retitled 'Sens converter and eDPI calculator', with an eDPI block and the real yaw maths. Chosen from treg keyword data (free fire guild name 18,100/mo India; stylish name free fire 40,500; sens converter 135,000/mo worldwide; edpi calculator 18,100). Commit ae001b1. treg spend $0.19 total.",
       "expect": "Impressions for 'free fire guild name', 'stylish name free fire', 'sens converter' and 'edpi calculator' within 2-4 weeks."
@@ -576,7 +576,7 @@
       "title": "Esports: tool pages stop preloading ID-card fonts and prefetching other tools; print kits previews redraw only on change",
       "kind": "technical",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "A whole-site Lighthouse pass (mobile, simulated slow phone) found tool pages downloading 520-570 KB: 13 ID-card font files (about 200 KB) preloaded on every page that shows winners or share cards, and the tools page prefetching the code of twelve other pages (about 230 KB). Both are off now (the picture renderers load their fonts themselves before drawing, so downloads are unchanged). Print kits redrew its three preview canvases on every render; it now redraws only when the pages change. Idle-machine live results: tools 92 (299 KB, was 562 KB), groups 90 (372 KB, was 569 KB), brackets 90, round-robin 92, schedule 89, id-cards 93, poster 85, check-in 93.",
       "expect": "Faster first load and less mobile data on every tool page. Text in the poster and ID-card tools may show a fallback font for a moment before the real one arrives."
@@ -587,7 +587,7 @@
       "title": "Esports: trust signals on every points-table page (who runs it, safe-to-use box, scoring rules, FAQ, Person schema)",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "All six points-table pages (incl. /pt-br/) now show 'Built and run by Yaseen Khatib' linked to the portfolio and LinkedIn, the real scoring rules from the code in static HTML, a code-checked Safe to use box, a 4-question FAQ with matching FAQPage, and Person (@id yk.streamerosai.com/#person) as author of the SoftwareApplication. Privacy fix found while checking: Pulse click labels and Clarity replays could carry team names; tool areas now masked and labels replaced. Prompted by ChatGPT saying it could not verify the operator or privacy. Commit ba7a1d2.",
       "expect": "ChatGPT/AI answers about the calculator mention who runs it and that it is safe; re-ask after Google and Bing recrawl."
@@ -598,7 +598,7 @@
       "title": "Esports: UI/UX review fixes on the new screens (29 items)",
       "kind": "ux",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "A UX reviewer screenshotted every new screen and ranked 29 problems; 27 fixed fully, 2 partly. Main ones: sign-in keeps ?id= on recap/screenshot links, feedback bubble hides while typing on phones, one share block per result, one primary button per view, 2-sentence intros above tools (SEO text moved below, not removed), first-visit XP toast waits for first tap, story share cards keep Instagram safe zones, overlay kit two columns with labelled example preview, rooms Copy buttons, screenshot results Confirm all clean rows, /tools/ grouped by event stage. Commits 86fe49a..aa8a9ba, CI green.",
       "expect": "Fewer dead taps and rage clicks on tool pages in Pulse; more share-picture downloads; no change in LCP."
@@ -609,7 +609,7 @@
       "title": "Esports: speed pass from a Lighthouse audit (fonts, lazy share code, no phone hero art)",
       "kind": "speed",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Audit of 22 pages (mobile 86-98, desktop 98-100, CLS 0) found fonts were the one proven LCP cost. Changes: Inter and Space Grotesk no longer preloaded; share, winners, screen and overlay blocks lazy-loaded in 7 tools (about 17 KB less script before load on brackets, round robin, groups, double elimination); desktop hero art no longer loads on phones; prefetch off on in-content links; sheen runs once and the footer seam uses transform only; overlay kit status line reserved (CLS 0.044 to 0). Throttled real-browser LCP: home 1700 to 1556 ms, Free Fire points table 1892 to 1420 ms. Mobile Lighthouse after: 92-94 on the 6 re-measured pages (before 86-91). Commits 4b1c1d7..d2db8bf.",
       "expect": "Pulse load times and INP on phones a little better; no change in look."
@@ -631,7 +631,7 @@
       "title": "Esports: staff admin dashboard switched on, org approvals, ratings in export",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner account made staff; admin.enabled on. Console (door /admin/?in, TOTP every time) gains Home counts, Organisations approve/revoke (new orgs work unverified; approval only gates calendar, college pages and the verified mark), Users with masked emails and audited reveal, Content hide/restore for scrims, LFT, directory, calendar, ratings and results, Feedback inbox, all switches listed. New staff sign-in: continue with site session, Google button, show-password, forgot-password link. Ratings added to /me/export. Trust rules kept at 5 ratings minimum and 30-day window, shown on /trust/. pt-BR trust strings marked native-reviewed. Migrations 0070/0080 recorded. GTM container checked: GA4 only. Backend 7a134d7, 1ba01eb; frontend d2e94f4, 5a5308a.",
       "expect": "No visitor-facing change except /trust/ rules text; owner can moderate and approve orgs."
@@ -642,7 +642,7 @@
       "title": "Esports: AI-SEO early fixes (titles, llms files, schema, hreflang, team-name retitle)",
       "kind": "seo",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "From a treg-backed audit: llms.txt rewritten to cover player tools, pt-BR pages and comparisons, new /llms-full.txt built from page data; 51 indexable titles over 60 chars cut to 0; tools SoftwareApplication get @id, publisher and author, Person referenced by @id only, Organization gets sameAs and is in the pt layout; 404 has one robots tag; pt-BR guide no longer points hreflang at a merged noindex English guide; /tools/team-name-generator/ retitled to BGMI/clan names so it stops competing with the guild page. Commit fc65ba1, CI green.",
       "expect": "More AI-assistant citations for player tools; team-name and guild pages each ranking for their own terms; fewer title rewrites in Google."
@@ -653,7 +653,7 @@
       "title": "Esports: player card with QR to the player page, indexable player pages behind a quality gate",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Player card studio at /app/player-card/ with a QR that opens /p/?k=<128-bit token> (resettable, noindex, no-referrer, uniform not-found, rate-limited). Public player page shows only fields the player turned on (12 show/hide switches), verified stats labelled, achievements labelled as player-added, report button. Indexable /players/<slug>/ static pages only when the player opts in to Google, is public, 18+, consented, not moderated and has real content; ProfilePage JSON-LD, max 10 new per week. Migration 0081. Backend 3170649, acc9ae3, c79c6cd; frontend 0defcab.",
       "expect": "Player sign-ups via shared cards; a few strong player pages indexed over weeks; no thin pages."
@@ -664,7 +664,7 @@
       "title": "Esports: player tools batch (name styles, reaction, tap speed, crosshair, scrim planner, alerts, LFT matching) + AI-SEO batch 2",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Targets from treg research (free fire nickname ~823K/mo India, ff name style 368K, bgmi name style 60.5K, nick ff 74K Brazil, reaction time test 368K worldwide, valorant crosshair codes 60.5K). New pages: /tools/free-fire-name-style/, /tools/bgmi-name-style/, /tools/reaction-time-test/, /tools/tap-speed-test/, /tools/valorant-crosshair/, /tools/scrim-time-planner/ (+ /squad/ share page), tournament alerts (/app/alerts/, double opt-in, 25/day cap), LFT request-to-join with contacts after accept; flags v3.planner, v3.alerts, v3.lft_match on. Player tools row on home and /tools/. SEO: 13 AI crawlers named in robots.txt, /about/ facts block, /compare/free-fire-tournament-hosting-sites/ with dated competitor facts, IndexNow matcher. Commit 019a648.",
       "expect": "Impressions for name-style queries in India within 2-4 weeks; Portuguese nick queries in Brazil; first planner and alert sign-ups."
@@ -675,7 +675,7 @@
       "title": "Esports: three Portuguese player tool pages approved and indexable",
       "kind": "seo",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner confirmed a native Brazilian Portuguese reader approved /pt-br/tools/nick-free-fire/, /pt-br/tools/conversor-de-sensibilidade/, /pt-br/tools/nome-de-guilda-free-fire/. Now index,follow, in the sitemap, hreflang paired with their English pages, listed in llms.txt. Commit 42b6894.",
       "expect": "Brazil impressions for nick ff / gerador de nick / conversor de sensibilidade / nome de guilda."
@@ -708,7 +708,7 @@
       "title": "Esports: private match journal, server badges, stats story card",
       "kind": "feature",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Match journal at /app/journal/ (private, self-logged label, weekly/monthly charts with table view, CSV export with formula defusing, delete all, in export and deletion). Nine badges earned only from server records, each with a show/hide switch on the public player page. Stats story card (1080x1920 / 1080x1350, Instagram safe zones) in /app/player-card/ with verified numbers and the profile QR, journal numbers only if ticked and labelled. Flags v3.journal and v3.achievements on. Migration 0091. Backend 0a63cd8, ac92bbe; frontend 90d01a0 (CI green).",
       "expect": "Returning player visits (journal), shared story cards bringing new players."
@@ -719,7 +719,7 @@
       "title": "Esports: scheduled guide queue paused after the Google November 2026 core update",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Google November 2026 core update (10-24 Nov). Esports impressions fell 86 -> 2 on 21 Nov; 17 of 89 sitemap pages indexed (55 of 66 on 24 Nov). spotai, solar and exams fell to 0 on 20-22 Nov; older sites unaffected. Technical checks clean. The Monday/Wednesday auto-release of templated guides was paused (PAUSED_AFTER 2026-11-28); 4 released guides stay live, 81 held. Recovery plan for the four sites drafted for owner approval after 1 Dec. Commit 26e8dfb.",
       "expect": "No new guide pages until the owner resumes; measure from 1 Dec and around the December 2026 core update."
@@ -818,7 +818,7 @@
       "title": "Esports guide queue resumed",
       "kind": "content",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner asked to restart the paused blog queues. The esports Monday/Wednesday scheduled-guide queue (paused 28 Nov for the core update) runs again: PAUSED_AFTER set to null. The next guide (30 Nov) goes live with this deploy, then two a week. SpotAI queue, portfolio posts and the LinkedIn bot were never paused. Esports commit 71e3b90.",
       "expect": "Watch esports impressions in Search Console over the next 2-4 weeks for any further drop."
@@ -863,7 +863,7 @@
       "kind": "fix",
       "hosts": [
         "analytics.streamerosai.com",
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "streamerosai.com",
         "all sites"
       ],
@@ -876,7 +876,7 @@
       "title": "Esports: phone UX pass on every page",
       "kind": "design",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Audited all 106 public pages at phone and desktop size (axe WCAG 2 AA plus own checks). Before: no sideways scroll and no serious axe issues; small tap targets and sub-12px text in the shared header and footer on every page, layout jumps on 9 pages, 2 pages without an h1. Fixed: tool pages open with a short intro and the tool near the top (full lede after the tool), feedback bubble hides while scrolling down on phones, footer jump on API-loaded pages, sign-up/sign-in jump from the Google button, 44 px tap areas (footer, logo, breadcrumbs), 12 px minimum text in shared parts, no gradient headline text, h1 on invalid registration/join links, duplicate region names, an empty table header. After (local build): small text 102 to 14 pages (game badges), layout jumps 9 to 3 (font swap only). 990 unit tests pass (5 new). esports commit 4860497.",
       "expect": "Tools are used more on phones (Pulse: taps on tool inputs), fewer dead taps and shorter time to first input."
@@ -909,7 +909,7 @@
       "title": "Fixes from the tracker data: dead taps, error noise, privacy export, stale tests",
       "kind": "fix",
       "hosts": [
-        "esports.streamerosai.com",
+        "esport.streamerosai.com",
         "streamerosai.com",
         "analytics.streamerosai.com"
       ],
@@ -922,7 +922,7 @@
       "title": "Esports: core-update recovery batch 1",
       "kind": "seo",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "Owner asked to fix esports indexing (17 of 96 sitemap pages in Google on 22 Dec, 50 crawled-not-indexed incl. the home page). Guide queue paused again (PAUSED_AFTER 2026-12-22). 5 look-alike guides merged into stronger ones (registration form template, fixture maker, two custom-room guides, event gate check-in). 17 weak or off-core guides held out of search via src/content/search-hold.json (9 queue-released templated guides since 23 Nov, Hinglish duplicates, sponsor pitch, cricket poster, 4 guides that duplicate a tool). All stay online as noindex, follow. Sitemap 96 to 74. Not touched in this batch: player tools, the second compare page, pt-BR pages. esports commit e7c5914.",
       "expect": "Over 4-8 weeks: crawled-not-indexed falls and the home page and core tools return to the index. Judge on 20 Jan 2027 from health.json; do batch 2 only after that reading."
@@ -933,7 +933,7 @@
       "title": "Esports: held guides hidden from Google only",
       "kind": "seo",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "The 17 held guides now carry <meta name=googlebot content=noindex> with robots index, follow, so Bing keeps them. Bing has 73 esports pages indexed against 16 in Google, and ChatGPT sent 130+ real visitors in 28 days (57 to the Free Fire points table). The 5 merged guides stay noindex for everyone. Player tools are NOT to be held: ChatGPT sends people to the name-style tools. esports commit 4d753da.",
       "expect": "ChatGPT and Bing visits to esports hold steady while Google re-assesses."
@@ -944,7 +944,7 @@
       "title": "Solar: Google asked to index English plus 7 translations",
       "kind": "seo",
       "hosts": [
-        "solar.streamerosai.com"
+        "indiansolar.streamerosai.com"
       ],
       "detail": "Core-update recovery (8 of 172 sitemap pages indexed; 156 were translations). English pages and the 7 translated pages that earned impressions stay; every other translated page is live and open to Bing but googlebot-noindex, out of the sitemap and hreflang. Sitemap 172 to 23. Undo: GOOGLE_CORE_ONLY = false in src/lib/site.ts. Commit bdf11b2.",
       "expect": "More of the 23 core pages indexed by 20 Jan 2027."
@@ -977,7 +977,7 @@
       "title": "Esports: footer guide log back to ten links",
       "kind": "fix",
       "hosts": [
-        "esports.streamerosai.com"
+        "esport.streamerosai.com"
       ],
       "detail": "The Google-only holds and one merge of 23 Dec removed four of the ten featured guides from the footer (it showed six, and the footer browser test failed). Four listed guides replace them (custom room tournaments, Swiss system, battle royale points table, player ID cards), and the footer now tops up from the listed guides if a featured one drops out. No held page is linked from the footer. Commit 5092679.",
       "expect": "No search effect expected; the Tests workflow is green again."
