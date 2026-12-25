@@ -990,6 +990,18 @@
       "hosts": [],
       "detail": "OpenAI answered invalid_api_key (401) for the key in linkedin-bot/.env and the LinkedIn poster failed on 23 Dec for that reason. Both jobs now use Google Gemini when GEMINI_API_KEY is set and fall back to OpenAI otherwise. Optimizer: gemini-2.5-flash for proposals (schema-constrained JSON), gemini-2.5-flash-lite with Google Search grounding for competitor look-ups; a dry run made 4 calls for about $0.004 at paid rates. LinkedIn bot: gemini-2.5-flash; image models are closed on the free tier, so memes become regular posts and covers are skipped until billing is enabled on the Google project. The GEMINI_API_KEY GitHub secret must be added to linkedin-bot and analytics-dashboard.",
       "expect": "No change to the sites. LinkedIn posts continue as text-only posts; optimizer reports continue weekly."
+    },
+    {
+      "date": "2026-12-25",
+      "id": "domain-move-esport-indiansolar-2026-12-25",
+      "title": "Esports and Solar moved to new addresses",
+      "kind": "seo",
+      "hosts": [
+        "esport.streamerosai.com",
+        "indiansolar.streamerosai.com"
+      ],
+      "detail": "Owner's decision, 25 Dec 2026: esports.streamerosai.com is now esport.streamerosai.com and solar.streamerosai.com is now indiansolar.streamerosai.com (DNS and the GitHub Pages domains were switched by the owner). Baseline at the move: esports 16 of 74 sitemap pages indexed and 0 Google impressions since 24 Nov, 97 real people in 28 days (96 visits from ChatGPT), Bing 78 pages; solar 0 of 23 indexed, 3 real people, Bing 119 pages. Done: canonical, sitemap, hreflang, share links, IndexNow, tracker and form-inbox keys on both sites (esports 2a4d744, solar 8fe61d5); API allows the new origin and emails link to it (backend e5a2106, 71b5513); the old esports address redirects page by page from the new repo Yaseenyk/esports-redirect (meta refresh and script, canonical to the new URL, utm_source keeps the real source); dashboard, tracker, MCP and Search Console lists renamed and tracker rows renamed so history continues. The old solar address has no DNS record and no redirect. The 23 Dec recovery batches now sit on new hostnames, so the 20 Jan read measures the move and the cleanup together.",
+      "expect": "New hostnames usually get two to three weeks of Google impressions before Google re-judges them (the pattern of 1-10 Nov). Read Search Console for both on 20 Jan 2027 and again in mid-February."
     }
   ]
 }
