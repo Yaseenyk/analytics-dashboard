@@ -32,6 +32,8 @@ jobs:
       - name: Propose and judge
         run: node scripts/optimizer.mjs
         env:
+          # Gemini is used when this secret is set (the OpenAI key stopped working on 25 Dec 2026); OpenAI is the fallback
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-5-mini
           OPTIMIZER_GITHUB_TOKEN: ${{ secrets.OPTIMIZER_GITHUB_TOKEN }}

@@ -155,10 +155,70 @@ async function openai(body) {
   }
   throw new Error("OpenAI: retries exhausted");
 }
+// ---------------------------------------------------------------- Gemini (REST, no SDK)
+// GEMINI_API_KEY set -> every call below goes to Google Gemini; otherwise OPENAI_API_KEY -> OpenAI as before. (25 Dec 2026: the OpenAI key stopped working.)
+// Free-tier notes, measured: the text model is gemini-2.5-flash; Google Search grounding is allowed on gemini-2.5-flash-lite only, so web searches use that.
+const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models";
+const GEMINI_PRICE = { "gemini-2.5-flash": [0.3, 2.5], "gemini-2.5-flash-lite": [0.1, 0.4] }; // USD per million tokens, in/out (estimate for the log)
+const geminiOn = () => Boolean((process.env.GEMINI_API_KEY || "").trim());
+const geminiUsage = {}; // model -> { input, output }
+/** The strict JSON Schema the OpenAI call used, as the subset Gemini accepts (no additionalProperties). */
+export function geminiSchema(s) {
+  if (Array.isArray(s)) return s.map(geminiSchema);
+  if (s && typeof s === "object") return Object.fromEntries(Object.entries(s).filter(([k]) => k !== "additionalProperties").map(([k, v]) => [k, geminiSchema(v)]));
+  return s;
+}
+async function geminiCall(model, body) {
+  const key = process.env.GEMINI_API_KEY.trim();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(`${GEMINI}/${model}:generateContent`, { method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(180000) });
+    const json = await res.json().catch(() => ({}));
+    if (res.status === 429 || res.status >= 500) {
+      if (res.status === 429 && /limit: 0/.test(JSON.stringify(json))) throw new Error(`Gemini ${model}: no free allowance (limit 0)`);
+      await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+      continue;
+    }
+    if (!res.ok) throw new Error(`Gemini ${res.status}: ${JSON.stringify(json).slice(0, 300)}`);
+    const u = (geminiUsage[model] ||= { input: 0, output: 0 });
+    u.input += json.usageMetadata?.promptTokenCount || 0;
+    u.output += (json.usageMetadata?.candidatesTokenCount || 0) + (json.usageMetadata?.thoughtsTokenCount || 0);
+    usage.calls++;
+    return json;
+  }
+  throw new Error(`Gemini ${model}: retries exhausted`);
+}
+const geminiText = (json) => ((json.candidates?.[0]?.content?.parts) || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+/** A grounding link goes through a Google redirect; follow it one step to get the real page address. */
+async function realUrl(u) {
+  if (!/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect/.test(u)) return u;
+  try { const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(10000) }); return r.headers.get("location") || null; } catch { return null; }
+}
+/** Same contract as openai(): { text, urls }. */
+async function gemini(body) {
+  const search = (body.tools || []).some((t) => String(t.type).startsWith("web_search"));
+  if (search) {
+    const json = await geminiCall(process.env.GEMINI_SEARCH_MODEL || "gemini-2.5-flash-lite", { contents: [{ parts: [{ text: `${body.input}\nReply with one URL per line and nothing else.` }] }], tools: [{ google_search: {} }] });
+    const chunks = json.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+    const grounded = (await Promise.all(chunks.map((c) => realUrl(c.web?.uri || "")))).filter(Boolean);
+    const listed = (geminiText(json).match(/https?:\/\/[^\s)>\]"']+/g) || []).filter((u) => !/vertexaisearch\.cloud\.google\.com/.test(u));
+    return { text: JSON.stringify({ urls: listed }), urls: grounded };
+  }
+  const gen = { responseMimeType: "application/json", responseSchema: geminiSchema(body.text.format.schema) };
+  const models = [(process.env.GEMINI_MODEL || "gemini-2.5-flash").trim(), "gemini-2.5-flash-lite"];
+  let last;
+  for (const model of models) {
+    try {
+      const json = await geminiCall(model, { contents: [{ parts: [{ text: body.input }] }], generationConfig: gen });
+      return { text: geminiText(json), urls: [] };
+    } catch (e) { last = e; if (!/limit 0|retries exhausted/.test(String(e.message))) throw e; }
+  }
+  throw last;
+}
+const llm = (body) => (geminiOn() ? gemini(body) : openai(body));
 const schema = (name, properties, required = Object.keys(properties)) => ({ format: { type: "json_schema", name, strict: true, schema: { type: "object", properties, required, additionalProperties: false } } });
 
 async function topResults(query, ourHost) {
-  const { text, urls } = await openai({
+  const { text, urls } = await llm({
     tools: [{ type: "web_search" }],
     input: `Search the web for the exact query "${query}" and list the top organic result URLs (not ads, not ${ourHost}). Return 5 URLs.`,
     text: schema("results", { urls: { type: "array", items: { type: "string" } } }),
@@ -209,7 +269,7 @@ Rules:
 - Never add a statistic, price, date, version number, name or claim that is not already on our page. If competitors win because of such a fact, say so in rationale as "needs a sourced figure" and propose a structural change instead.
 - Keep the page's voice: plain words, short sentences, no hype, no exclamation marks, British or Indian English as the page uses.
 - evidence_urls: the competitor URLs that justify the change.`;
-  const { text } = await openai({ input, text: CHANGE });
+  const { text } = await llm({ input, text: CHANGE });
   const p = JSON.parse(text);
   const nums = newNumbers(p.new_text || "", ourText + " " + pageTitle(ourHtml) + " " + pageDescription(ourHtml));
   if (nums.length) { p.change_type = "none"; p.rationale = `Rejected by the numbers check: the proposal introduced ${nums.join(", ")}, which the page does not have. ${p.rationale}`; }
@@ -241,7 +301,7 @@ Rules:
 - Prefer internal_link when Google has never fetched the page; prefer section when it was crawled and rejected.
 - Never add a statistic, price, date, version, name or claim that is not already on the page.
 - Keep the page's plain voice. evidence_urls may be empty. Set gap_summary to one sentence on why Google is skipping it. competitor_notes must be an empty array. likely_authority_gap false.`;
-  const { text } = await openai({ input, text: CHANGE });
+  const { text } = await llm({ input, text: CHANGE });
   const p = JSON.parse(text);
   const nums = newNumbers(p.new_text || "", ourText + " " + pageTitle(ourHtml));
   if (nums.length) { p.change_type = "none"; p.rationale = `Rejected by the numbers check: the proposal introduced ${nums.join(", ")}, which the page does not have. ${p.rationale}`; }
@@ -431,9 +491,17 @@ async function main() {
 
   // ---- 3. write everything
   writeJson(EXP_FILE, state);
-  const [pin, pout] = PRICE[(process.env.OPENAI_MODEL || "gpt-5-mini").trim()] || [1, 5];
-  const cost = (usage.input * pin + usage.output * pout) / 1e6;
-  say(`OpenAI: ${usage.calls} calls, ${usage.input} in / ${usage.output} out tokens, about $${cost.toFixed(3)}`);
+  let cost;
+  if (geminiOn()) {
+    cost = Object.entries(geminiUsage).reduce((acc, [m, u]) => acc + (u.input * (GEMINI_PRICE[m]?.[0] ?? 0.3) + u.output * (GEMINI_PRICE[m]?.[1] ?? 2.5)) / 1e6, 0);
+    const tin = Object.values(geminiUsage).reduce((acc, u) => acc + u.input, 0);
+    const tout = Object.values(geminiUsage).reduce((acc, u) => acc + u.output, 0);
+    say(`Gemini: ${usage.calls} calls, ${tin} in / ${tout} out tokens, about $${cost.toFixed(3)} at paid rates (free tier: $0)`);
+  } else {
+    const [pin, pout] = PRICE[(process.env.OPENAI_MODEL || "gpt-5-mini").trim()] || [1, 5];
+    cost = (usage.input * pin + usage.output * pout) / 1e6;
+    say(`OpenAI: ${usage.calls} calls, ${usage.input} in / ${usage.output} out tokens, about $${cost.toFixed(3)}`);
+  }
   const md = [`# Optimizer run ${date}`, "", ...log.map((l) => `- ${l}`), "", "## Proposals", "", ...proposals.map((p) => `### ${p.host} · ${p.kind === "index" ? `not indexed (${p.state})` : `"${p.q}"`}\n\n${p.page}\n\n${p.kind === "index" ? "" : `Position ${p.baseline.pos}, ${p.baseline.impr} impressions, CTR ${p.baseline.ctr}%. `}${p.gap}\n\n${(p.competitors || []).map((c) => `- ${c.url}: ${c.does_better}`).join("\n")}\n\n**${p.type}** — ${p.rationale}\n\nBefore: ${p.before}\n\nAfter: ${p.after}\n\n${p.pr ? `Pull request: ${p.pr.url}` : p.note || "Report only."}\n`), "", "## Judged", "", ...judged.map((e) => `- ${e.id}: ${e.verdict} ${JSON.stringify(e.delta || {})}${e.revertPr ? ` · revert: ${e.revertPr}` : ""}`)].join("\n");
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   fs.writeFileSync(path.join(REPORT_DIR, `${date}.md`), md + "\n");

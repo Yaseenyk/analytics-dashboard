@@ -981,6 +981,15 @@
       ],
       "detail": "The Google-only holds and one merge of 23 Dec removed four of the ten featured guides from the footer (it showed six, and the footer browser test failed). Four listed guides replace them (custom room tournaments, Swiss system, battle royale points table, player ID cards), and the footer now tops up from the listed guides if a featured one drops out. No held page is linked from the footer. Commit 5092679.",
       "expect": "No search effect expected; the Tests workflow is green again."
+    },
+    {
+      "id": "2026-12-25-optimizer-and-linkedin-bot-on-gemini",
+      "date": "2026-12-25",
+      "title": "Content optimizer and LinkedIn bot: Gemini replaces the OpenAI key that stopped working",
+      "kind": "technical",
+      "hosts": [],
+      "detail": "OpenAI answered invalid_api_key (401) for the key in linkedin-bot/.env and the LinkedIn poster failed on 23 Dec for that reason. Both jobs now use Google Gemini when GEMINI_API_KEY is set and fall back to OpenAI otherwise. Optimizer: gemini-2.5-flash for proposals (schema-constrained JSON), gemini-2.5-flash-lite with Google Search grounding for competitor look-ups; a dry run made 4 calls for about $0.004 at paid rates. LinkedIn bot: gemini-2.5-flash; image models are closed on the free tier, so memes become regular posts and covers are skipped until billing is enabled on the Google project. The GEMINI_API_KEY GitHub secret must be added to linkedin-bot and analytics-dashboard.",
+      "expect": "No change to the sites. LinkedIn posts continue as text-only posts; optimizer reports continue weekly."
     }
   ]
 }
